@@ -170,7 +170,8 @@ Points that the reference notes (Google Drive, `00_native_corrections.md` and `0
     - "Sa Nihongo, mausab ang porma sa pulong sumala sa imong kaistorya. Sa Binisaya, wala ni." (In Japanese, the form of a word changes depending on who you talk to. Bisaya does not have this.)
     - "Sa imong amo, sa kustomer, ug sa tawo nga dili pa nimo suod: gamita ang matinahuron nga porma." (To your boss, a customer, and a person you are not close to yet: use the polite form.)
     - "Sa suod nga kauban ug sa higala: pwede ang mubo nga porma." (To a close coworker and a friend: the short form is fine.)
-    - "Kung gamiton nimo ang mubo nga porma sa imong amo, murag wala kay respeto. Bisan maayo ang imong tuyo, pwede siya masuko." (If you use the short form to your boss, it sounds like you have no respect. Even if you mean well, he may get angry.)
+    - "Kung gamiton nimo ang mubo nga porma sa imong amo, murag wala kay respeto. Bisan maayo ang imong tuyo, dili siya ganahan niini." (If you use the short form to your boss, it sounds like you have no respect. Even if you mean well, he does not like it.)
+    - "Pero ang mga taga-Japan, dili nila kini isulti nimo. Dili pud nimo makita sa ilang nawong. Basin dili na sila ganahan nimo, unya wala ka kahibalo." (But Japanese people will not say this to you. You will not see it on their faces either. They may come to dislike you, and you will not know.)
     - "Ang imong amo pwede mogamit sa mubo nga porma kung makig-istorya siya nimo. Pero ikaw, tubaga siya sa matinahuron nga porma." (Your boss may use the short form when he talks to you. But you, answer him in the polite form.)
     - "Kung dili ka sigurado, gamita ang matinahuron nga porma. Walay problema kung matinahuron ka kaayo." (If you are not sure, use the polite form. It is no problem to be very polite.)
 12. **New "Pagbantay" (Be careful) line in each scene.**
