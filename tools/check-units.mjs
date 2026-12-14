@@ -107,6 +107,7 @@ if (index) {
         checkAudio(e.audio, wl, draft);
       });
       if (!(sc.notes_ceb || []).length) warn(w, '解説（notes_ceb）がない');
+      if (sc.caution_ceb && !sc.safe_ceb) err(w, '注意（caution_ceb）があるのに、安全な言い方（safe_ceb）がない');
       (sc.vocab || []).forEach((v, i) => {
         const wl = `${w} 単語${i + 1}`;
         need(v, ['ja', 'kana', 'romaji', 'ceb'], wl);

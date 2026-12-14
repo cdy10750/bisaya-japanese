@@ -52,7 +52,10 @@ None of the Cebuano below has been checked by a native speaker yet. Words in {br
 | yourturn_title | Ikaw na ang mosulti | Your turn to say it | 自分で言う |
 | yourturn_hint | Basaha ang sitwasyon. Pislita ang 'Isulti' ug isulti og kusog sa Nihongo. | Read the situation. Press 'Say it' and say it out loud in Japanese. | 場面を読み、「言う」を押して日本語で声に出す。 |
 | intro_label | Sa dili pa magsugod | Before you start | 始める前に |
-| intro_done | Nasabtan nako. Sugdan na. | I understand. Let's start. | わかった。始める。 |
+| intro_done | Sugdan na | Let's start | 始める |
+| check_title | Susiha ang imong nasabtan | Check what you understood | わかったかを確かめる |
+| check_wrong | Dili sakto. Basaha pag-usab sa taas, unya pilia pag-usab. | Not correct. Read above again, then choose again. | ちがいます。上をもう一度読んで、選び直す。 |
+| line_casual | Mubo nga porma. Paminawa lang. Ayaw kini isulti sa imong amo. | Short form. Just listen. Do not say this to your boss. | 短い形。聞くだけ。上司には言わない。 |
 | caution_label | Pagbantay | Be careful | 注意 |
 | warn_casual | Ayaw kini isulti sa imong amo o sa kustomer. Murag wala kay respeto. | Do not say this to your boss or to a customer. It sounds like you have no respect. | 上司や客には言わない。礼儀を知らないように聞こえる。 |
 | warn_light | Sa dako nga sayop, o sa kustomer, dili kini igo. | For a big mistake, or with a customer, this is not enough. | 大きな間違いや客に対しては、これでは足りない。 |

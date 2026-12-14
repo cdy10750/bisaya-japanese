@@ -13,34 +13,44 @@
       {
         "head_ceb": "Bahin sa trabaho ang pagtimbaya",
         "text_ceb": [
-          "Sa trabahoan sa Japan, bahin sa trabaho ang pagtimbaya. Naay tukmang isulti kung moabot ka sa buntag, kung mouli ka, kung gitabangan ka, ug kung nasayop ka.",
-          "Kung dili ka motimbaya, maghunahuna sila nga wala nimo sila tagda, o nga wala kay gana motrabaho. Bisan maayo ka motrabaho, dili maayo ang ilang tan-aw nimo."
+          "Sa daghang trabahoan sa Japan, bahin sa trabaho ang pagtimbaya. Naay tukmang isulti kung moabot ka sa buntag, kung mouli ka, kung gitabangan ka, ug kung nasayop ka.",
+          "Kung dili ka motimbaya, basin maghunahuna sila nga wala nimo sila tagda, o nga wala kay gana motrabaho."
         ]
       },
       {
         "head_ceb": "Duha ka porma: matinahuron ug mubo",
         "text_ceb": [
-          "Sa Nihongo, mausab ang porma sa pulong sumala sa imong kaistorya. Sa Binisaya, wala ni.",
-          "Sa imong amo, sa kustomer, ug sa tawo nga dili pa nimo suod: gamita ang matinahuron nga porma. Pananglit: 'Ohayou gozaimasu'.",
-          "Sa suod nga kauban ug sa higala: pwede ang mubo nga porma. Pananglit: 'Ohayou'."
+          "Sa imong amo, sa kustomer, ug sa tawo nga dili pa nimo suod: gamita ang matinahuron nga porma ('Ohayou gozaimasu'). Sa suod nga kauban ug sa higala: pwede ang mubo nga porma ('Ohayou')."
         ]
       },
       {
         "head_ceb": "Ngano man?",
         "text_ceb": [
           "Sa Binisaya, 'Manong' o 'Manang' ang imong itawag sa tawo nga mas magulang nimo. Kung 'Bay' ang imong itawag sa mas magulang nga lalaki, murag wala kay respeto. Mao nga kabalo na ka: lahi ang imong isulti sumala sa imong kaistorya.",
-          "Sa Nihongo, dili lang ang tawag ang mausab. Ang pulong mismo ang mausab. Ang 'Ohayou gozaimasu' ug ang 'Ohayou' parehas og kahulogan, pero lahi ang ilang gipakita. Ang una nagpakita og respeto. Ang ikaduha nagpakita nga suod mo.",
-          "Sa trabahoan, ang imong amo, ang kustomer, ug ang mga nauna nimo sa trabaho ang angay nimong hatagan og respeto. Dili ang edad ang tan-awon. Ang posisyon ang tan-awon. Bisan mas bata nimo ang imong amo, gamita ang matinahuron nga porma."
+          "Sa Nihongo, dili lang ang tawag ang mausab. Ang pulong mismo ang mausab. Ang 'Ohayou gozaimasu' nagpakita og respeto. Ang 'Ohayou' nagpakita nga suod mo.",
+          "Sa trabahoan, ang posisyon ang tan-awon, dili ang edad. Bisan mas bata nimo ang imong amo, gamita ang matinahuron nga porma."
         ]
       },
       {
         "head_ceb": "Kung masayop ka sa porma",
         "text_ceb": [
-          "Kung gamiton nimo ang mubo nga porma sa imong amo, murag wala kay respeto. Bisan maayo ang imong tuyo, dili siya ganahan niini.",
-          "Pero ang mga taga-Japan, dili nila kini isulti nimo. Dili pud nimo makita sa ilang nawong. Basin dili na sila ganahan nimo, unya wala ka kahibalo.",
+          "Kung gamiton nimo ang mubo nga porma sa imong amo, murag wala kay respeto. Sagad dili nila kini isulti nimo, ug dili pud nimo makita sa ilang nawong. Basin dili na sila ganahan nimo, unya wala ka kahibalo.",
           "Ang imong amo pwede mogamit sa mubo nga porma kung makig-istorya siya nimo. Pero ikaw, tubaga siya sa matinahuron nga porma.",
           "Kung dili ka sigurado, gamita ang matinahuron nga porma. Walay problema kung matinahuron ka kaayo."
         ]
+      }
+    ],
+    "check": [
+      { "question_ceb": "Mas bata nimo ang imong amo. Unsa nga porma ang imong gamiton?", "choices_ceb": ["Matinahuron nga porma", "Mubo nga porma"], "answer": 0, "explanation_ceb": "Ang posisyon ang tan-awon, dili ang edad." },
+      { "question_ceb": "Ang imong amo niingon nimo og 'Ohayou'. Unsa imong itubag?", "choices_ceb": ["'Ohayou'", "'Ohayou gozaimasu'"], "answer": 1, "explanation_ceb": "Ang imong amo pwede mogamit sa mubo nga porma. Pero ikaw, tubaga siya sa matinahuron nga porma." },
+      {
+        "question_ceb": "Gigamit nimo ang mubo nga porma sa imong amo. Wala siyay gisulti. Okay ra ba?",
+        "choices_ceb": [
+          "Oo, okay ra, kay wala siya masuko.",
+          "Dili. Basin wala siya ganahan, pero wala lang niya isulti."
+        ],
+        "answer": 1,
+        "explanation_ceb": "Sagad dili nila kini isulti. Mao nga gamita ang matinahuron nga porma gikan sa sinugdanan."
       }
     ]
   },
@@ -52,10 +62,11 @@
       "speakers": { "A": "Ikaw", "B": "Tanaka-san (amo)" },
       "voices": { "A": "f", "B": "m" },
       "situation_ceb": "Buntag. Niabot ka sa trabahoan ug nakita nimo ang imong amo nga si Tanaka-san. Timbaya siya.",
-      "caution_ceb": "Kung mosulod ka nga walay isulti, maghunahuna sila nga nasuko ka, o nga wala nimo sila tagda.",
+      "caution_ceb": "Kung mosulod ka nga walay isulti, basin maghunahuna sila nga nasuko ka, o nga wala nimo sila tagda.",
+      "safe_ceb": "Isulti lang ang 'Ohayou gozaimasu'. Igo na kana.",
       "dialogue": [
         { "speaker": "A", "ja": "おはようございます。", "kana": "おはようございます。", "romaji": "Ohayou gozaimasu.", "ceb": "Maayong buntag.", "audio": "audio/unit-01/s1-l1.mp3" },
-        { "speaker": "B", "ja": "おはよう。今日もよろしくね。", "kana": "おはよう。きょうもよろしくね。", "romaji": "Ohayou. Kyou mo yoroshiku ne.", "ceb": "Maayong buntag. Magtinabangay ta karong adlawa, ha.", "audio": "audio/unit-01/s1-l2.mp3" },
+        { "speaker": "B", "ja": "おはよう。今日もよろしくね。", "kana": "おはよう。きょうもよろしくね。", "romaji": "Ohayou. Kyou mo yoroshiku ne.", "ceb": "Maayong buntag. Magtinabangay ta karong adlawa, ha.", "audio": "audio/unit-01/s1-l2.mp3", "form": "casual" },
         { "speaker": "A", "ja": "はい、よろしくお願いします。", "kana": "はい、よろしくおねがいします。", "romaji": "Hai, yoroshiku onegai shimasu.", "ceb": "Oo, magtinabangay ta.", "audio": "audio/unit-01/s1-l3.mp3" }
       ],
       "expressions": [
@@ -92,10 +103,11 @@
       "speakers": { "A": "Ikaw", "B": "Sato-san (kauban)" },
       "voices": { "A": "m", "B": "f" },
       "situation_ceb": "Nahuman na ang imong trabaho. Ang imong kauban nga si Sato-san nagtrabaho pa. Mouli na ka.",
-      "caution_ceb": "Kung mouli ka nga walay isulti, maghunahuna sila nga wala kay respeto sa mga nagtrabaho pa.",
+      "caution_ceb": "Kung mouli ka nga walay isulti, basin maghunahuna sila nga wala kay respeto sa mga nagtrabaho pa.",
+      "safe_ceb": "Isulti lang ang 'Osaki ni shitsurei shimasu'. Igo na kana.",
       "dialogue": [
         { "speaker": "A", "ja": "お先に失礼します。", "kana": "おさきにしつれいします。", "romaji": "Osaki ni shitsurei shimasu.", "ceb": "Mouna na ko ha.", "audio": "audio/unit-01/s2-l1.mp3" },
-        { "speaker": "B", "ja": "あ、お疲れさま。また明日ね。", "kana": "あ、おつかれさま。またあしたね。", "romaji": "A, otsukaresama. Mata ashita ne.", "ceb": "O, salamat sa imong paningkamot. Magkita ta ugma, ha.", "audio": "audio/unit-01/s2-l2.mp3" },
+        { "speaker": "B", "ja": "あ、お疲れさま。また明日ね。", "kana": "あ、おつかれさま。またあしたね。", "romaji": "A, otsukaresama. Mata ashita ne.", "ceb": "O, salamat sa imong paningkamot. Magkita ta ugma, ha.", "audio": "audio/unit-01/s2-l2.mp3", "form": "casual" },
         { "speaker": "A", "ja": "はい、お疲れさまでした。", "kana": "はい、おつかれさまでした。", "romaji": "Hai, otsukaresama deshita.", "ceb": "Oo, salamat pud sa imong paningkamot.", "audio": "audio/unit-01/s2-l3.mp3" }
       ],
       "expressions": [
@@ -130,6 +142,7 @@
       "voices": { "A": "m", "B": "f" },
       "situation_ceb": "Nagdala ka og bug-at nga kahon. Ang imong kauban nga si Sato-san nitabang nimo. Pasalamati siya.",
       "caution_ceb": "Kung dili ka magpasalamat, basin dili na ka nila tabangan sunod.",
+      "safe_ceb": "Isulti lang ang 'Arigatou gozaimasu'. Igo na kana.",
       "dialogue": [
         { "speaker": "B", "ja": "それ、重いですね。手伝いますよ。", "kana": "それ、おもいですね。てつだいますよ。", "romaji": "Sore, omoi desu ne. Tetsudaimasu yo.", "ceb": "Bug-at kaayo na, no? Tabangan tika.", "audio": "audio/unit-01/s3-l1.mp3" },
         { "speaker": "A", "ja": "ありがとうございます。", "kana": "ありがとうございます。", "romaji": "Arigatou gozaimasu.", "ceb": "Salamat kaayo.", "audio": "audio/unit-01/s3-l2.mp3" },
@@ -166,7 +179,8 @@
       "speakers": { "A": "Ikaw", "B": "Tanaka-san (amo)" },
       "voices": { "A": "f", "B": "m" },
       "situation_ceb": "Gibutang nimo ang kahon sa sayop nga dapit. Nakita kini sa imong amo nga si Tanaka-san.",
-      "caution_ceb": "Kung dili ka mangayo og pasaylo dayon, maghunahuna sila nga wala ka magbasol sa imong sayop.",
+      "caution_ceb": "Kung dili ka mangayo og pasaylo dayon, basin maghunahuna sila nga wala ka magbasol sa imong sayop.",
+      "safe_ceb": "Isulti dayon ang 'Moushiwake arimasen', unya isulti kung unsa ang imong buhaton.",
       "dialogue": [
         { "speaker": "B", "ja": "この箱、場所がちがいますよ。", "kana": "このはこ、ばしょがちがいますよ。", "romaji": "Kono hako, basho ga chigaimasu yo.", "ceb": "Sayop ang dapit niini nga kahon.", "audio": "audio/unit-01/s4-l1.mp3" },
         { "speaker": "A", "ja": "あっ、申し訳ありません。すぐ直します。", "kana": "あっ、もうしわけありません。すぐなおします。", "romaji": "A, moushiwake arimasen. Sugu naoshimasu.", "ceb": "Ay, pasayloa ko. Ayohon nako dayon.", "audio": "audio/unit-01/s4-l2.mp3" },

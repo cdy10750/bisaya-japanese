@@ -364,6 +364,35 @@ async function renderIntro(id) {
   renderBar({ href: `#/u/${id}`, label: t('back_to_unit') });
   document.title = `${unit.intro.title_ceb} · ${t('app_name')}`;
   const first = unit.scenes[0];
+  // 読んだあとの確認の問題。全部に正しく答えるまで、先へ進むボタンは押せない。
+  const checks = unit.intro.check || [];
+  const right = checks.map(() => false);
+  const go = el('button', {
+    class: 'btn primary block', type: 'button',
+    onclick: () => {
+      const st = load();
+      st.intro = Object.assign({}, st.intro, { [id]: Date.now() });
+      save();
+      location.hash = first ? `#/u/${id}/s/${first.id}` : `#/u/${id}`;
+    },
+  }, t('intro_done'));
+  const sync = () => { go.disabled = right.some((x) => !x); };
+  const checkCards = checks.map((q, n) => {
+    const note = el('p', { class: 'small', 'aria-live': 'polite' });
+    const btns = q.choices_ceb.map((c, k) => el('button', {
+      class: 'choice', type: 'button',
+      onclick: () => {
+        btns.forEach((b, x) => { b.classList.toggle('on', x === k); b.classList.remove('ok', 'ng'); });
+        right[n] = k === q.answer;
+        btns[k].classList.add(right[n] ? 'ok' : 'ng');
+        note.className = `small ${right[n] ? 'speak-ok' : 'warn'}`;
+        note.textContent = right[n] ? `✓ ${t('speak_ok')} ${q.explanation_ceb || ''}` : t('check_wrong');
+        sync();
+      },
+    }, c));
+    return el('li', { class: 'card' }, el('p', { class: 'prompt' }, q.question_ceb), el('div', { class: 'choices' }, btns), note);
+  });
+  sync();
   put(document.getElementById('app'),
     el('div', { class: 'hero' },
       el('p', { class: 'kicker' }, t('intro_label')),
@@ -372,15 +401,9 @@ async function renderIntro(id) {
     el('div', { class: 'intro' }, (unit.intro.blocks || []).map((b) => el('section', { class: 'card intro-block' },
       b.head_ceb ? el('h2', {}, b.head_ceb) : null,
       (b.text_ceb || []).map((x) => el('p', {}, x))))),
-    el('button', {
-      class: 'btn primary block', type: 'button',
-      onclick: () => {
-        const st = load();
-        st.intro = Object.assign({}, st.intro, { [id]: Date.now() });
-        save();
-        location.hash = first ? `#/u/${id}/s/${first.id}` : `#/u/${id}`;
-      },
-    }, t('intro_done')));
+    checkCards.length ? el('h2', { class: 'check-title' }, t('check_title')) : null,
+    checkCards.length ? el('ul', { class: 'cards' }, checkCards) : null,
+    go);
 }
 
 // ---------- 画面: 場面の学習（6つの部品） ----------
@@ -554,13 +577,15 @@ async function renderScene(unitId, sceneId) {
       done ? el('p', { class: 'pill ok' }, t('done_badge')) : null),
 
     section(1, t('sec_situation'), el('p', { class: 'situation' }, scene.situation_ceb),
-      scene.caution_ceb ? el('p', { class: 'caution' }, el('strong', {}, `${t('caution_label')}: `), scene.caution_ceb) : null),
+      scene.caution_ceb ? el('p', { class: 'caution' }, el('strong', {}, `${t('caution_label')}: `), scene.caution_ceb) : null,
+      scene.safe_ceb ? el('p', { class: 'safe' }, '✓ ', scene.safe_ceb) : null),
 
     section(2, t('sec_dialogue'),
       playerControls(dlg),
       el('ol', { class: 'dialogue' }, scene.dialogue.map((d, k) => el('li', { class: `line sp-${d.speaker}` },
         el('p', { class: 'speaker' }, speakers[d.speaker] || d.speaker),
-        el('div', { class: 'row top' }, playButton(dlg[k]), jpBlock(d)))))),
+        el('div', { class: 'row top' }, playButton(dlg[k]), jpBlock(d)),
+        d.form === 'casual' ? el('p', { class: 'form-note small' }, t('line_casual')) : null)))),
 
     section(3, t('sec_expressions'),
       el('ul', { class: 'cards' }, expressionCards(scene.expressions || [], exp))),

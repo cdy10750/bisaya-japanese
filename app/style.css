@@ -190,3 +190,9 @@ ul.vocab li{display:grid;grid-template-columns:minmax(84px,auto) 1fr;grid-templa
 .intro-block h2{font-size:1.05rem;margin:0 0 8px}
 .intro-block p{margin:0 0 8px}
 .intro-block p:last-child{margin-bottom:0}
+.safe{margin:8px 0 0;padding:10px 12px;border-left:4px solid var(--ok);background:var(--ok-soft);border-radius:8px;font-size:.95rem}
+.form-note{margin:6px 0 0 56px;color:var(--mid)}
+.check-title{font-size:1.05rem;margin:18px 0 8px}
+.choice.ok{border-color:var(--ok);background:var(--ok-soft)}
+.choice.ng{border-color:var(--ng);background:var(--ng-soft)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
