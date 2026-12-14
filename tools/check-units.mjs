@@ -57,7 +57,7 @@ function readJSON(rel) {
 }
 
 const SECTIONS = ['vocab', 'expression', 'listening', 'reading'];
-const TO = ['boss', 'coworker', 'close', 'customer'];
+const TO = ['boss', 'coworker', 'close', 'customer', 'family', 'inlaw', 'neighbor'];
 const SPEAKERS = ['A', 'B', 'C', 'D'];
 
 function need(obj, keys, where) {

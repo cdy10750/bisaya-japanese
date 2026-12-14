@@ -16,7 +16,7 @@ import { speakCheck, resetSpeak, micMode } from './speak.js';
 
 const RATES = [0.75, 1];
 const SECTIONS = ['vocab', 'expression', 'listening', 'reading'];
-const TO_KEYS = { boss: 'to_boss', coworker: 'to_coworker', close: 'to_close', customer: 'to_customer' };
+const TO_KEYS = { boss: 'to_boss', coworker: 'to_coworker', close: 'to_close', customer: 'to_customer', family: 'to_family', inlaw: 'to_inlaw', neighbor: 'to_neighbor' };
 
 const state = {
   strings: null,

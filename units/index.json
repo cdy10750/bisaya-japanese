@@ -15,6 +15,7 @@
     { "id": "unit-0-3", "label": "0-3", "part": 0, "published": false, "title_ja": "カタカナ", "title_ceb": "Katakana", "title_en": "Katakana" },
 
     { "id": "unit-01", "label": "1", "part": 1, "published": true, "title_ja": "あいさつ・お礼(れい)・あやまる", "title_ceb": "Pagtimbaya, pagpasalamat, ug pagpangayo og pasaylo", "title_en": "Greeting, thanking and apologizing" },
+    { "id": "unit-01b", "label": "1B", "part": 1, "published": true, "title_ja": "家(いえ)と近所(きんじょ)のあいさつ", "title_ceb": "Pagtimbaya sa balay ug sa silingan", "title_en": "Greetings at home and with neighbors" },
     { "id": "unit-02", "label": "2", "part": 1, "published": false, "title_ja": "自己紹介（名前、出身、仕事）", "title_ceb": "Pagpaila sa kaugalingon", "title_en": "Introducing yourself (name, hometown, job)" },
     { "id": "unit-03", "label": "3", "part": 1, "published": false, "title_ja": "家族・身の回りの人", "title_ceb": "Pamilya ug mga tawo sa imong palibot", "title_en": "Family and people around you" },
     { "id": "unit-04", "label": "4", "part": 1, "published": false, "title_ja": "数字・時間・日付", "title_ceb": "Numero, oras, ug petsa", "title_en": "Numbers, time and dates" },

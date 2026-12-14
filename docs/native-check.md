@@ -59,6 +59,10 @@ None of the Cebuano below has been checked by a native speaker yet. Words in {br
 | check_wrong | Dili sakto. Basaha pag-usab sa taas, unya pilia pag-usab. | Not correct. Read above again, then choose again. | ちがいます。上(うえ)をもう一度(いちど)読(よ)んで、えらび直(なお)してください。 |
 | line_casual | Mubo nga porma. Paminawa lang. Ayaw kini isulti sa imong amo. | Short form. Just listen. Do not say this to your boss. | 短(みじか)い形(かたち)。聞(き)くだけ。上司(じょうし)には言(い)わない。 |
 | safe_label | Mao kini ang isulti | This is what to say | こう言(い)えばだいじょうぶ |
+| to_family | bana o asawa, mga anak | your husband or wife, your children | 夫(おっと)や妻(つま)、子(こ)ども |
+| to_inlaw | ginikanan sa bana o asawa | your husband's or wife's parents | 夫(おっと)や妻(つま)の両親(りょうしん) |
+| to_neighbor | silingan | a neighbor | 近所(きんじょ)の人(ひと) |
+| warn_home | Para sa imong bana o asawa ug sa imong mga anak. Sa ginikanan sa imong bana o asawa ug sa silingan, gamita ang matinahuron nga porma. | For your husband or wife and your children. With your husband's or wife's parents and with neighbors, use the polite form. | 夫(おっと)や妻(つま)、子(こ)どもに言(い)う形(かたち)。夫(おっと)や妻(つま)の両親(りょうしん)と近所(きんじょ)の人(ひと)には、ていねいな形(かたち)を使(つか)う。 |
 | caution_label | Pagbantay | Be careful | 注意(ちゅうい) |
 | warn_casual | Ayaw kini isulti sa imong amo o sa kustomer. Murag wala kay respeto. | Do not say this to your boss or to a customer. It sounds like you have no respect. | 上司(じょうし)やお客(きゃく)さんには言(い)わない。礼(れい)ぎを知(し)らない人(ひと)のように聞(き)こえる。 |
 | warn_light | Sa dako nga sayop, o sa kustomer, dili kini igo. | For a big mistake, or with a customer, this is not enough. | 大(おお)きなまちがいのときや、お客(きゃく)さんには、これでは足(た)りない。 |
@@ -118,6 +122,7 @@ None of the Cebuano below has been checked by a native speaker yet. Words in {br
 | 0-2 | Hiragana ug paglitok | Hiragana and pronunciation | ひらがなと発音 |
 | 0-3 | Katakana | Katakana | カタカナ |
 | 1 | Pagtimbaya, pagpasalamat, ug pagpangayo og pasaylo | Greeting, thanking and apologizing | あいさつ・お礼(れい)・あやまる |
+| 1B | Pagtimbaya sa balay ug sa silingan | Greetings at home and with neighbors | 家(いえ)と近所(きんじょ)のあいさつ |
 | 2 | Pagpaila sa kaugalingon | Introducing yourself (name, hometown, job) | 自己紹介（名前、出身、仕事） |
 | 3 | Pamilya ug mga tawo sa imong palibot | Family and people around you | 家族・身の回りの人 |
 | 4 | Numero, oras, ug petsa | Numbers, time and dates | 数字・時間・日付 |
@@ -216,3 +221,12 @@ Points that the reference notes (Google Drive, `00_native_corrections.md` and `0
 14. (Moved into question 11.)
 15. **New listening practice labels**: "Paminaw ug pilia" (Listen and choose), "Paminawa. Kinsa ang pwede nimong ingnan niini? Duha ka beses kada kard." (Listen. Who can you say this to? Two times per card.), "Sakto! Paminawa ang sunod." (Correct! Listen to the next one.), "Dili sakto. Paminawa pag-usab gikan sa sinugdanan." (Not correct. Listen again from the start.)
 16. **Changed quiz question 3**: "Ang B kay imong amo. Nahuman na ang imong trabaho ug mouna ka og uli. Unsa ang angay isulti ni A?" (B is your boss. Your work is done and you go home first. What should A say?) Explanation: "Sa amo, isulti ang tibuok nga 'Osaki ni shitsurei shimasu'. Ang 'Osaki ni' ug ang 'Otsukaresama' para sa suod nga kauban ra. Ang 'Sayounara' dili sagad sa trabahoan." (To your boss, say the full 'Osaki ni shitsurei shimasu'. 'Osaki ni' and 'Otsukaresama' are only for a close coworker. 'Sayounara' is not usual at work.)
+17. **Unit 1B (greetings at home and with neighbors) — words we were not sure about.** All sentences of this unit are in `docs/native-check.md`. Please look at these points first:
+    - "ginikanan sa imong bana o asawa" (your husband's or wife's parents). We used this long phrase everywhere because our notes do not have the word for parents-in-law. Is "ugangan" the everyday word? Would "imong ugangan" be better?
+    - "Sa Pilipinas, moamen ka sa mga tigulang inig-abot nimo sa balay." (In the Philippines, you do "amen" to the elders when you arrive home.) Is "moamen" right here, and is "mga tigulang" polite enough?
+    - Translations of Japanese set phrases that have no real Cebuano equivalent: "Adto na ko." (Ittekimasu, said when leaving home), "Naa na ko." (Tadaima, said when you come home), "Maayo kay naa na ka." (Okaeri, the answer to Tadaima), "Kaon na ko." (Itadakimasu, before eating), "Salamat sa pagkaon." (Gochisousama, after eating). Are these natural as short explanations?
+    - "Naa kay adtoan?" (Are you going out? — a neighbor's greeting) and "Oo, mamalit ko kadiyot." (Yes, just a little shopping.)
+    - "Nindot ang panahon, no?" (Nice weather, isn't it?) and the answer "Mao gyud." (It is.)
+    - "kan-anan" (a place to eat, restaurant) and "kasilinganan" (neighborhood).
+    - "Kung matinahuron nga porma ang imong gamiton sa imong bana o asawa, murag dili mo suod." (If you use the polite form with your husband or wife, it sounds like you are not close.)
+    - Label: "Mao kini ang isulti" (This is what to say), shown above the safe phrase.

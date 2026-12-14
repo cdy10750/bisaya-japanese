@@ -1,0 +1,1092 @@
+{
+ "id": "unit-01b",
+ "part": 1,
+ "draft": true,
+ "_about": "仮のデータ。家と近所のあいさつ。第1課（職場）のすぐあとに学び、職場との違いを教える。セブアノ語はすべてネイティブ未確認。音声はまだない（端末の読み上げになる）。",
+ "title_ceb": "Pagtimbaya sa balay ug sa silingan",
+ "title_en": "Greetings at home and with neighbors",
+ "title_ja": "家(いえ)と近所(きんじょ)のあいさつ",
+ "intro": {
+  "title_ceb": "Sa balay ug sa silingan",
+  "title_en": "At home and with neighbors",
+  "title_ja": "家(いえ)と近所(きんじょ)で",
+  "blocks": [
+   {
+    "head_ceb": "Lahi ang balay ug ang trabahoan",
+    "head_trja": "家(いえ)と職場(しょくば)はちがう",
+    "text_ceb": [
+     "Sa Leksyon 1, natun-an nimo ang matinahuron nga porma para sa trabahoan. Sa balay, lahi ang lagda: sa imong bana o asawa ug sa imong mga anak, mubo nga porma ang gamiton.",
+     "Kung matinahuron nga porma ang imong gamiton sa imong bana o asawa, murag dili mo suod. Sa pamilya, ang mubo nga porma nagpakita nga suod mo."
+    ],
+    "text_trja": [
+     "第(だい)1課(か)では、職場(しょくば)で使(つか)うていねいな形(かたち)を習(なら)いました。家(いえ)では決(き)まりがちがいます。夫(おっと)や妻(つま)、子(こ)どもには、短(みじか)い形(かたち)を使(つか)います。",
+     "夫(おっと)や妻(つま)にていねいな形(かたち)を使(つか)うと、親(した)しくないように聞(き)こえます。家族(かぞく)では、短(みじか)い形(かたち)が「親(した)しい」ことを表(あらわ)します。"
+    ]
+   },
+   {
+    "head_ceb": "Kinsa ang ingnan sa matinahuron nga porma?",
+    "head_trja": "ていねいな形(かたち)を使(つか)う相手(あいて)",
+    "text_ceb": [
+     "Sa ginikanan sa imong bana o asawa: sugdi sa matinahuron nga porma. Pamilya sila, pero mas magulang sila nimo. Kung sila ang moingon nga pwede ra ang mubo nga porma, sunda sila.",
+     "Sa silingan: matinahuron nga porma, bisan dugay na mong magkaila.",
+     "Kung dili ka sigurado, gamita ang matinahuron nga porma."
+    ],
+    "text_trja": [
+     "夫(おっと)や妻(つま)の両親(りょうしん)には、はじめはていねいな形(かたち)を使(つか)います。家族(かぞく)ですが、あなたより年上(としうえ)です。両親(りょうしん)のほうから「短(みじか)い形(かたち)でいいよ」と言(い)われたら、そうしてください。",
+     "近所(きんじょ)の人(ひと)には、ていねいな形(かたち)を使(つか)います。長(なが)く知(し)っている人(ひと)でも同(おな)じです。",
+     "まよったら、ていねいな形(かたち)を使(つか)ってください。"
+    ]
+   },
+   {
+    "head_ceb": "Mga pulong nga para sa balay ra",
+    "head_trja": "家(いえ)だけで使(つか)うことば",
+    "text_ceb": [
+     "Naay mga pagtimbaya nga para sa balay ra: 'Ittekimasu' ug 'Tadaima' (inig-gawas ug inig-uli), 'Itadakimasu' ug 'Gochisousama' (sa dili pa mokaon ug human mokaon). Walay eksaktong hubad niini sa Binisaya.",
+     "Sa Pilipinas, moamen ka sa mga tigulang inig-abot nimo sa balay. Sa Japan, pulong ang gamiton: 'Tadaima'. Parehas ang tumong: ipakita nga niabot ka ug nga naa kay respeto nila."
+    ],
+    "text_trja": [
+     "家(いえ)だけで使(つか)うあいさつがあります。「いってきます」と「ただいま」（出(で)るときと帰(かえ)ったとき）、「いただきます」と「ごちそうさま」（食(た)べる前(まえ)と食(た)べたあと）です。セブアノ語(ご)には、ぴったりの訳(やく)がありません。",
+     "フィリピンでは、家(いえ)に着(つ)いたら年上(としうえ)の人(ひと)の手(て)を自分(じぶん)のひたいに当(あ)てます（amen）。日本(にほん)では、ことばを使(つか)います。「ただいま」です。目的(もくてき)は同(おな)じです。「帰(かえ)りました」と知(し)らせて、相手(あいて)を敬(うやま)う気(き)もちを見(み)せます。"
+    ]
+   },
+   {
+    "head_ceb": "Kung dili nimo kini isulti",
+    "head_trja": "言(い)わないと",
+    "text_ceb": [
+     "Kung mogawas ka o mokaon nga walay isulti, basin maghunahuna sila nga wala nimo sila tagda, o nga wala ka magpasalamat. Naay moingon nimo. Pero naa puy dili moingon, unya dili maayo ang ilang gibati.",
+     "Mubo ra kining mga pulonga. Isulti kini kada adlaw."
+    ],
+    "text_trja": [
+     "何(なに)も言(い)わないで出(で)かけたり食(た)べたりすると、「自分(じぶん)を無視(むし)した」「感謝(かんしゃ)していない」と思(おも)われるかもしれません。教(おし)えてくれる人(ひと)もいます。でも、言(い)わない人(ひと)もいます。その人(ひと)は、いやな気(き)もちのままです。",
+     "どれも短(みじか)いことばです。毎日(まいにち)言(い)ってください。"
+    ]
+   }
+  ],
+  "check": [
+   {
+    "question_ceb": "Unsa nga porma ang imong gamiton sa imong bana o asawa?",
+    "choices_ceb": [
+     "Matinahuron nga porma",
+     "Mubo nga porma"
+    ],
+    "answer": 1,
+    "explanation_ceb": "Sa bana o asawa ug sa mga anak, mubo nga porma. Nagpakita kini nga suod mo.",
+    "question_trja": "夫(おっと)や妻(つま)には、どちらの形(かたち)を使(つか)いますか。",
+    "choices_trja": [
+     "ていねいな形(かたち)",
+     "短(みじか)い形(かたち)"
+    ],
+    "explanation_trja": "夫(おっと)や妻(つま)、子(こ)どもには短(みじか)い形(かたち)です。親(した)しいことを表(あらわ)します。"
+   },
+   {
+    "question_ceb": "Unsa nga porma ang imong gamiton sa inahan sa imong bana o asawa?",
+    "choices_ceb": [
+     "Matinahuron nga porma",
+     "Mubo nga porma"
+    ],
+    "answer": 0,
+    "explanation_ceb": "Pamilya siya, pero mas magulang siya nimo. Sugdi sa matinahuron nga porma.",
+    "question_trja": "夫(おっと)や妻(つま)のお母(かあ)さんには、どちらの形(かたち)を使(つか)いますか。",
+    "choices_trja": [
+     "ていねいな形(かたち)",
+     "短(みじか)い形(かたち)"
+    ],
+    "explanation_trja": "家族(かぞく)ですが、あなたより年上(としうえ)です。はじめはていねいな形(かたち)を使(つか)います。"
+   },
+   {
+    "question_ceb": "Niuli ka sa balay. Unsa imong isulti?",
+    "choices_ceb": [
+     "'Tadaima'",
+     "'Ittekimasu'",
+     "'Otsukaresama deshita'"
+    ],
+    "answer": 0,
+    "explanation_ceb": "'Tadaima' ang isulti inig-uli nimo sa balay. 'Ittekimasu' ang isulti inig-gawas nimo.",
+    "question_trja": "家(いえ)に帰(かえ)りました。何(なん)と言(い)いますか。",
+    "choices_trja": [
+     "「ただいま」",
+     "「いってきます」",
+     "「おつかれさまでした」"
+    ],
+    "explanation_trja": "家(いえ)に帰(かえ)ったときは「ただいま」です。「いってきます」は出(で)るときに言(い)います。"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "title_ceb": "Inig-gawas ug inig-uli sa balay",
+   "title_ja": "家(いえ)を出(で)るとき・帰(かえ)ったとき",
+   "speakers": {
+    "A": "Ikaw",
+    "B": "Imong bana o asawa"
+   },
+   "speakers_trja": {
+    "A": "あなた",
+    "B": "夫(おっと)や妻(つま)"
+   },
+   "voices": {
+    "A": "f",
+    "B": "m"
+   },
+   "situation_ceb": "Buntag. Moadto ka sa trabaho, ug naa sa balay ang imong bana o asawa. Sa hapon, mouli ka.",
+   "situation_trja": "朝(あさ)です。あなたは仕事(しごと)に行(い)きます。夫(おっと)や妻(つま)は家(いえ)にいます。夕方(ゆうがた)、あなたは帰(かえ)ります。",
+   "caution_ceb": "Kung mogawas ka nga walay isulti, basin maghunahuna sila nga nasuko ka. Kung mosulod ka nga walay isulti, basin maghunahuna sila nga wala nimo sila tagda.",
+   "caution_trja": "何(なに)も言(い)わないで出(で)ると、「おこっている」と思(おも)われるかもしれません。何(なに)も言(い)わないで入(はい)ると、「自分(じぶん)を無視(むし)した」と思(おも)われるかもしれません。",
+   "safe_ceb": "Isulti ang 'Ittekimasu' inig-gawas nimo, ug 'Tadaima' inig-uli nimo.",
+   "safe_trja": "出(で)るときに「いってきます」、帰(かえ)ったときに「ただいま」と言(い)います。",
+   "dialogue": [
+    {
+     "speaker": "A",
+     "ja": "いってきます。",
+     "kana": "いってきます。",
+     "romaji": "Ittekimasu.",
+     "ceb": "Adto na ko.",
+     "audio": "audio/unit-01b/s1-l1.mp3"
+    },
+    {
+     "speaker": "B",
+     "ja": "いってらっしゃい。気をつけてね。",
+     "kana": "いってらっしゃい。きをつけてね。",
+     "romaji": "Itterasshai. Ki o tsukete ne.",
+     "ceb": "Sige, pag-amping.",
+     "audio": "audio/unit-01b/s1-l2.mp3"
+    },
+    {
+     "speaker": "A",
+     "ja": "ただいま。",
+     "kana": "ただいま。",
+     "romaji": "Tadaima.",
+     "ceb": "Naa na ko.",
+     "audio": "audio/unit-01b/s1-l3.mp3"
+    },
+    {
+     "speaker": "B",
+     "ja": "おかえり。",
+     "kana": "おかえり。",
+     "romaji": "Okaeri.",
+     "ceb": "Maayo kay naa na ka.",
+     "audio": "audio/unit-01b/s1-l4.mp3"
+    }
+   ],
+   "expressions": [
+    {
+     "ja": "いってきます。",
+     "kana": "いってきます。",
+     "romaji": "Ittekimasu.",
+     "ceb": "Adto na ko.",
+     "to": [
+      "family",
+      "inlaw",
+      "neighbor"
+     ],
+     "asr": [
+      "行ってきます"
+     ],
+     "audio": "audio/unit-01b/s1-e1.mp3"
+    },
+    {
+     "ja": "ただいま。",
+     "kana": "ただいま。",
+     "romaji": "Tadaima.",
+     "ceb": "Naa na ko.",
+     "to": [
+      "family",
+      "inlaw"
+     ],
+     "asr": [
+      "只今",
+      "ただ今"
+     ],
+     "audio": "audio/unit-01b/s1-e2.mp3"
+    },
+    {
+     "ja": "おかえりなさい。",
+     "kana": "おかえりなさい。",
+     "romaji": "Okaerinasai.",
+     "ceb": "Maayo kay naa na ka.",
+     "pair": "p1",
+     "to": [
+      "inlaw"
+     ],
+     "asr": [
+      "お帰りなさい"
+     ],
+     "audio": "audio/unit-01b/s1-e3.mp3"
+    },
+    {
+     "ja": "おかえり。",
+     "kana": "おかえり。",
+     "romaji": "Okaeri.",
+     "ceb": "Maayo kay naa na ka.",
+     "pair": "p1",
+     "to": [
+      "family"
+     ],
+     "asr": [
+      "お帰り"
+     ],
+     "audio": "audio/unit-01b/s1-e4.mp3",
+     "warn": "home"
+    }
+   ],
+   "notes_ceb": [
+    "Ang 'Ittekimasu' buot ipasabot: 'Molakaw ko ug mobalik ra ko.' Ang 'Itterasshai' mao ang tubag: 'Lakaw ug balik.' Walay eksaktong hubad niini sa Binisaya.",
+    "Parehas ang 'Ittekimasu' ug 'Tadaima' bisan kinsa ang imong ingnan sa balay. Walay mubo ug matinahuron nga porma niini.",
+    "Ang 'Okaeri' mubo nga porma. Sa ginikanan sa imong bana o asawa, isulti ang tibuok nga 'Okaerinasai'.",
+    "Sa trabahoan, lahi ang isulti inig-uli nimo: 'Osaki ni shitsurei shimasu' (Leksyon 1). Ayaw isulti ang 'Tadaima' sa imong amo."
+   ],
+   "notes_trja": [
+    "「いってきます」の意味(いみ)は「行(い)って、また帰(かえ)ってきます」です。「いってらっしゃい」はその返事(へんじ)で、「行(い)って、帰(かえ)ってきてね」という意味(いみ)です。セブアノ語(ご)には、ぴったりの訳(やく)がありません。",
+    "「いってきます」と「ただいま」は、家(いえ)のだれに言(い)うときも同(おな)じ形(かたち)です。短(みじか)い形(かたち)とていねいな形(かたち)の区別(くべつ)はありません。",
+    "「おかえり」は短(みじか)い形(かたち)です。夫(おっと)や妻(つま)の両親(りょうしん)には「おかえりなさい」と全部(ぜんぶ)言(い)います。",
+    "職場(しょくば)では、帰(かえ)るときのことばがちがいます。「お先(さき)に失礼(しつれい)します」です（第(だい)1課(か)）。上司(じょうし)に「ただいま」とは言(い)いません。"
+   ],
+   "vocab": [
+    {
+     "ja": "家",
+     "kana": "いえ",
+     "romaji": "ie",
+     "ceb": "balay"
+    },
+    {
+     "ja": "行く",
+     "kana": "いく",
+     "romaji": "iku",
+     "ceb": "moadto"
+    },
+    {
+     "ja": "帰る",
+     "kana": "かえる",
+     "romaji": "kaeru",
+     "ceb": "mouli"
+    },
+    {
+     "ja": "気をつける",
+     "kana": "きをつける",
+     "romaji": "ki o tsukeru",
+     "ceb": "mag-amping"
+    }
+   ],
+   "speaking": [
+    {
+     "prompt_ceb": "Mogawas ka sa balay kay moadto ka sa trabaho. Unsa imong isulti?",
+     "prompt_trja": "仕事(しごと)に行(い)くので、家(いえ)を出(で)ます。何(なん)と言(い)いますか。",
+     "answer_ja": "いってきます。",
+     "answer_kana": "いってきます。",
+     "answer_romaji": "Ittekimasu.",
+     "asr": [
+      "行ってきます"
+     ],
+     "audio": "audio/unit-01b/s1-e1.mp3"
+    },
+    {
+     "prompt_ceb": "Niuli ka sa balay. Unsa imong isulti?",
+     "prompt_trja": "家(いえ)に帰(かえ)りました。何(なん)と言(い)いますか。",
+     "answer_ja": "ただいま。",
+     "answer_kana": "ただいま。",
+     "answer_romaji": "Tadaima.",
+     "asr": [
+      "只今",
+      "ただ今"
+     ],
+     "audio": "audio/unit-01b/s1-e2.mp3"
+    },
+    {
+     "prompt_ceb": "Niuli ang amahan sa imong bana o asawa ug niingon siya: 'Tadaima.' Tubaga siya.",
+     "prompt_trja": "夫(おっと)や妻(つま)のお父(とう)さんが帰(かえ)ってきて、「ただいま」と言(い)いました。答(こた)えてください。",
+     "answer_ja": "おかえりなさい。",
+     "answer_kana": "おかえりなさい。",
+     "answer_romaji": "Okaerinasai.",
+     "asr": [
+      "お帰りなさい"
+     ],
+     "audio": "audio/unit-01b/s1-e3.mp3"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title_ceb": "Sa dili pa mokaon ug human mokaon",
+   "title_ja": "食(た)べる前(まえ)と食(た)べたあと",
+   "speakers": {
+    "A": "Ikaw",
+    "B": "Inahan sa imong bana o asawa"
+   },
+   "speakers_trja": {
+    "A": "あなた",
+    "B": "夫(おっと)や妻(つま)のお母(かあ)さん"
+   },
+   "voices": {
+    "A": "m",
+    "B": "f"
+   },
+   "situation_ceb": "Gabii. Nagluto og panihapon ang inahan sa imong bana o asawa. Mangaon na mo.",
+   "situation_trja": "夜(よる)です。夫(おっと)や妻(つま)のお母(かあ)さんが、ばんごはんを作(つく)りました。これからいっしょに食(た)べます。",
+   "caution_ceb": "Kung mokaon ka dayon nga walay isulti, basin maghunahuna siya nga wala ka magpasalamat sa nagluto.",
+   "caution_trja": "何(なに)も言(い)わないですぐ食(た)べると、「作(つく)った人(ひと)に感謝(かんしゃ)していない」と思(おも)われるかもしれません。",
+   "safe_ceb": "Isulti ang 'Itadakimasu' sa dili pa ka mokaon, ug 'Gochisousama deshita' human nimo mokaon.",
+   "safe_trja": "食(た)べる前(まえ)に「いただきます」、食(た)べたあとに「ごちそうさまでした」と言(い)います。",
+   "dialogue": [
+    {
+     "speaker": "B",
+     "ja": "ごはんですよ。",
+     "kana": "ごはんですよ。",
+     "romaji": "Gohan desu yo.",
+     "ceb": "Kaon na ta.",
+     "audio": "audio/unit-01b/s2-l1.mp3"
+    },
+    {
+     "speaker": "A",
+     "ja": "はい。いただきます。",
+     "kana": "はい。いただきます。",
+     "romaji": "Hai. Itadakimasu.",
+     "ceb": "Sige. Kaon na ko.",
+     "audio": "audio/unit-01b/s2-l2.mp3"
+    },
+    {
+     "speaker": "A",
+     "ja": "おいしいです。",
+     "kana": "おいしいです。",
+     "romaji": "Oishii desu.",
+     "ceb": "Lami.",
+     "audio": "audio/unit-01b/s2-l3.mp3"
+    },
+    {
+     "speaker": "B",
+     "ja": "よかった。たくさん食べてね。",
+     "kana": "よかった。たくさんたべてね。",
+     "romaji": "Yokatta. Takusan tabete ne.",
+     "ceb": "Maayo. Kaon og daghan, ha.",
+     "audio": "audio/unit-01b/s2-l4.mp3"
+    },
+    {
+     "speaker": "A",
+     "ja": "ごちそうさまでした。",
+     "kana": "ごちそうさまでした。",
+     "romaji": "Gochisousama deshita.",
+     "ceb": "Salamat sa pagkaon.",
+     "audio": "audio/unit-01b/s2-l5.mp3"
+    }
+   ],
+   "expressions": [
+    {
+     "ja": "いただきます。",
+     "kana": "いただきます。",
+     "romaji": "Itadakimasu.",
+     "ceb": "Kaon na ko.",
+     "to": [
+      "family",
+      "inlaw"
+     ],
+     "asr": [
+      "頂きます"
+     ],
+     "audio": "audio/unit-01b/s2-e1.mp3"
+    },
+    {
+     "ja": "ごちそうさまでした。",
+     "kana": "ごちそうさまでした。",
+     "romaji": "Gochisousama deshita.",
+     "ceb": "Salamat sa pagkaon.",
+     "pair": "p1",
+     "to": [
+      "inlaw"
+     ],
+     "asr": [
+      "ご馳走様でした",
+      "ごちそう様でした"
+     ],
+     "audio": "audio/unit-01b/s2-e2.mp3"
+    },
+    {
+     "ja": "ごちそうさま。",
+     "kana": "ごちそうさま。",
+     "romaji": "Gochisousama.",
+     "ceb": "Salamat sa pagkaon.",
+     "pair": "p1",
+     "to": [
+      "family"
+     ],
+     "asr": [
+      "ご馳走様",
+      "ごちそう様"
+     ],
+     "audio": "audio/unit-01b/s2-e3.mp3",
+     "warn": "home"
+    },
+    {
+     "ja": "おいしいです。",
+     "kana": "おいしいです。",
+     "romaji": "Oishii desu.",
+     "ceb": "Lami.",
+     "pair": "p2",
+     "to": [
+      "inlaw"
+     ],
+     "asr": [
+      "美味しいです"
+     ],
+     "audio": "audio/unit-01b/s2-e4.mp3"
+    },
+    {
+     "ja": "おいしい。",
+     "kana": "おいしい。",
+     "romaji": "Oishii.",
+     "ceb": "Lami.",
+     "pair": "p2",
+     "to": [
+      "family"
+     ],
+     "asr": [
+      "美味しい"
+     ],
+     "audio": "audio/unit-01b/s2-e5.mp3",
+     "warn": "home"
+    }
+   ],
+   "notes_ceb": [
+    "Ang 'Itadakimasu' usa ka pagpasalamat sa nagluto ug sa pagkaon. Isulti kini bisan ikaw ra ang mokaon.",
+    "Sa Pilipinas, daghan ang mag-ampo sa dili pa mokaon. Ang 'Itadakimasu' dili pag-ampo sa usa ka relihiyon. Batasan kini sa tanan sa Japan.",
+    "Ang 'Gochisousama deshita' buot ipasabot: 'Salamat sa pagkaon.' Isulti pud kini sa kan-anan inig-gawas nimo.",
+    "Ang 'deshita' maoy naghimo nga matinahuron ang 'Gochisousama'. Ang 'desu' maoy naghimo nga matinahuron ang 'Oishii'."
+   ],
+   "notes_trja": [
+    "「いただきます」は、作(つく)った人(ひと)と食(た)べものへの感謝(かんしゃ)のことばです。一人(ひとり)で食(た)べるときにも言(い)います。",
+    "フィリピンでは、食(た)べる前(まえ)においのりをする人(ひと)が多(おお)いです。「いただきます」は、宗教(しゅうきょう)のおいのりではありません。日本(にほん)でみんながする習慣(しゅうかん)です。",
+    "「ごちそうさまでした」の意味(いみ)は「食事(しょくじ)をありがとう」です。食堂(しょくどう)やレストランを出(で)るときにも言(い)います。",
+    "「でした」がつくと、「ごちそうさま」がていねいになります。「です」がつくと、「おいしい」がていねいになります。"
+   ],
+   "vocab": [
+    {
+     "ja": "ごはん",
+     "kana": "ごはん",
+     "romaji": "gohan",
+     "ceb": "pagkaon; kan-on"
+    },
+    {
+     "ja": "食べる",
+     "kana": "たべる",
+     "romaji": "taberu",
+     "ceb": "mokaon"
+    },
+    {
+     "ja": "おいしい",
+     "kana": "おいしい",
+     "romaji": "oishii",
+     "ceb": "lami"
+    },
+    {
+     "ja": "たくさん",
+     "kana": "たくさん",
+     "romaji": "takusan",
+     "ceb": "daghan"
+    }
+   ],
+   "speaking": [
+    {
+     "prompt_ceb": "Mangaon na mo. Unsa imong isulti sa dili pa ka mokaon?",
+     "prompt_trja": "これから食(た)べます。食(た)べる前(まえ)に何(なん)と言(い)いますか。",
+     "answer_ja": "いただきます。",
+     "answer_kana": "いただきます。",
+     "answer_romaji": "Itadakimasu.",
+     "asr": [
+      "頂きます"
+     ],
+     "audio": "audio/unit-01b/s2-e1.mp3"
+    },
+    {
+     "prompt_ceb": "Nahuman ka og kaon. Ang inahan sa imong bana o asawa ang nagluto. Unsa imong isulti?",
+     "prompt_trja": "食(た)べ終(お)わりました。作(つく)ったのは夫(おっと)や妻(つま)のお母(かあ)さんです。何(なん)と言(い)いますか。",
+     "answer_ja": "ごちそうさまでした。",
+     "answer_kana": "ごちそうさまでした。",
+     "answer_romaji": "Gochisousama deshita.",
+     "asr": [
+      "ご馳走様でした",
+      "ごちそう様でした"
+     ],
+     "audio": "audio/unit-01b/s2-e2.mp3"
+    },
+    {
+     "prompt_ceb": "Nahuman ka og kaon. Ang imong bana o asawa ang nagluto. Unsa imong isulti?",
+     "prompt_trja": "食(た)べ終(お)わりました。作(つく)ったのは夫(おっと)や妻(つま)です。何(なん)と言(い)いますか。",
+     "answer_ja": "ごちそうさま。",
+     "answer_kana": "ごちそうさま。",
+     "answer_romaji": "Gochisousama.",
+     "asr": [
+      "ご馳走様",
+      "ごちそう様"
+     ],
+     "audio": "audio/unit-01b/s2-e3.mp3"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title_ceb": "Buntag ug gabii uban sa ginikanan sa imong bana o asawa",
+   "title_ja": "夫(おっと)や妻(つま)の両親(りょうしん)に、朝(あさ)と夜(よる)のあいさつ",
+   "speakers": {
+    "A": "Ikaw",
+    "B": "Amahan sa imong bana o asawa"
+   },
+   "speakers_trja": {
+    "A": "あなた",
+    "B": "夫(おっと)や妻(つま)のお父(とう)さん"
+   },
+   "voices": {
+    "A": "f",
+    "B": "m"
+   },
+   "situation_ceb": "Nagpuyo ka uban sa ginikanan sa imong bana o asawa. Buntag, nakita nimo ang amahan. Sa gabii, matulog na ka.",
+   "situation_trja": "あなたは夫(おっと)や妻(つま)の両親(りょうしん)といっしょに住(す)んでいます。朝(あさ)、お父(とう)さんに会(あ)いました。夜(よる)、あなたはもうねます。",
+   "caution_ceb": "Pamilya sila, pero mas magulang sila nimo. Kung mubo nga porma ang imong gamiton sukad sa sinugdanan, basin maghunahuna sila nga wala kay respeto, bisan wala silay isulti.",
+   "caution_trja": "家族(かぞく)ですが、あなたより年上(としうえ)です。はじめから短(みじか)い形(かたち)を使(つか)うと、何(なに)も言(い)われなくても、「礼(れい)ぎを知(し)らない」と思(おも)われるかもしれません。",
+   "safe_ceb": "Gamita ang matinahuron nga porma: 'Ohayou gozaimasu' ug 'Oyasuminasai'.",
+   "safe_trja": "ていねいな形(かたち)を使(つか)います。「おはようございます」と「おやすみなさい」です。",
+   "dialogue": [
+    {
+     "speaker": "A",
+     "ja": "お父さん、おはようございます。",
+     "kana": "おとうさん、おはようございます。",
+     "romaji": "Otousan, ohayou gozaimasu.",
+     "ceb": "Pa, maayong buntag.",
+     "audio": "audio/unit-01b/s3-l1.mp3"
+    },
+    {
+     "speaker": "B",
+     "ja": "おはよう。よくねむれた？",
+     "kana": "おはよう。よくねむれた？",
+     "romaji": "Ohayou. Yoku nemureta?",
+     "ceb": "Maayong buntag. Nakatulog ka og maayo?",
+     "audio": "audio/unit-01b/s3-l2.mp3"
+    },
+    {
+     "speaker": "A",
+     "ja": "はい、よくねむれました。",
+     "kana": "はい、よくねむれました。",
+     "romaji": "Hai, yoku nemuremashita.",
+     "ceb": "Oo, nakatulog ko og maayo.",
+     "audio": "audio/unit-01b/s3-l3.mp3"
+    },
+    {
+     "speaker": "A",
+     "ja": "おやすみなさい。",
+     "kana": "おやすみなさい。",
+     "romaji": "Oyasuminasai.",
+     "ceb": "Maayong pagkatulog.",
+     "audio": "audio/unit-01b/s3-l4.mp3"
+    },
+    {
+     "speaker": "B",
+     "ja": "おやすみ。",
+     "kana": "おやすみ。",
+     "romaji": "Oyasumi.",
+     "ceb": "Maayong pagkatulog.",
+     "audio": "audio/unit-01b/s3-l5.mp3"
+    }
+   ],
+   "expressions": [
+    {
+     "ja": "おはようございます。",
+     "kana": "おはようございます。",
+     "romaji": "Ohayou gozaimasu.",
+     "ceb": "Maayong buntag.",
+     "pair": "p1",
+     "to": [
+      "inlaw",
+      "neighbor"
+     ],
+     "audio": "audio/unit-01b/s3-e1.mp3"
+    },
+    {
+     "ja": "おはよう。",
+     "kana": "おはよう。",
+     "romaji": "Ohayou.",
+     "ceb": "Maayong buntag.",
+     "pair": "p1",
+     "to": [
+      "family"
+     ],
+     "audio": "audio/unit-01b/s3-e2.mp3",
+     "warn": "home"
+    },
+    {
+     "ja": "おやすみなさい。",
+     "kana": "おやすみなさい。",
+     "romaji": "Oyasuminasai.",
+     "ceb": "Maayong pagkatulog.",
+     "pair": "p2",
+     "to": [
+      "inlaw"
+     ],
+     "asr": [
+      "お休みなさい"
+     ],
+     "audio": "audio/unit-01b/s3-e3.mp3"
+    },
+    {
+     "ja": "おやすみ。",
+     "kana": "おやすみ。",
+     "romaji": "Oyasumi.",
+     "ceb": "Maayong pagkatulog.",
+     "pair": "p2",
+     "to": [
+      "family"
+     ],
+     "asr": [
+      "お休み"
+     ],
+     "audio": "audio/unit-01b/s3-e4.mp3",
+     "warn": "home"
+    }
+   ],
+   "notes_ceb": [
+    "Tawga sila og 'Otousan' (Papa) ug 'Okaasan' (Mama). Ayaw sila tawga sa ilang ngalan.",
+    "Ang amahan nigamit sa mubo nga porma ('Ohayou', 'Oyasumi'), pero ikaw nitubag sa matinahuron nga porma. Parehas kini sa imong amo sa Leksyon 1.",
+    "Sa imong bana o asawa ug sa imong mga anak, 'Ohayou' ug 'Oyasumi' ang isulti.",
+    "Kung moingon ang ginikanan nga pwede ra ang mubo nga porma, sunda sila."
+   ],
+   "notes_trja": [
+    "「お父(とう)さん」「お母(かあ)さん」とよびます。名前(なまえ)ではよびません。",
+    "お父(とう)さんは短(みじか)い形(かたち)を使(つか)いました（「おはよう」「おやすみ」）。でも、あなたはていねいな形(かたち)で答(こた)えました。第(だい)1課(か)の上司(じょうし)のときと同(おな)じです。",
+    "夫(おっと)や妻(つま)、子(こ)どもには、「おはよう」「おやすみ」と言(い)います。",
+    "両親(りょうしん)が「短(みじか)い形(かたち)でいいよ」と言(い)ったら、そうしてください。"
+   ],
+   "vocab": [
+    {
+     "ja": "お父さん",
+     "kana": "おとうさん",
+     "romaji": "otousan",
+     "ceb": "amahan; Papa"
+    },
+    {
+     "ja": "お母さん",
+     "kana": "おかあさん",
+     "romaji": "okaasan",
+     "ceb": "inahan; Mama"
+    },
+    {
+     "ja": "夜",
+     "kana": "よる",
+     "romaji": "yoru",
+     "ceb": "gabii"
+    },
+    {
+     "ja": "ねる",
+     "kana": "ねる",
+     "romaji": "neru",
+     "ceb": "matulog"
+    }
+   ],
+   "speaking": [
+    {
+     "prompt_ceb": "Buntag. Nakita nimo ang amahan sa imong bana o asawa. Unsa imong isulti?",
+     "prompt_trja": "朝(あさ)です。夫(おっと)や妻(つま)のお父(とう)さんに会(あ)いました。何(なん)と言(い)いますか。",
+     "answer_ja": "おはようございます。",
+     "answer_kana": "おはようございます。",
+     "answer_romaji": "Ohayou gozaimasu.",
+     "audio": "audio/unit-01b/s3-e1.mp3"
+    },
+    {
+     "prompt_ceb": "Gabii. Matulog na ka. Unsa imong isulti sa ginikanan sa imong bana o asawa?",
+     "prompt_trja": "夜(よる)です。もうねます。夫(おっと)や妻(つま)の両親(りょうしん)に何(なん)と言(い)いますか。",
+     "answer_ja": "おやすみなさい。",
+     "answer_kana": "おやすみなさい。",
+     "answer_romaji": "Oyasuminasai.",
+     "asr": [
+      "お休みなさい"
+     ],
+     "audio": "audio/unit-01b/s3-e3.mp3"
+    },
+    {
+     "prompt_ceb": "Gabii. Matulog na ang imong anak. Unsa imong isulti sa imong anak?",
+     "prompt_trja": "夜(よる)です。子(こ)どもがもうねます。子(こ)どもに何(なん)と言(い)いますか。",
+     "answer_ja": "おやすみ。",
+     "answer_kana": "おやすみ。",
+     "answer_romaji": "Oyasumi.",
+     "asr": [
+      "お休み"
+     ],
+     "audio": "audio/unit-01b/s3-e4.mp3"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title_ceb": "Pagtimbaya sa silingan",
+   "title_ja": "近所(きんじょ)の人(ひと)へのあいさつ",
+   "speakers": {
+    "A": "Ikaw",
+    "B": "Yamada-san (silingan)"
+   },
+   "speakers_trja": {
+    "A": "あなた",
+    "B": "山田(やまだ)さん（近所(きんじょ)の人(ひと)）"
+   },
+   "voices": {
+    "A": "m",
+    "B": "f"
+   },
+   "situation_ceb": "Hapon. Nigawas ka sa balay ug nakita nimo ang imong silingan nga si Yamada-san.",
+   "situation_trja": "昼(ひる)です。家(いえ)を出(で)たら、近所(きんじょ)の山田(やまだ)さんに会(あ)いました。",
+   "caution_ceb": "Kung molabay ka lang nga walay isulti, basin maghunahuna ang silingan nga wala nimo siya tagda. Sa Japan, importante ang pagtimbaya sa silingan, bisan dili mo suod.",
+   "caution_trja": "何(なに)も言(い)わないで通(とお)ると、「自分(じぶん)を無視(むし)した」と思(おも)われるかもしれません。日本(にほん)では、親(した)しくなくても、近所(きんじょ)の人(ひと)へのあいさつは大切(たいせつ)です。",
+   "safe_ceb": "Isulti lang ang 'Konnichiwa'. Igo na kana.",
+   "safe_trja": "「こんにちは」と言(い)うだけで、だいじょうぶです。",
+   "dialogue": [
+    {
+     "speaker": "A",
+     "ja": "こんにちは。",
+     "kana": "こんにちは。",
+     "romaji": "Konnichiwa.",
+     "ceb": "Maayong hapon.",
+     "audio": "audio/unit-01b/s4-l1.mp3"
+    },
+    {
+     "speaker": "B",
+     "ja": "こんにちは。いいお天気ですね。",
+     "kana": "こんにちは。いいおてんきですね。",
+     "romaji": "Konnichiwa. Ii otenki desu ne.",
+     "ceb": "Maayong hapon. Nindot ang panahon, no?",
+     "audio": "audio/unit-01b/s4-l2.mp3"
+    },
+    {
+     "speaker": "A",
+     "ja": "そうですね。",
+     "kana": "そうですね。",
+     "romaji": "Sou desu ne.",
+     "ceb": "Mao gyud.",
+     "audio": "audio/unit-01b/s4-l3.mp3"
+    },
+    {
+     "speaker": "B",
+     "ja": "おでかけですか。",
+     "kana": "おでかけですか。",
+     "romaji": "Odekake desu ka.",
+     "ceb": "Naa kay adtoan?",
+     "audio": "audio/unit-01b/s4-l4.mp3"
+    },
+    {
+     "speaker": "A",
+     "ja": "はい、ちょっと買い物に。",
+     "kana": "はい、ちょっとかいものに。",
+     "romaji": "Hai, chotto kaimono ni.",
+     "ceb": "Oo, mamalit ko kadiyot.",
+     "audio": "audio/unit-01b/s4-l5.mp3"
+    },
+    {
+     "speaker": "B",
+     "ja": "いってらっしゃい。",
+     "kana": "いってらっしゃい。",
+     "romaji": "Itterasshai.",
+     "ceb": "Sige, pag-amping.",
+     "audio": "audio/unit-01b/s4-l6.mp3"
+    },
+    {
+     "speaker": "A",
+     "ja": "いってきます。",
+     "kana": "いってきます。",
+     "romaji": "Ittekimasu.",
+     "ceb": "Adto na ko.",
+     "audio": "audio/unit-01b/s4-l7.mp3"
+    }
+   ],
+   "expressions": [
+    {
+     "ja": "こんにちは。",
+     "kana": "こんにちは。",
+     "romaji": "Konnichiwa.",
+     "ceb": "Maayong hapon.",
+     "to": [
+      "neighbor"
+     ],
+     "asr": [
+      "今日は"
+     ],
+     "audio": "audio/unit-01b/s4-e1.mp3"
+    },
+    {
+     "ja": "こんばんは。",
+     "kana": "こんばんは。",
+     "romaji": "Konbanwa.",
+     "ceb": "Maayong gabii.",
+     "to": [
+      "neighbor"
+     ],
+     "asr": [
+      "今晩は"
+     ],
+     "audio": "audio/unit-01b/s4-e2.mp3"
+    },
+    {
+     "ja": "そうですね。",
+     "kana": "そうですね。",
+     "romaji": "Sou desu ne.",
+     "ceb": "Mao gyud.",
+     "pair": "p1",
+     "to": [
+      "neighbor",
+      "inlaw"
+     ],
+     "audio": "audio/unit-01b/s4-e3.mp3"
+    },
+    {
+     "ja": "そうだね。",
+     "kana": "そうだね。",
+     "romaji": "Sou da ne.",
+     "ceb": "Mao gyud.",
+     "pair": "p1",
+     "to": [
+      "family"
+     ],
+     "audio": "audio/unit-01b/s4-e4.mp3",
+     "warn": "home"
+    }
+   ],
+   "notes_ceb": [
+    "Ang 'Konnichiwa' para sa adlaw, ug ang 'Konbanwa' para sa gabii. Walay mubo nga porma niini. Sagad dili kini isulti sa kaugalingong pamilya sa balay.",
+    "Ang 'Ii otenki desu ne' dili tinuod nga pangutana bahin sa panahon. Paagi kini sa pagtimbaya. Tubaga lang og 'Sou desu ne'.",
+    "Ang 'Odekake desu ka' parehas sa 'Asa ka?' sa Binisaya: pagtimbaya ra kini. Dili kinahanglan nga isulti nimo kung asa gyud ka moadto.",
+    "Sa silingan, gamita ang matinahuron nga porma, bisan dugay na mong magkaila."
+   ],
+   "notes_trja": [
+    "「こんにちは」は昼(ひる)、「こんばんは」は夜(よる)に使(つか)います。短(みじか)い形(かたち)はありません。家(いえ)の中(なか)で自分(じぶん)の家族(かぞく)には、ふつう言(い)いません。",
+    "「いいお天気(てんき)ですね」は、天気(てんき)についての本当(ほんとう)の質問(しつもん)ではありません。あいさつの一(ひと)つです。「そうですね」と答(こた)えればいいです。",
+    "「おでかけですか」は、セブアノ語(ご)の「Asa ka?」と同(おな)じで、ただのあいさつです。本当(ほんとう)に行(い)く所(ところ)を言(い)わなくてもいいです。",
+    "近所(きんじょ)の人(ひと)には、長(なが)く知(し)っている人(ひと)でも、ていねいな形(かたち)を使(つか)います。"
+   ],
+   "vocab": [
+    {
+     "ja": "近所",
+     "kana": "きんじょ",
+     "romaji": "kinjo",
+     "ceb": "kasilinganan"
+    },
+    {
+     "ja": "天気",
+     "kana": "てんき",
+     "romaji": "tenki",
+     "ceb": "panahon"
+    },
+    {
+     "ja": "買い物",
+     "kana": "かいもの",
+     "romaji": "kaimono",
+     "ceb": "pagpamalit"
+    },
+    {
+     "ja": "ちょっと",
+     "kana": "ちょっと",
+     "romaji": "chotto",
+     "ceb": "kadiyot"
+    }
+   ],
+   "speaking": [
+    {
+     "prompt_ceb": "Hapon. Nakita nimo ang imong silingan. Unsa imong isulti?",
+     "prompt_trja": "昼(ひる)です。近所(きんじょ)の人(ひと)に会(あ)いました。何(なん)と言(い)いますか。",
+     "answer_ja": "こんにちは。",
+     "answer_kana": "こんにちは。",
+     "answer_romaji": "Konnichiwa.",
+     "asr": [
+      "今日は"
+     ],
+     "audio": "audio/unit-01b/s4-e1.mp3"
+    },
+    {
+     "prompt_ceb": "Niingon ang silingan: 'Ii otenki desu ne.' Tubaga siya.",
+     "prompt_trja": "近所(きんじょ)の人(ひと)が「いいお天気(てんき)ですね」と言(い)いました。答(こた)えてください。",
+     "answer_ja": "そうですね。",
+     "answer_kana": "そうですね。",
+     "answer_romaji": "Sou desu ne.",
+     "audio": "audio/unit-01b/s4-e3.mp3"
+    },
+    {
+     "prompt_ceb": "Mogawas ka, ug niingon ang silingan: 'Itterasshai.' Tubaga siya.",
+     "prompt_trja": "出(で)かけるとき、近所(きんじょ)の人(ひと)が「いってらっしゃい」と言(い)いました。答(こた)えてください。",
+     "answer_ja": "いってきます。",
+     "answer_kana": "いってきます。",
+     "answer_romaji": "Ittekimasu.",
+     "asr": [
+      "行ってきます"
+     ],
+     "audio": "audio/unit-01b/s1-e1.mp3"
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "section": "vocab",
+   "question_ceb": "Unsa ang kahulogan sa 'kaeru'?",
+   "question_trja": "「かえる」の意味(いみ)は何(なん)ですか。",
+   "question_ja": "「かえる」は どういう 意味ですか。",
+   "question_kana": "「かえる」は どういう いみですか。",
+   "audio": null,
+   "choices": [
+    "mokaon",
+    "mouli",
+    "matulog",
+    "mamalit"
+   ],
+   "choices_trja": [
+    "食(た)べる",
+    "帰(かえ)る",
+    "ねる",
+    "買(か)い物(もの)をする"
+   ],
+   "answer": 1,
+   "explanation_ceb": "Ang 'kaeru' (帰る) kay 'mouli'. Ang 'Okaeri' gikan niini nga pulong.",
+   "explanation_trja": "「かえる」（帰(かえ)る）は mouli です。「おかえり」はこのことばから来(き)ています。"
+  },
+  {
+   "section": "vocab",
+   "question_ceb": "Unsaon pagbasa niini nga kanji?",
+   "question_trja": "この漢字(かんじ)はどう読(よ)みますか。",
+   "question_ja": "「夜」は どう 読みますか。",
+   "question_kana": "「夜」は どう よみますか。",
+   "audio": null,
+   "choices": [
+    "あさ",
+    "ひる",
+    "よる",
+    "いえ"
+   ],
+   "answer": 2,
+   "explanation_ceb": "Ang 夜 basahon og 'yoru' (よる). Ang kahulogan: gabii.",
+   "explanation_trja": "「夜(よる)」は「よる」と読(よ)みます。意味(いみ)は gabii です。"
+  },
+  {
+   "section": "expression",
+   "question_ceb": "Ang B kay amahan sa imong bana o asawa. Gabii na, ug matulog na ka. Unsa ang angay isulti ni A?",
+   "question_trja": "Bは夫(おっと)や妻(つま)のお父(とう)さんです。夜(よる)です。あなたはもうねます。Aは何(なん)と言(い)えばいいですか。",
+   "question_ja": "A「（　　）」\nB「おやすみ。」",
+   "question_kana": "A「（　　）」\nB「おやすみ。」",
+   "audio": null,
+   "choices": [
+    "おやすみ",
+    "おやすみなさい",
+    "ただいま",
+    {
+     "ja": "お先に失礼します",
+     "kana": "おさきにしつれいします"
+    }
+   ],
+   "answer": 1,
+   "explanation_ceb": "Sa ginikanan sa imong bana o asawa, isulti ang tibuok nga 'Oyasuminasai'. Ang 'Oyasumi' para sa imong bana o asawa ug sa imong mga anak. Ang 'Osaki ni shitsurei shimasu' para sa trabahoan.",
+   "explanation_trja": "夫(おっと)や妻(つま)の両親(りょうしん)には「おやすみなさい」と全部(ぜんぶ)言(い)います。「おやすみ」は夫(おっと)や妻(つま)、子(こ)どもに言(い)います。「お先(さき)に失礼(しつれい)します」は職場(しょくば)のことばです。"
+  },
+  {
+   "section": "expression",
+   "question_ceb": "Mangaon na mo. Unsa ang isulti sa dili pa mokaon?",
+   "question_trja": "これから食(た)べます。食(た)べる前(まえ)に何(なん)と言(い)いますか。",
+   "question_ja": "A「ごはんですよ。」\nB「はい。（　　）」",
+   "question_kana": "A「ごはんですよ。」\nB「はい。（　　）」",
+   "audio": null,
+   "choices": [
+    "ごちそうさまでした",
+    "いただきます",
+    "いってきます",
+    "おかえりなさい"
+   ],
+   "answer": 1,
+   "explanation_ceb": "'Itadakimasu' ang isulti sa dili pa mokaon. 'Gochisousama deshita' ang isulti human mokaon.",
+   "explanation_trja": "食(た)べる前(まえ)は「いただきます」です。食(た)べたあとは「ごちそうさまでした」です。"
+  },
+  {
+   "section": "listening",
+   "question_ceb": "Paminawa. Unsa ang gibuhat sa babaye?",
+   "question_trja": "聞(き)いてください。女(おんな)の人(ひと)は何(なに)をしましたか。",
+   "question_ja": "おんなの 人は 何を しましたか。",
+   "question_kana": "おんなの ひとは なにを しましたか。",
+   "audio": "audio/unit-01b/q5.mp3",
+   "script": [
+    {
+     "voice": "f",
+     "ja": "ただいま。",
+     "kana": "ただいま。"
+    },
+    {
+     "voice": "m",
+     "ja": "おかえり。",
+     "kana": "おかえり。"
+    }
+   ],
+   "choices": [
+    "いえに かえりました",
+    "いえを でました",
+    "ごはんを たべました",
+    "ねました"
+   ],
+   "answer": 0,
+   "explanation_ceb": "Ang babaye niingon og 'Tadaima'. Niuli siya sa balay.",
+   "explanation_trja": "女(おんな)の人(ひと)は「ただいま」と言(い)いました。家(いえ)に帰(かえ)りました。"
+  },
+  {
+   "section": "listening",
+   "question_ceb": "Paminawa. Kinsa ang gitimbaya sa babaye?",
+   "question_trja": "聞(き)いてください。女(おんな)の人(ひと)は、だれにあいさつをしましたか。",
+   "question_ja": "おんなの 人は だれに あいさつを しましたか。",
+   "question_kana": "おんなの ひとは だれに あいさつを しましたか。",
+   "audio": "audio/unit-01b/q6.mp3",
+   "script": [
+    {
+     "voice": "f",
+     "ja": "お父さん、おはようございます。",
+     "kana": "おとうさん、おはようございます。"
+    },
+    {
+     "voice": "m",
+     "ja": "おはよう。",
+     "kana": "おはよう。"
+    }
+   ],
+   "choices": [
+    "おとうさん",
+    "こども",
+    "きんじょの ひと",
+    "かいしゃの ひと"
+   ],
+   "answer": 0,
+   "explanation_ceb": "Ang babaye niingon og 'Otousan, ohayou gozaimasu'. Gitimbaya niya ang amahan sa matinahuron nga porma.",
+   "explanation_trja": "女(おんな)の人(ひと)は「お父(とう)さん、おはようございます」と言(い)いました。お父(とう)さんに、ていねいな形(かたち)であいさつをしました。"
+  },
+  {
+   "section": "reading",
+   "question_ceb": "Basaha ang sulat. Mokaon ba si Maria og panihapon sa balay karong gabii?",
+   "question_trja": "メモを読(よ)んでください。マリアさんは今夜(こんや)、家(いえ)でばんごはんを食(た)べますか。",
+   "passage_ja": "お母さんへ\nきょうは おそく なります。\nばんごはんは いりません。\nいってきます。\nマリア",
+   "passage_kana": "おかあさんへ\nきょうは おそく なります。\nばんごはんは いりません。\nいってきます。\nマリア",
+   "question_ja": "マリアさんは きょう 家で ばんごはんを 食べますか。",
+   "question_kana": "マリアさんは きょう いえで ばんごはんを たべますか。",
+   "audio": null,
+   "choices": [
+    "はい、たべます",
+    "いいえ、たべません",
+    "わかりません"
+   ],
+   "answer": 1,
+   "explanation_ceb": "Si Maria nisulat og 'Bangohan wa irimasen'. Ang buot ipasabot: dili siya mokaon og panihapon sa balay.",
+   "explanation_trja": "マリアさんは「ばんごはんは いりません」と書(か)きました。家(いえ)でばんごはんを食(た)べない、という意味(いみ)です。"
+  },
+  {
+   "section": "reading",
+   "question_ceb": "Basaha ang sulat. Nganong gisulat ni Maria kini?",
+   "question_trja": "メモを読(よ)んでください。マリアさんはなぜこれを書(か)きましたか。",
+   "passage_ja": "山田さんへ\nきのうは おかしを ありがとうございました。\nとても おいしかったです。\nマリア",
+   "passage_kana": "やまださんへ\nきのうは おかしを ありがとうございました。\nとても おいしかったです。\nマリア",
+   "question_ja": "マリアさんは なぜ この メモを 書きましたか。",
+   "question_kana": "マリアさんは なぜ この メモを かきましたか。",
+   "audio": null,
+   "choices": [
+    "おれいを いいたいから",
+    "あやまりたいから",
+    "おかしを あげたいから",
+    "いえに かえりたいから"
+   ],
+   "answer": 0,
+   "explanation_ceb": "Si Maria nisulat og 'Arigatou gozaimashita' ug 'Oishikatta desu'. Nagpasalamat siya sa silingan. Matinahuron nga porma ang iyang gigamit.",
+   "explanation_trja": "マリアさんは「ありがとうございました」「おいしかったです」と書(か)きました。近所(きんじょ)の人(ひと)にお礼(れい)を言(い)っています。ていねいな形(かたち)を使(つか)っています。"
+  }
+ ]
+}

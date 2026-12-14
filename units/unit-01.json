@@ -25,11 +25,13 @@
       {
         "head_ceb": "Duha ka porma: matinahuron ug mubo",
         "text_ceb": [
-          "Sa imong amo, sa kustomer, ug sa tawo nga dili pa nimo suod: gamita ang matinahuron nga porma ('Ohayou gozaimasu'). Sa suod nga kauban ug sa higala: pwede ang mubo nga porma ('Ohayou')."
+          "Sa imong amo, sa kustomer, ug sa tawo nga dili pa nimo suod: gamita ang matinahuron nga porma ('Ohayou gozaimasu'). Sa suod nga kauban ug sa higala: pwede ang mubo nga porma ('Ohayou').",
+"Dili lang sa trabahoan. Sa silingan ug sa ginikanan sa imong bana o asawa, matinahuron nga porma pud ang gamiton. Sa imong bana o asawa ug sa imong mga anak, mubo nga porma. Tun-an nimo kini sa sunod nga leksyon."
         ],
         "head_trja": "2つの形(かたち)：ていねいな形(かたち)と短(みじか)い形(かたち)",
         "text_trja": [
-          "上司(じょうし)、お客(きゃく)さん、まだ親(した)しくない人(ひと)には、ていねいな形(かたち)を使(つか)います（「おはようございます」）。親(した)しい仲間(なかま)や友(とも)だちには、短(みじか)い形(かたち)でもいいです（「おはよう」）。"
+          "上司(じょうし)、お客(きゃく)さん、まだ親(した)しくない人(ひと)には、ていねいな形(かたち)を使(つか)います（「おはようございます」）。親(した)しい仲間(なかま)や友(とも)だちには、短(みじか)い形(かたち)でもいいです（「おはよう」）。",
+"職場(しょくば)だけではありません。近所(きんじょ)の人(ひと)や、夫(おっと)や妻(つま)の両親(りょうしん)にも、ていねいな形(かたち)を使(つか)います。夫(おっと)や妻(つま)、子(こ)どもには、短(みじか)い形(かたち)を使(つか)います。これは次(つぎ)の課(か)で習(なら)います。"
         ]
       },
       {
@@ -64,6 +66,7 @@
     "check": [
       { "question_ceb": "Mas bata nimo ang imong amo. Unsa nga porma ang imong gamiton?", "choices_ceb": ["Matinahuron nga porma", "Mubo nga porma"], "answer": 0, "explanation_ceb": "Ang posisyon ang tan-awon, dili ang edad.", "question_trja": "上司(じょうし)はあなたより年下(としした)です。どちらの形(かたち)を使(つか)いますか。", "choices_trja": ["ていねいな形(かたち)", "短(みじか)い形(かたち)"], "explanation_trja": "年(とし)ではなく、立場(たちば)で決(き)まります。" },
       { "question_ceb": "Ang imong amo niingon nimo og 'Ohayou'. Unsa imong itubag?", "choices_ceb": ["'Ohayou'", "'Ohayou gozaimasu'"], "answer": 1, "explanation_ceb": "Ang imong amo pwede mogamit sa mubo nga porma. Pero ikaw, tubaga siya sa matinahuron nga porma.", "question_trja": "上司(じょうし)があなたに「おはよう」と言(い)いました。何(なん)と答(こた)えますか。", "choices_trja": ["「おはよう」", "「おはようございます」"], "explanation_trja": "上司(じょうし)は短(みじか)い形(かたち)を使(つか)うことがあります。でも、あなたはていねいな形(かたち)で答(こた)えてください。" },
+      {"question_ceb": "Nakita nimo ang imong silingan sa buntag. Unsa imong isulti?", "choices_ceb": ["'Ohayou'", "'Ohayou gozaimasu'"], "answer": 1, "explanation_ceb": "Sa silingan, matinahuron nga porma ang gamiton, parehas sa trabahoan.", "question_trja": "朝(あさ)、近所(きんじょ)の人(ひと)に会(あ)いました。何(なん)と言(い)いますか。", "choices_trja": ["「おはよう」", "「おはようございます」"], "explanation_trja": "近所(きんじょ)の人(ひと)には、職場(しょくば)と同(おな)じように、ていねいな形(かたち)を使(つか)います。"},
       {
         "question_ceb": "Gigamit nimo ang mubo nga porma sa imong amo. Wala siyay gisulti. Okay ra ba?",
         "choices_ceb": [

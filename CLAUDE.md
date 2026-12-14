@@ -19,6 +19,9 @@ The learners pay to learn Japanese for work, so the difference between polite an
 - Every unit: an intro that explains the culture behind its expressions; every scene: `caution_ceb` (what people think if you get it wrong);
   every expression: `to` (who it is for); at least one quiz question that makes the learner choose the form by who they talk to.
 - The learner practises saying polite forms only. Short forms (`"warn": "casual"`) are for listening and recognising.
+- Work and home near each other (owner, 2026-12-14): after a work unit, a home/daily-life unit teaches the same function (e.g. unit 1 → 1B),
+  and its intro first says how it differs from the work unit and why. Home units: short forms for husband/wife and children are practised
+  aloud (`"warn": "home"`); polite forms for the spouse's parents and neighbors. `to` values: boss, coworker, close, customer, family, inlaw, neighbor.
 
 ## Japanese translation of the Cebuano (owner's instruction, 2026-12-14)
 The owner cannot read Cebuano, and some learners will want Japanese later. The 日本語 switch shows a Japanese translation under every Cebuano text.
