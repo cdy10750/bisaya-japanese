@@ -200,3 +200,8 @@ ul.vocab li{display:grid;grid-template-columns:minmax(84px,auto) 1fr;grid-templa
 .tr-ja{display:block;font-family:var(--font-ja);font-size:.86em;font-weight:400;color:var(--muted);line-height:2;margin-top:2px;text-transform:none;letter-spacing:0;font-style:normal}
 .tr-ja rt{font-size:.6em}
 :root[data-ja="off"] .tr-ja{display:none}
+
+/* 色のついたボタンの中の訳は、ボタンの文字の色に合わせる */
+.btn.primary .tr-ja{color:inherit;opacity:.9}
+.btn-dest{display:block;font-size:.85em;font-weight:400;margin-top:2px}
+.btn.primary rt{color:inherit}

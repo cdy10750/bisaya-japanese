@@ -390,6 +390,10 @@ async function renderUnit(id) {
   const introRead = !unit.intro || !!(s.intro && s.intro[id]);
   const startHref = !introRead ? `#/u/${id}/intro` : (firstOpen ? `#/u/${id}/s/${firstOpen.id}` : `#/u/${id}/quiz`);
   const anyDone = doneScenes(unit) > 0;
+  // ボタンの行き先（次に開くもの）を、ボタンの中に書く
+  const nextTitle = !introRead ? { ceb: unit.intro.title_ceb, ja: unit.intro.title_ja }
+    : firstOpen ? { ceb: firstOpen.title_ceb, ja: firstOpen.title_ja }
+    : null;
 
   put(document.getElementById('app'),
     el('div', { class: 'hero' },
@@ -397,7 +401,8 @@ async function renderUnit(id) {
       el('h1', {}, unit.title_ceb),
       el('p', { class: 'sub', lang: 'ja' }, rubyNodes(unit.title_ja || '')),
       unit.draft ? el('p', { class: 'pill draft' }, t('draft_note')) : null),
-    el('a', { class: 'btn primary block', href: startHref }, anyDone ? t('continue') : t('start')),
+    el('a', { class: 'btn primary block', href: startHref }, anyDone || introRead && unit.intro ? t('continue') : t('start'),
+      el('span', { class: 'btn-dest' }, ...(nextTitle ? [el('span', { class: 'no-gloss' }, nextTitle.ceb), tj(nextTitle.ja)] : [t('quiz')]))),
     el('ol', { class: 'scenes' },
       unit.intro ? el('li', {}, el('a', { class: `scene-link${introRead ? ' done' : ''}`, href: `#/u/${id}/intro` },
         el('span', { class: 'num' }, introRead ? '✓' : '!'),
