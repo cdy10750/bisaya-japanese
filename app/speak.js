@@ -8,7 +8,23 @@ let blocked = false;          // マイクが使えないとわかったら true
 const mounted = new Set();    // 画面に出ている判定部品（マイクが使えないとわかったら描き直す）
 let active = null;            // いま聞き取り中の認識
 
-export const micMode = () => !!SR && !blocked;
+
+// Claude の確認用ページ（artifact）の中では、ブラウザのマイクが止められている。
+// そこではページに用意された「dictation」（話した言葉を文字にする機能）があれば、それを使う。
+let dict = null;
+let dictTarget = null;        // いま dictation の結果を待っている部品 { onText, onIdle }
+if (typeof window !== 'undefined' && window.claude && typeof window.claude.use === 'function') {
+  window.claude.use('dictation').then((d) => {
+    if (!d) return;
+    dict = d;
+    blocked = false;
+    d.onFinal(({ text }) => { if (dictTarget) dictTarget.onText(text); });
+    d.onState(({ state }) => { if (state === 'idle' && dictTarget) { const x = dictTarget; dictTarget = null; x.onIdle(); } });
+    for (const m of mounted) m.draw();
+  }).catch(() => { /* 使えなければ何もしない */ });
+}
+
+export const micMode = () => (!!SR || !!dict) && !blocked;
 export function resetSpeak() { mounted.clear(); if (active) { try { active.abort(); } catch (e) { /* 何もしない */ } active = null; } }
 
 // 比べるために、記号と空白を取り、カタカナをひらがなにそろえる
@@ -74,6 +90,28 @@ export function speakCheck(item, opts) {
     const status = el('p', { class: 'speak-status muted small', 'aria-live': 'polite' });
     const btn = el('button', { class: 'btn mic', type: 'button' }, `🎤 ${t('speak_btn')}`);
     btn.onclick = () => {
+      if (dict) {
+        // dictation は、押したその場で start() を呼ぶ（その前に何も待たない）
+        let got = false;
+        const starting = dict.start();
+        if (opts.beforeListen) opts.beforeListen();
+        btn.disabled = true; btn.classList.add('on'); status.textContent = t('speak_listening');
+        dictTarget = {
+          onText: (text) => {
+            got = true;
+            if (judge([text], targets)) { dict.stop().catch(() => {}); pass(); }
+            else { status.textContent = `${t('speak_heard', { text })} — ${t('retry')}`; dict.stop().catch(() => {}); }
+          },
+          onIdle: () => { btn.disabled = false; btn.classList.remove('on'); if (!got) status.textContent = t('speak_nothing'); },
+        };
+        Promise.resolve(starting).catch((e) => {
+          dictTarget = null;
+          btn.disabled = false; btn.classList.remove('on');
+          if (String((e && (e.code || e.message)) || e).includes('not_granted')) { blocked = true; for (const m of mounted) m.draw(); }
+          else status.textContent = t('speak_nothing');
+        });
+        return;
+      }
       if (active) { try { active.abort(); } catch (e) { /* 何もしない */ } }
       if (opts.beforeListen) opts.beforeListen();
       const rec = new SR();
