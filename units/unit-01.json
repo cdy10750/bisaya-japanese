@@ -55,7 +55,8 @@
         { "speaker": "A", "ja": "はい、お疲れさまでした。", "kana": "はい、おつかれさまでした。", "romaji": "Hai, otsukaresama deshita.", "ceb": "Oo, salamat pud sa imong paningkamot.", "audio": "audio/unit-01/s2-l3.mp3" }
       ],
       "expressions": [
-        { "ja": "お先に失礼します。", "kana": "おさきにしつれいします。", "romaji": "Osaki ni shitsurei shimasu.", "ceb": "Mouna na ko ha.", "to": ["boss", "coworker"], "audio": "audio/unit-01/s2-e1.mp3" },
+        { "ja": "お先に失礼します。", "kana": "おさきにしつれいします。", "romaji": "Osaki ni shitsurei shimasu.", "ceb": "Mouna na ko ha.", "pair": "p2", "to": ["boss", "coworker"], "audio": "audio/unit-01/s2-e1.mp3" },
+        { "ja": "お先に。", "kana": "おさきに。", "romaji": "Osaki ni.", "ceb": "Mouna na ko ha.", "pair": "p2", "to": ["close"], "audio": "audio/unit-01/s2-e4.mp3" },
         { "ja": "お疲れさまでした。", "kana": "おつかれさまでした。", "romaji": "Otsukaresama deshita.", "ceb": "Salamat sa imong paningkamot.", "pair": "p1", "to": ["boss", "coworker"], "audio": "audio/unit-01/s2-e2.mp3" },
         { "ja": "お疲れさま。", "kana": "おつかれさま。", "romaji": "Otsukaresama.", "ceb": "Salamat sa imong paningkamot.", "pair": "p1", "to": ["close"], "audio": "audio/unit-01/s2-e3.mp3" }
       ],
@@ -63,7 +64,8 @@
         "Ang 'Osaki ni shitsurei shimasu' sama sa 'Mouna na ko ha.' Apan sa Nihongo, naa kini gamay nga pagpangayo og pasaylo: 'Pasayloa ko nga mouna ko og uli.'",
         "Ayaw isulti ang 'Sayounara' sa imong mga kauban kung mouli ka. Sa English, 'Goodbye' ang ingon. Apan sa Nihongo, ang 'Sayounara' daw dugay na kamo dili magkita.",
         "Ang 'Otsukaresama' walay hubad sa Binisaya. Isulti kini sa tawo nga nagtrabaho, aron ipakita nga nakita nimo ang iyang paningkamot. Sa amo, isulti ang 'Otsukaresama deshita'.",
-        "Ayaw isulti ang 'Gokurousama' sa imong amo. Ang amo ang mosulti niini sa iyang mga trabahante."
+        "Ayaw isulti ang 'Gokurousama' sa imong amo. Ang amo ang mosulti niini sa iyang mga trabahante.",
+        "Sa suod nga kauban, pwede ra ang 'Osaki ni'. Sa imong amo, isulti ang tibuok nga 'Osaki ni shitsurei shimasu'."
       ],
       "vocab": [
         { "ja": "先", "kana": "さき", "romaji": "saki", "ceb": "una" },
@@ -92,12 +94,14 @@
       "expressions": [
         { "ja": "ありがとうございます。", "kana": "ありがとうございます。", "romaji": "Arigatou gozaimasu.", "ceb": "Salamat kaayo.", "pair": "p1", "to": ["boss", "coworker"], "audio": "audio/unit-01/s3-e1.mp3" },
         { "ja": "ありがとう。", "kana": "ありがとう。", "romaji": "Arigatou.", "ceb": "Salamat.", "pair": "p1", "to": ["close"], "audio": "audio/unit-01/s3-e2.mp3" },
-        { "ja": "助かりました。", "kana": "たすかりました。", "romaji": "Tasukarimashita.", "ceb": "Nakatabang gyud ka nako.", "to": ["boss", "coworker"], "audio": "audio/unit-01/s3-e3.mp3" }
+        { "ja": "助かりました。", "kana": "たすかりました。", "romaji": "Tasukarimashita.", "ceb": "Nakatabang gyud ka nako.", "pair": "p2", "to": ["boss", "coworker"], "audio": "audio/unit-01/s3-e3.mp3" },
+        { "ja": "助かった。", "kana": "たすかった。", "romaji": "Tasukatta.", "ceb": "Nakatabang gyud ka nako.", "pair": "p2", "to": ["close"], "audio": "audio/unit-01/s3-e4.mp3" }
       ],
       "notes_ceb": [
         "Sa imong amo, dili igo ang 'Arigatou' lang. Idugang ang 'gozaimasu': 'Arigatou gozaimasu'.",
         "Ang 'Tasukarimashita' buot ipasabot 'natabangan gyud ko'. Isulti kini human ka tabangi. Mas kusog kini nga pagpasalamat kaysa 'Arigatou' lang.",
-        "Sa libro, ang tubag sa 'Thank you' kay 'Dou itashimashite'. Apan sa trabahoan, mas sagad ang 'Ie ie'."
+        "Sa libro, ang tubag sa 'Thank you' kay 'Dou itashimashite'. Apan sa trabahoan, mas sagad ang 'Ie ie'.",
+        "Sa suod nga kauban, pwede ra ang 'Tasukatta'. Sa imong amo, isulti ang 'Tasukarimashita'."
       ],
       "vocab": [
         { "ja": "手伝う", "kana": "てつだう", "romaji": "tetsudau", "ceb": "motabang" },
@@ -126,13 +130,15 @@
       "expressions": [
         { "ja": "すみません。", "kana": "すみません。", "romaji": "Sumimasen.", "ceb": "Pasayloa ko.", "pair": "p1", "to": ["coworker"], "audio": "audio/unit-01/s4-e1.mp3" },
         { "ja": "申し訳ありません。", "kana": "もうしわけありません。", "romaji": "Moushiwake arimasen.", "ceb": "Pasayloa ko.", "pair": "p1", "to": ["boss", "customer"], "audio": "audio/unit-01/s4-e2.mp3" },
-        { "ja": "すぐ直します。", "kana": "すぐなおします。", "romaji": "Sugu naoshimasu.", "ceb": "Ayohon nako dayon.", "to": ["boss", "coworker"], "audio": "audio/unit-01/s4-e3.mp3" }
+        { "ja": "すぐ直します。", "kana": "すぐなおします。", "romaji": "Sugu naoshimasu.", "ceb": "Ayohon nako dayon.", "pair": "p2", "to": ["boss", "coworker"], "audio": "audio/unit-01/s4-e3.mp3" },
+        { "ja": "すぐ直すね。", "kana": "すぐなおすね。", "romaji": "Sugu naosu ne.", "ceb": "Ayohon nako dayon.", "pair": "p2", "to": ["close"], "audio": "audio/unit-01/s4-e4.mp3" }
       ],
       "notes_ceb": [
         "Sa amo o kustomer, isulti ang 'Moushiwake arimasen'. Sa kauban ug gagmay nga sayop, igo na ang 'Sumimasen'.",
         "Sa English, 'Sorry' lang. Apan ang 'Gomen' o 'Gomennasai' dili angay sa trabahoan. Para kini sa pamilya ug suod nga higala.",
         "Pangayo una og pasaylo, unya isulti kung unsa ang imong buhaton: 'Sugu naoshimasu' (ayohon nako dayon). Ayaw una pagpasangil.",
-        "Ang 'Sumimasen' magamit usab nga 'Excuse me', ug usahay nga 'Salamat'."
+        "Ang 'Sumimasen' magamit usab nga 'Excuse me', ug usahay nga 'Salamat'.",
+        "Sa suod nga kauban, pwede ra ang 'Sugu naosu ne'. Sa imong amo, isulti ang 'Sugu naoshimasu'."
       ],
       "vocab": [
         { "ja": "箱", "kana": "はこ", "romaji": "hako", "ceb": "kahon" },
