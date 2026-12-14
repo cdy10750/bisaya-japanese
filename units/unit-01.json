@@ -5,6 +5,36 @@
   "_about": "仮のデータ。本番の単元1（会話、セブアノ語の解説、小問、音声）が届いたら置き換える。セブアノ語はすべてネイティブ未確認。",
   "title_ceb": "Pagtimbaya, pagpasalamat, ug pagpangayo og pasaylo",
   "title_ja": "あいさつ・お礼・謝る",
+  "intro": {
+    "title_ceb": "Ang pagtimbaya sa Japan",
+    "title_en": "Greetings in Japan",
+    "title_ja": "日本のあいさつ",
+    "blocks": [
+      {
+        "head_ceb": "Bahin sa trabaho ang pagtimbaya",
+        "text_ceb": [
+          "Sa trabahoan sa Japan, bahin sa trabaho ang pagtimbaya. Naay tukmang isulti kung moabot ka sa buntag, kung mouli ka, kung gitabangan ka, ug kung nasayop ka.",
+          "Kung dili ka motimbaya, maghunahuna sila nga wala nimo sila tagda, o nga wala kay gana motrabaho. Bisan maayo ka motrabaho, dili maayo ang ilang tan-aw nimo."
+        ]
+      },
+      {
+        "head_ceb": "Duha ka porma: matinahuron ug mubo",
+        "text_ceb": [
+          "Sa Nihongo, mausab ang porma sa pulong sumala sa imong kaistorya. Sa Binisaya, wala ni.",
+          "Sa imong amo, sa kustomer, ug sa tawo nga dili pa nimo suod: gamita ang matinahuron nga porma. Pananglit: 'Ohayou gozaimasu'.",
+          "Sa suod nga kauban ug sa higala: pwede ang mubo nga porma. Pananglit: 'Ohayou'."
+        ]
+      },
+      {
+        "head_ceb": "Kung masayop ka sa porma",
+        "text_ceb": [
+          "Kung gamiton nimo ang mubo nga porma sa imong amo, murag wala kay respeto. Bisan maayo ang imong tuyo, pwede siya masuko.",
+          "Ang imong amo pwede mogamit sa mubo nga porma kung makig-istorya siya nimo. Pero ikaw, tubaga siya sa matinahuron nga porma.",
+          "Kung dili ka sigurado, gamita ang matinahuron nga porma. Walay problema kung matinahuron ka kaayo."
+        ]
+      }
+    ]
+  },
   "scenes": [
     {
       "id": "s1",
@@ -13,6 +43,7 @@
       "speakers": { "A": "Ikaw", "B": "Tanaka-san (amo)" },
       "voices": { "A": "f", "B": "m" },
       "situation_ceb": "Buntag. Niabot ka sa trabahoan ug nakita nimo ang imong amo nga si Tanaka-san. Timbaya siya.",
+      "caution_ceb": "Kung mosulod ka nga walay isulti, maghunahuna sila nga nasuko ka, o nga wala nimo sila tagda.",
       "dialogue": [
         { "speaker": "A", "ja": "おはようございます。", "kana": "おはようございます。", "romaji": "Ohayou gozaimasu.", "ceb": "Maayong buntag.", "audio": "audio/unit-01/s1-l1.mp3" },
         { "speaker": "B", "ja": "おはよう。今日もよろしくね。", "kana": "おはよう。きょうもよろしくね。", "romaji": "Ohayou. Kyou mo yoroshiku ne.", "ceb": "Maayong buntag. Magtinabangay ta karong adlawa, ha.", "audio": "audio/unit-01/s1-l2.mp3" },
@@ -20,15 +51,18 @@
       ],
       "expressions": [
         { "ja": "おはようございます。", "kana": "おはようございます。", "romaji": "Ohayou gozaimasu.", "ceb": "Maayong buntag.", "pair": "p1", "to": ["boss", "coworker"], "audio": "audio/unit-01/s1-e1.mp3" },
-        { "ja": "おはよう。", "kana": "おはよう。", "romaji": "Ohayou.", "ceb": "Maayong buntag.", "pair": "p1", "to": ["close"], "audio": "audio/unit-01/s1-e2.mp3" },
+        { "ja": "おはよう。", "kana": "おはよう。", "romaji": "Ohayou.", "ceb": "Maayong buntag.", "pair": "p1", "to": ["close"], "audio": "audio/unit-01/s1-e2.mp3", "warn": "casual" },
         { "ja": "よろしくお願いします。", "kana": "よろしくおねがいします。", "romaji": "Yoroshiku onegai shimasu.", "ceb": "Magtinabangay ta.", "pair": "p2", "to": ["boss", "coworker"], "asr": ["宜しくお願いします", "よろしくお願い致します"], "audio": "audio/unit-01/s1-e3.mp3" },
-        { "ja": "よろしく。", "kana": "よろしく。", "romaji": "Yoroshiku.", "ceb": "Magtinabangay ta.", "pair": "p2", "to": ["close"], "audio": "audio/unit-01/s1-e4.mp3" }
+        { "ja": "よろしく。", "kana": "よろしく。", "romaji": "Yoroshiku.", "ceb": "Magtinabangay ta.", "pair": "p2", "to": ["close"], "audio": "audio/unit-01/s1-e4.mp3", "warn": "casual" }
       ],
       "notes_ceb": [
         "Ang 'gozaimasu' maoy naghimo nga matinahuron ang 'ohayou'. Sa imong amo, isulti ang tibuok nga 'Ohayou gozaimasu'. Sa suod nga kauban, pwede ra ang 'Ohayou'.",
         "Sa English, 'Good morning, sir.' Sa Nihongo, dili kinahanglan ang 'sir'. Ang porma sa pulong mismo ang nagpakita og respeto.",
         "Sa daghang trabahoan sa Japan, 'Ohayou gozaimasu' ang isulti sa pag-abot, bisan hapon o gabii na ang sugod sa trabaho.",
         "Ang 'Yoroshiku onegai shimasu' walay eksaktong hubad sa Binisaya o English. Ang buot ipasabot: 'Palihog, tabangi ko, ug magtinabangay ta.'",
+        "Dili lang kini para sa buntag sa trabahoan. Isulti kini kung naa moy sugdan nga magkauban, ug kung mangayo ka og tabang.",
+        "Pananglit: human nimo isulti ang imong ngalan sa tawo nga bag-o nimong nailhan; sa dili pa magsugod ang trabaho; human ka mangayo og tabang; ug sa kataposan sa mensahe.",
+        "Ayaw kini isulti kung nahuman na ang trabaho. Kung nahuman na, 'Arigatou gozaimashita' o 'Otsukaresama deshita' ang isulti.",
         "Ang 'onegai shimasu' maoy naghimo nga matinahuron ang 'yoroshiku'. Sa imong amo, isulti ang tibuok nga 'Yoroshiku onegai shimasu'. Sa suod nga kauban, pwede ra ang 'Yoroshiku'."
       ],
       "vocab": [
@@ -49,6 +83,7 @@
       "speakers": { "A": "Ikaw", "B": "Sato-san (kauban)" },
       "voices": { "A": "m", "B": "f" },
       "situation_ceb": "Nahuman na ang imong trabaho. Ang imong kauban nga si Sato-san nagtrabaho pa. Mouli na ka.",
+      "caution_ceb": "Kung mouli ka nga walay isulti, maghunahuna sila nga wala kay respeto sa mga nagtrabaho pa.",
       "dialogue": [
         { "speaker": "A", "ja": "お先に失礼します。", "kana": "おさきにしつれいします。", "romaji": "Osaki ni shitsurei shimasu.", "ceb": "Mouna na ko ha.", "audio": "audio/unit-01/s2-l1.mp3" },
         { "speaker": "B", "ja": "あ、お疲れさま。また明日ね。", "kana": "あ、おつかれさま。またあしたね。", "romaji": "A, otsukaresama. Mata ashita ne.", "ceb": "O, salamat sa imong paningkamot. Magkita ta ugma, ha.", "audio": "audio/unit-01/s2-l2.mp3" },
@@ -56,9 +91,9 @@
       ],
       "expressions": [
         { "ja": "お先に失礼します。", "kana": "おさきにしつれいします。", "romaji": "Osaki ni shitsurei shimasu.", "ceb": "Mouna na ko ha.", "pair": "p2", "to": ["boss", "coworker"], "audio": "audio/unit-01/s2-e1.mp3" },
-        { "ja": "お先に。", "kana": "おさきに。", "romaji": "Osaki ni.", "ceb": "Mouna na ko ha.", "pair": "p2", "to": ["close"], "audio": "audio/unit-01/s2-e4.mp3" },
+        { "ja": "お先に。", "kana": "おさきに。", "romaji": "Osaki ni.", "ceb": "Mouna na ko ha.", "pair": "p2", "to": ["close"], "audio": "audio/unit-01/s2-e4.mp3", "warn": "casual" },
         { "ja": "お疲れさまでした。", "kana": "おつかれさまでした。", "romaji": "Otsukaresama deshita.", "ceb": "Salamat sa imong paningkamot.", "pair": "p1", "to": ["boss", "coworker"], "asr": ["お疲れ様でした"], "audio": "audio/unit-01/s2-e2.mp3" },
-        { "ja": "お疲れさま。", "kana": "おつかれさま。", "romaji": "Otsukaresama.", "ceb": "Salamat sa imong paningkamot.", "pair": "p1", "to": ["close"], "asr": ["お疲れ様"], "audio": "audio/unit-01/s2-e3.mp3" }
+        { "ja": "お疲れさま。", "kana": "おつかれさま。", "romaji": "Otsukaresama.", "ceb": "Salamat sa imong paningkamot.", "pair": "p1", "to": ["close"], "asr": ["お疲れ様"], "audio": "audio/unit-01/s2-e3.mp3", "warn": "casual" }
       ],
       "notes_ceb": [
         "Ang 'Osaki ni shitsurei shimasu' sama sa 'Mouna na ko ha.' Apan sa Nihongo, naa kini gamay nga pagpangayo og pasaylo: 'Pasayloa ko nga mouna ko og uli.'",
@@ -85,6 +120,7 @@
       "speakers": { "A": "Ikaw", "B": "Sato-san (kauban)" },
       "voices": { "A": "m", "B": "f" },
       "situation_ceb": "Nagdala ka og bug-at nga kahon. Ang imong kauban nga si Sato-san nitabang nimo. Pasalamati siya.",
+      "caution_ceb": "Kung dili ka magpasalamat, basin dili na ka nila tabangan sunod.",
       "dialogue": [
         { "speaker": "B", "ja": "それ、重いですね。手伝いますよ。", "kana": "それ、おもいですね。てつだいますよ。", "romaji": "Sore, omoi desu ne. Tetsudaimasu yo.", "ceb": "Bug-at kaayo na, no? Tabangan tika.", "audio": "audio/unit-01/s3-l1.mp3" },
         { "speaker": "A", "ja": "ありがとうございます。", "kana": "ありがとうございます。", "romaji": "Arigatou gozaimasu.", "ceb": "Salamat kaayo.", "audio": "audio/unit-01/s3-l2.mp3" },
@@ -93,9 +129,9 @@
       ],
       "expressions": [
         { "ja": "ありがとうございます。", "kana": "ありがとうございます。", "romaji": "Arigatou gozaimasu.", "ceb": "Salamat kaayo.", "pair": "p1", "to": ["boss", "coworker"], "asr": ["有難うございます"], "audio": "audio/unit-01/s3-e1.mp3" },
-        { "ja": "ありがとう。", "kana": "ありがとう。", "romaji": "Arigatou.", "ceb": "Salamat.", "pair": "p1", "to": ["close"], "asr": ["有難う"], "audio": "audio/unit-01/s3-e2.mp3" },
+        { "ja": "ありがとう。", "kana": "ありがとう。", "romaji": "Arigatou.", "ceb": "Salamat.", "pair": "p1", "to": ["close"], "asr": ["有難う"], "audio": "audio/unit-01/s3-e2.mp3", "warn": "casual" },
         { "ja": "助かりました。", "kana": "たすかりました。", "romaji": "Tasukarimashita.", "ceb": "Nakatabang gyud ka nako.", "pair": "p2", "to": ["boss", "coworker"], "audio": "audio/unit-01/s3-e3.mp3" },
-        { "ja": "助かった。", "kana": "たすかった。", "romaji": "Tasukatta.", "ceb": "Nakatabang gyud ka nako.", "pair": "p2", "to": ["close"], "audio": "audio/unit-01/s3-e4.mp3" }
+        { "ja": "助かった。", "kana": "たすかった。", "romaji": "Tasukatta.", "ceb": "Nakatabang gyud ka nako.", "pair": "p2", "to": ["close"], "audio": "audio/unit-01/s3-e4.mp3", "warn": "casual" }
       ],
       "notes_ceb": [
         "Sa imong amo, dili igo ang 'Arigatou' lang. Idugang ang 'gozaimasu': 'Arigatou gozaimasu'.",
@@ -121,6 +157,7 @@
       "speakers": { "A": "Ikaw", "B": "Tanaka-san (amo)" },
       "voices": { "A": "f", "B": "m" },
       "situation_ceb": "Gibutang nimo ang kahon sa sayop nga dapit. Nakita kini sa imong amo nga si Tanaka-san.",
+      "caution_ceb": "Kung dili ka mangayo og pasaylo dayon, maghunahuna sila nga wala ka magbasol sa imong sayop.",
       "dialogue": [
         { "speaker": "B", "ja": "この箱、場所がちがいますよ。", "kana": "このはこ、ばしょがちがいますよ。", "romaji": "Kono hako, basho ga chigaimasu yo.", "ceb": "Sayop ang dapit niini nga kahon.", "audio": "audio/unit-01/s4-l1.mp3" },
         { "speaker": "A", "ja": "あっ、申し訳ありません。すぐ直します。", "kana": "あっ、もうしわけありません。すぐなおします。", "romaji": "A, moushiwake arimasen. Sugu naoshimasu.", "ceb": "Ay, pasayloa ko. Ayohon nako dayon.", "audio": "audio/unit-01/s4-l2.mp3" },
@@ -128,10 +165,10 @@
         { "speaker": "A", "ja": "はい、気をつけます。", "kana": "はい、きをつけます。", "romaji": "Hai, ki o tsukemasu.", "ceb": "Oo, mag-amping ko.", "audio": "audio/unit-01/s4-l4.mp3" }
       ],
       "expressions": [
-        { "ja": "すみません。", "kana": "すみません。", "romaji": "Sumimasen.", "ceb": "Pasayloa ko.", "pair": "p1", "to": ["coworker"], "asr": ["済みません", "すいません"], "audio": "audio/unit-01/s4-e1.mp3" },
+        { "ja": "すみません。", "kana": "すみません。", "romaji": "Sumimasen.", "ceb": "Pasayloa ko.", "pair": "p1", "to": ["coworker"], "asr": ["済みません", "すいません"], "audio": "audio/unit-01/s4-e1.mp3", "warn": "light" },
         { "ja": "申し訳ありません。", "kana": "もうしわけありません。", "romaji": "Moushiwake arimasen.", "ceb": "Pasayloa ko.", "pair": "p1", "to": ["boss", "customer"], "asr": ["申し訳有りません"], "audio": "audio/unit-01/s4-e2.mp3" },
         { "ja": "すぐ直します。", "kana": "すぐなおします。", "romaji": "Sugu naoshimasu.", "ceb": "Ayohon nako dayon.", "pair": "p2", "to": ["boss", "coworker"], "asr": ["すぐなおします", "直ぐ直します"], "audio": "audio/unit-01/s4-e3.mp3" },
-        { "ja": "すぐ直すね。", "kana": "すぐなおすね。", "romaji": "Sugu naosu ne.", "ceb": "Ayohon nako dayon.", "pair": "p2", "to": ["close"], "asr": ["直ぐ直すね"], "audio": "audio/unit-01/s4-e4.mp3" }
+        { "ja": "すぐ直すね。", "kana": "すぐなおすね。", "romaji": "Sugu naosu ne.", "ceb": "Ayohon nako dayon.", "pair": "p2", "to": ["close"], "asr": ["直ぐ直すね"], "audio": "audio/unit-01/s4-e4.mp3", "warn": "casual" }
       ],
       "notes_ceb": [
         "Sa amo o kustomer, isulti ang 'Moushiwake arimasen'. Sa kauban ug gagmay nga sayop, igo na ang 'Sumimasen'.",
@@ -154,33 +191,20 @@
     }
   ],
   "quiz": [
-    {
-      "section": "vocab",
-      "question_ceb": "Unsaon pagbasa niini nga kanji?",
-      "question_ja": "「朝」は どう 読みますか。",
-      "question_kana": "「朝」は どう よみますか。",
-      "audio": null,
-      "choices": ["よる", "ひる", "あさ", "あした"],
-      "answer": 2,
-      "explanation_ceb": "Ang 朝 basahon og 'asa' (あさ). Ang kahulogan: buntag. Ayaw kalibog: sa Binisaya, ang 'asa' kay 'where'."
-    },
-    {
-      "section": "vocab",
-      "question_ceb": "Unsa ang kahulogan sa 'tetsudau'?",
-      "question_ja": "「てつだう」は どういう 意味ですか。",
-      "question_kana": "「てつだう」は どういう いみですか。",
-      "audio": null,
-      "choices": ["mokaon", "motabang", "molakaw", "matulog"],
-      "answer": 1,
-      "explanation_ceb": "Ang 'tetsudau' (手伝う) kay 'motabang'. Ang 'Tetsudaimasu yo' buot ipasabot 'Tabangan tika.'"
-    },
+    { "section": "vocab", "question_ceb": "Unsaon pagbasa niini nga kanji?", "question_ja": "「朝」は どう 読みますか。", "question_kana": "「朝」は どう よみますか。", "audio": null, "choices": ["よる", "ひる", "あさ", "あした"], "answer": 2, "explanation_ceb": "Ang 朝 basahon og 'asa' (あさ). Ang kahulogan: buntag. Ayaw kalibog: sa Binisaya, ang 'asa' kay 'where'." },
+    { "section": "vocab", "question_ceb": "Unsa ang kahulogan sa 'tetsudau'?", "question_ja": "「てつだう」は どういう 意味ですか。", "question_kana": "「てつだう」は どういう いみですか。", "audio": null, "choices": ["mokaon", "motabang", "molakaw", "matulog"], "answer": 1, "explanation_ceb": "Ang 'tetsudau' (手伝う) kay 'motabang'. Ang 'Tetsudaimasu yo' buot ipasabot 'Tabangan tika.'" },
     {
       "section": "expression",
       "question_ceb": "Nahuman na ang imong trabaho ug mouna ka og uli. Unsa ang angay isulti ni A?",
       "question_ja": "A「（　　）」\nB「お疲れさまでした。」",
       "question_kana": "A「（　　）」\nB「おつかれさまでした。」",
       "audio": null,
-      "choices": ["いただきます", { "ja": "お先に失礼します", "kana": "おさきにしつれいします" }, "さようなら", "おやすみなさい"],
+      "choices": [
+        "いただきます",
+        { "ja": "お先に失礼します", "kana": "おさきにしつれいします" },
+        "さようなら",
+        "おやすみなさい"
+      ],
       "answer": 1,
       "explanation_ceb": "Kung mouna ka og uli sa trabahoan, isulti ang 'Osaki ni shitsurei shimasu'. Ang 'Sayounara' dili sagad sa trabahoan."
     },
@@ -190,7 +214,12 @@
       "question_ja": "A「この箱、場所が ちがいますよ。」\nB「（　　）。すぐ 直します。」",
       "question_kana": "A「このはこ、ばしょが ちがいますよ。」\nB「（　　）。すぐ なおします。」",
       "audio": null,
-      "choices": ["ごめん", { "ja": "申し訳ありません", "kana": "もうしわけありません" }, "どういたしまして", "ありがとう"],
+      "choices": [
+        "ごめん",
+        { "ja": "申し訳ありません", "kana": "もうしわけありません" },
+        "どういたしまして",
+        "ありがとう"
+      ],
       "answer": 1,
       "explanation_ceb": "Sa amo, isulti ang 'Moushiwake arimasen'. Ang 'Gomen' para sa pamilya ug suod nga higala."
     },
@@ -222,29 +251,7 @@
       "answer": 2,
       "explanation_ceb": "Ang 'Osaki ni shitsurei shimasu' buot ipasabot nga mouna siya og uli. Busa mouli siya sa balay."
     },
-    {
-      "section": "reading",
-      "question_ceb": "Basaha ang sulat. Nganong gisulat ni Tanaka-san kini?",
-      "passage_ja": "マリアさん\nきのうは 手伝ってくれて ありがとう。\n本当に 助かりました。\n田中",
-      "passage_kana": "マリアさん\nきのうは てつだってくれて ありがとう。\nほんとうに たすかりました。\nたなか",
-      "question_ja": "田中さんは なぜ この メモを 書きましたか。",
-      "question_kana": "たなかさんは なぜ この メモを かきましたか。",
-      "audio": null,
-      "choices": ["マリアさんに おれいを いいたいから", "マリアさんに あやまりたいから", "マリアさんに しごとを たのみたいから", "マリアさんを ごはんに さそいたいから"],
-      "answer": 0,
-      "explanation_ceb": "Si Tanaka-san nagsulat og 'Arigatou' ug 'Tasukarimashita'. Nagpasalamat siya kay gitabangan siya ni Maria."
-    },
-    {
-      "section": "reading",
-      "question_ceb": "Basaha ang mensahe. Unsa ang buhaton ni Santos-san karon?",
-      "passage_ja": "すみません。きょうは かぜで 休みます。\nみなさんに よろしく お願いします。\nサントス",
-      "passage_kana": "すみません。きょうは かぜで やすみます。\nみなさんに よろしく おねがいします。\nサントス",
-      "question_ja": "サントスさんは きょう どう しますか。",
-      "question_kana": "サントスさんは きょう どう しますか。",
-      "audio": null,
-      "choices": ["しごとに いきます", "しごとを やすみます", "おくれて いきます", "はやく かえります"],
-      "answer": 1,
-      "explanation_ceb": "Ang 'Yasumimasu' buot ipasabot nga dili siya motrabaho karon. Ang 'Sumimasen' sa sugod: nangayo siya og pasaylo."
-    }
+    { "section": "reading", "question_ceb": "Basaha ang sulat. Nganong gisulat ni Tanaka-san kini?", "passage_ja": "マリアさん\nきのうは 手伝ってくれて ありがとう。\n本当に 助かりました。\n田中", "passage_kana": "マリアさん\nきのうは てつだってくれて ありがとう。\nほんとうに たすかりました。\nたなか", "question_ja": "田中さんは なぜ この メモを 書きましたか。", "question_kana": "たなかさんは なぜ この メモを かきましたか。", "audio": null, "choices": ["マリアさんに おれいを いいたいから", "マリアさんに あやまりたいから", "マリアさんに しごとを たのみたいから", "マリアさんを ごはんに さそいたいから"], "answer": 0, "explanation_ceb": "Si Tanaka-san nagsulat og 'Arigatou' ug 'Tasukarimashita'. Nagpasalamat siya kay gitabangan siya ni Maria." },
+    { "section": "reading", "question_ceb": "Basaha ang mensahe. Unsa ang buhaton ni Santos-san karon?", "passage_ja": "すみません。きょうは かぜで 休みます。\nみなさんに よろしく お願いします。\nサントス", "passage_kana": "すみません。きょうは かぜで やすみます。\nみなさんに よろしく おねがいします。\nサントス", "question_ja": "サントスさんは きょう どう しますか。", "question_kana": "サントスさんは きょう どう しますか。", "audio": null, "choices": ["しごとに いきます", "しごとを やすみます", "おくれて いきます", "はやく かえります"], "answer": 1, "explanation_ceb": "Ang 'Yasumimasu' buot ipasabot nga dili siya motrabaho karon. Ang 'Sumimasen' sa sugod: nangayo siya og pasaylo." }
   ]
 }

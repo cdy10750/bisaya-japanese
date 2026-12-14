@@ -6,13 +6,14 @@
 //   settings.rate    音声の速さ（1 または 0.75）
 //   scenes           終えた場面 { "unit-01/s1": 終えた時刻(ms) }
 //   speak            声に出す練習で合格したもの { "unit-01/s1": { e0: true, p1: true } }
+//   intro            読んだ導入 { "unit-01": 読んだ時刻(ms) }
 //   quiz             小問の結果 { "unit-01": { best, total, last: { score, total, answers, at } } }
 const KEY = 'nihongo-bisaya.v1';
 let memory = null;
 let available = true;
 
 function defaults() {
-  return { settings: { romaji: true, rate: 1 }, scenes: {}, quiz: {}, speak: {} };
+  return { settings: { romaji: true, rate: 1 }, scenes: {}, quiz: {}, speak: {}, intro: {} };
 }
 
 export function load() {

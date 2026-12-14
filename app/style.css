@@ -184,3 +184,9 @@ ul.vocab li{display:grid;grid-template-columns:minmax(84px,auto) 1fr;grid-templa
 .tiles.answer-line{border-bottom:2px dashed var(--line);padding-bottom:8px}
 .tile{font-family:var(--font-ja);font-size:1.15rem;min-width:44px;height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);cursor:pointer}
 .tiles.answer-line .tile{border-color:var(--accent);background:var(--accent-soft)}
+.caution{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--mid);background:var(--mid-soft);border-radius:8px;font-size:.95rem}
+.warn{margin:0;grid-column:1 / -1;color:var(--ng)}
+.intro{display:grid;gap:12px;margin:14px 0}
+.intro-block h2{font-size:1.05rem;margin:0 0 8px}
+.intro-block p{margin:0 0 8px}
+.intro-block p:last-child{margin-bottom:0}

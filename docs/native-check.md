@@ -51,6 +51,11 @@ None of the Cebuano below has been checked by a native speaker yet. Words in {br
 | mimic_hint | Paminawa, unya pislita ang 'Isulti' ug isulti og kusog. Susihon sa app kung sakto ba. | Listen, then press 'Say it' and say it out loud. The app checks whether it is correct. | 聞いてから「言う」を押して声に出す。合っているかはアプリが調べる。 |
 | yourturn_title | Ikaw na ang mosulti | Your turn to say it | 自分で言う |
 | yourturn_hint | Basaha ang sitwasyon. Pislita ang 'Isulti' ug isulti og kusog sa Nihongo. | Read the situation. Press 'Say it' and say it out loud in Japanese. | 場面を読み、「言う」を押して日本語で声に出す。 |
+| intro_label | Sa dili pa magsugod | Before you start | 始める前に |
+| intro_done | Nasabtan nako. Sugdan na. | I understand. Let's start. | わかった。始める。 |
+| caution_label | Pagbantay | Be careful | 注意 |
+| warn_casual | Ayaw kini isulti sa imong amo o sa kustomer. Murag wala kay respeto. | Do not say this to your boss or to a customer. It sounds like you have no respect. | 上司や客には言わない。礼儀を知らないように聞こえる。 |
+| warn_light | Sa dako nga sayop, o sa kustomer, dili kini igo. | For a big mistake, or with a customer, this is not enough. | 大きな間違いや客に対しては、これでは足りない。 |
 | speak_btn | Isulti | Say it | 言う |
 | speak_listening | Naminaw… | Listening… | 聞いています… |
 | speak_heard | Imong gisulti: {text} | You said: {text} | 聞き取った文：{text} |
@@ -159,3 +164,21 @@ Points that the reference notes (Google Drive, `00_native_corrections.md` and `0
 8. **Practice instructions**: "Paminaw ug sundoga" (Listen and repeat), "Pislita ang lingin matag higayon nga imong isulti" (Press a circle each time you say it), "Ikaw na ang mosulti" (Your turn to say it). Natural?
 9. Speaking practice (new): are these natural? "Isulti" (button: Say it), "Naminaw…" (Listening…), "Imong gisulti: …" (You said: …), "Walay nadungog. Sulayi pag-usab." (Nothing was heard. Try again.), "Sakto!" (Correct!).
 10. Letter-ordering practice (new): "Han-aya ang mga letra." (Put the letters in order.), "Dili magamit ang mikropono dinhi. Han-aya na lang ang mga letra." (The microphone cannot be used here. Put the letters in order instead.), "Dili pa sakto. Pislita ang letra aron ibalik, unya sulayi pag-usab." (Not correct yet. Press a letter to put it back, then try again.) Is "han-aya" the right word for "put in order", and "mikropono" for microphone?
+11. **New intro page "Ang pagtimbaya sa Japan" (Greetings in Japan).** Please check every sentence. Word questions: is "pagtimbaya / motimbaya" the everyday word for "greeting / to greet"? Is "wala nimo sila tagda" natural for "you ignored them"? Is "mubo nga porma" understandable for "short (casual) form", and "matinahuron nga porma" for "polite form"? Is "Pananglit:" fine for "For example:"?
+    - "Sa trabahoan sa Japan, bahin sa trabaho ang pagtimbaya. Naay tukmang isulti kung moabot ka sa buntag, kung mouli ka, kung gitabangan ka, ug kung nasayop ka." (At work in Japan, greeting is part of the job. There is a fitting thing to say when you arrive in the morning, when you go home, when someone helped you, and when you made a mistake.)
+    - "Kung dili ka motimbaya, maghunahuna sila nga wala nimo sila tagda, o nga wala kay gana motrabaho. Bisan maayo ka motrabaho, dili maayo ang ilang tan-aw nimo." (If you do not greet, they will think you ignored them, or that you do not feel like working. Even if you work well, they will not see you well.)
+    - "Sa Nihongo, mausab ang porma sa pulong sumala sa imong kaistorya. Sa Binisaya, wala ni." (In Japanese, the form of a word changes depending on who you talk to. Bisaya does not have this.)
+    - "Sa imong amo, sa kustomer, ug sa tawo nga dili pa nimo suod: gamita ang matinahuron nga porma." (To your boss, a customer, and a person you are not close to yet: use the polite form.)
+    - "Sa suod nga kauban ug sa higala: pwede ang mubo nga porma." (To a close coworker and a friend: the short form is fine.)
+    - "Kung gamiton nimo ang mubo nga porma sa imong amo, murag wala kay respeto. Bisan maayo ang imong tuyo, pwede siya masuko." (If you use the short form to your boss, it sounds like you have no respect. Even if you mean well, he may get angry.)
+    - "Ang imong amo pwede mogamit sa mubo nga porma kung makig-istorya siya nimo. Pero ikaw, tubaga siya sa matinahuron nga porma." (Your boss may use the short form when he talks to you. But you, answer him in the polite form.)
+    - "Kung dili ka sigurado, gamita ang matinahuron nga porma. Walay problema kung matinahuron ka kaayo." (If you are not sure, use the polite form. It is no problem to be very polite.)
+12. **New "Pagbantay" (Be careful) line in each scene.**
+    - "Kung mosulod ka nga walay isulti, maghunahuna sila nga nasuko ka, o nga wala nimo sila tagda." (If you come in without saying anything, they will think you are angry, or that you ignored them.)
+    - "Kung mouli ka nga walay isulti, maghunahuna sila nga wala kay respeto sa mga nagtrabaho pa." (If you go home without saying anything, they will think you have no respect for those still working.)
+    - "Kung dili ka magpasalamat, basin dili na ka nila tabangan sunod." (If you do not say thanks, they may not help you next time.)
+    - "Kung dili ka mangayo og pasaylo dayon, maghunahuna sila nga wala ka magbasol sa imong sayop." (If you do not apologise right away, they will think you are not sorry for your mistake.)
+13. **New notes on "Yoroshiku onegai shimasu".**
+    - "Dili lang kini para sa buntag sa trabahoan. Isulti kini kung naa moy sugdan nga magkauban, ug kung mangayo ka og tabang." (It is not only for mornings at work. Say it when you are about to start something together, and when you ask for help.)
+    - "Pananglit: human nimo isulti ang imong ngalan sa tawo nga bag-o nimong nailhan; sa dili pa magsugod ang trabaho; human ka mangayo og tabang; ug sa kataposan sa mensahe." (For example: after you say your name to someone you just met; before work starts; after you ask for help; and at the end of a message.)
+    - "Ayaw kini isulti kung nahuman na ang trabaho. Kung nahuman na, 'Arigatou gozaimashita' o 'Otsukaresama deshita' ang isulti." (Do not say it when the work is already done. When it is done, say 'Arigatou gozaimashita' or 'Otsukaresama deshita'.)

@@ -314,7 +314,8 @@ async function renderUnit(id) {
   const entry = unitEntry(id);
   const firstOpen = unit.scenes.find((sc) => !s.scenes[sceneKey(id, sc.id)]);
   const q = quizRecord(id);
-  const startHref = firstOpen ? `#/u/${id}/s/${firstOpen.id}` : `#/u/${id}/quiz`;
+  const introRead = !unit.intro || !!(s.intro && s.intro[id]);
+  const startHref = !introRead ? `#/u/${id}/intro` : (firstOpen ? `#/u/${id}/s/${firstOpen.id}` : `#/u/${id}/quiz`);
   const anyDone = doneScenes(unit) > 0;
 
   put(document.getElementById('app'),
@@ -325,6 +326,12 @@ async function renderUnit(id) {
       unit.draft ? el('p', { class: 'pill draft' }, t('draft_note')) : null),
     el('a', { class: 'btn primary block', href: startHref }, anyDone ? t('continue') : t('start')),
     el('ol', { class: 'scenes' },
+      unit.intro ? el('li', {}, el('a', { class: `scene-link${introRead ? ' done' : ''}`, href: `#/u/${id}/intro` },
+        el('span', { class: 'num' }, introRead ? '✓' : '!'),
+        el('span', { class: 'titles' },
+          el('span', { class: 'kicker' }, t('intro_label')),
+          el('span', { class: 'title' }, unit.intro.title_ceb),
+          unit.intro.title_ja ? el('span', { class: 'sub', lang: 'ja' }, unit.intro.title_ja) : null))) : null,
       unit.scenes.map((sc, i) => {
         const done = !!s.scenes[sceneKey(id, sc.id)];
         return el('li', {}, el('a', { class: `scene-link${done ? ' done' : ''}`, href: `#/u/${id}/s/${sc.id}` },
@@ -346,6 +353,34 @@ async function renderUnit(id) {
     ),
     q ? el('a', { class: 'btn block', href: `#/u/${id}/result` }, t('result_title')) : null,
   );
+}
+
+// ---------- 画面: 単元の導入（場面に入る前に読む説明） ----------
+
+async function renderIntro(id) {
+  const unit = await loadUnitOrFail(id);
+  if (!unit) return;
+  if (!unit.intro) { location.hash = `#/u/${id}`; return; }
+  renderBar({ href: `#/u/${id}`, label: t('back_to_unit') });
+  document.title = `${unit.intro.title_ceb} · ${t('app_name')}`;
+  const first = unit.scenes[0];
+  put(document.getElementById('app'),
+    el('div', { class: 'hero' },
+      el('p', { class: 'kicker' }, t('intro_label')),
+      el('h1', {}, unit.intro.title_ceb),
+      unit.intro.title_ja ? el('p', { class: 'sub', lang: 'ja' }, unit.intro.title_ja) : null),
+    el('div', { class: 'intro' }, (unit.intro.blocks || []).map((b) => el('section', { class: 'card intro-block' },
+      b.head_ceb ? el('h2', {}, b.head_ceb) : null,
+      (b.text_ceb || []).map((x) => el('p', {}, x))))),
+    el('button', {
+      class: 'btn primary block', type: 'button',
+      onclick: () => {
+        const st = load();
+        st.intro = Object.assign({}, st.intro, { [id]: Date.now() });
+        save();
+        location.hash = first ? `#/u/${id}/s/${first.id}` : `#/u/${id}`;
+      },
+    }, t('intro_done')));
 }
 
 // ---------- 画面: 場面の学習（6つの部品） ----------
@@ -379,7 +414,8 @@ function expressionCards(list, exp) {
       return el('div', { class: 'pair-col' },
         toChips(e.to),
         jpBlock({ ja: e.ja, kana: e.kana, romaji: e.romaji }, { big: true }),
-        playButton(exp[k]));
+        playButton(exp[k]),
+        e.warn ? el('p', { class: 'warn small' }, t(`warn_${e.warn}`)) : null);
     }))));
 }
 
@@ -472,7 +508,8 @@ async function renderScene(unitId, sceneId) {
       unit.draft ? el('p', { class: 'pill draft' }, t('draft_badge')) : null,
       done ? el('p', { class: 'pill ok' }, t('done_badge')) : null),
 
-    section(1, t('sec_situation'), el('p', { class: 'situation' }, scene.situation_ceb)),
+    section(1, t('sec_situation'), el('p', { class: 'situation' }, scene.situation_ceb),
+      scene.caution_ceb ? el('p', { class: 'caution' }, el('strong', {}, `${t('caution_label')}: `), scene.caution_ceb) : null),
 
     section(2, t('sec_dialogue'),
       playerControls(dlg),
@@ -684,6 +721,7 @@ async function route() {
   if (parts[0] === 'u' && parts[1]) {
     const id = parts[1];
     if (!parts[2]) return renderUnit(id);
+    if (parts[2] === 'intro') return renderIntro(id);
     if (parts[2] === 's' && parts[3]) return renderScene(id, parts[3]);
     if (parts[2] === 'quiz') return renderQuiz(id);
     if (parts[2] === 'result') return renderResult(id);
