@@ -1,0 +1,26 @@
+# セブアノ語話者向け日本語アプリ — notes for Claude
+
+## What this is
+A Japanese course for Cebuano (Bisaya) speakers who work, or want to work, in Japan. Explanations and the UI are in Cebuano.
+Spec: `docs/spec.md` (the owner's memo; decisions there win). Reuse from Real Life Bisaya: `docs/rlb-reuse.md`.
+Reference app (read only, never change it): GitHub `cdy10750/real-life-bisaya`.
+
+## Working rules
+- Reply to the owner in Japanese. Write docs for the owner in Japanese; anything a native speaker must check also needs English.
+- Content lives in data files, not in code: `units/index.json`, `units/<id>.json`, `ui/strings.json` (format: `docs/data-format.md`).
+  Adding a unit must not need a code change.
+- After changing unit data, run `node tools/check-units.mjs` (must say 問題なし).
+  After changing `ui/strings.json` or unit titles, run `node tools/build-native-check.mjs`.
+- Plain HTML/CSS/JS, no build step, no framework. Phone portrait first (check at iPhone size, no horizontal scroll).
+
+## Cebuano
+- Before writing or checking any Cebuano, read the owner's reference notes on Google Drive (folder `1-H9JMYUR_uqaoBjkWG5x0tRAz668uth9`):
+  first `00_native_corrections.md` (the wife's corrections win over the books), then `00_web_usage_evidence.md`, then the indexes and the dictionary
+  (open files by the IDs in `00_file_map.md`).
+- All Cebuano in the app is "not yet checked by a native speaker" until the owner says it was checked. Every Cebuano sentence must be checked
+  by a native speaker before it is published (spec). Points the notes cannot settle go in `docs/native-check-questions.md` (English).
+- Use Cebuano words, not English ones, where a Cebuano word exists (N096). Past tense with ni- (N262). No "po".
+
+## Japanese audio
+- Spec: made with ElevenLabs, one male and one female voice, not chosen yet. Ask the owner before making audio (it costs credits).
+- Unit data with `"draft": true` falls back to the device's text-to-speech when a file is missing; real data does not (same policy as Real Life Bisaya).

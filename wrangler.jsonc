@@ -1,0 +1,14 @@
+// Cloudflare Workers settings for the Japanese app for Bisaya speakers.
+// Same way of publishing as Real Life Bisaya (static assets on Cloudflare Workers), but with no login:
+// there is no Worker code, Cloudflare serves the files directly.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bisaya-japanese",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "assets": {
+    // The whole repository is the site; .assetsignore leaves out the files that are not part of it.
+    "directory": "."
+  },
+  "observability": { "enabled": true }
+}

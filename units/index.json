@@ -1,0 +1,63 @@
+{
+  "_about": "単元の一覧。並びの順に表示する。published が true の単元だけ開ける。単元を足すときは units/<id>.json を置き、ここの published を true にする。title_ceb はすべてネイティブ未確認。",
+  "parts": [
+    { "id": 0, "title_ceb": "Sukaranan", "title_en": "Foundations", "title_ja": "土台" },
+    { "id": 1, "title_ceb": "A1", "title_en": "A1", "title_ja": "A1" },
+    { "id": 2, "title_ceb": "A2 (una nga bahin)", "title_en": "A2 (first half)", "title_ja": "A2前半" },
+    { "id": 3, "title_ceb": "A2 (ikaduha nga bahin)", "title_en": "A2 (second half)", "title_ja": "A2後半" },
+    { "id": 4, "title_ceb": "Pangandam sa eksam", "title_en": "Exam preparation", "title_ja": "試験対策" },
+    { "id": 5, "title_ceb": "Para sa trabaho", "title_en": "For working life", "title_ja": "応用" }
+  ],
+  "units": [
+    { "id": "unit-0-1", "label": "0-1", "part": 0, "published": false, "title_ja": "日本語のしくみ", "title_ceb": "Ang sukaranan sa Nihongo", "title_en": "How Japanese works" },
+    { "id": "unit-0-2", "label": "0-2", "part": 0, "published": false, "title_ja": "ひらがなと発音", "title_ceb": "Hiragana ug paglitok", "title_en": "Hiragana and pronunciation" },
+    { "id": "unit-0-3", "label": "0-3", "part": 0, "published": false, "title_ja": "カタカナ", "title_ceb": "Katakana", "title_en": "Katakana" },
+
+    { "id": "unit-01", "label": "1", "part": 1, "published": true, "title_ja": "あいさつ・お礼・謝る", "title_ceb": "Pagtimbaya, pagpasalamat, ug pagpangayo og pasaylo", "title_en": "Greeting, thanking and apologizing" },
+    { "id": "unit-02", "label": "2", "part": 1, "published": false, "title_ja": "自己紹介（名前、出身、仕事）", "title_ceb": "Pagpaila sa kaugalingon", "title_en": "Introducing yourself (name, hometown, job)" },
+    { "id": "unit-03", "label": "3", "part": 1, "published": false, "title_ja": "家族・身の回りの人", "title_ceb": "Pamilya ug mga tawo sa imong palibot", "title_en": "Family and people around you" },
+    { "id": "unit-04", "label": "4", "part": 1, "published": false, "title_ja": "数字・時間・日付", "title_ceb": "Numero, oras, ug petsa", "title_en": "Numbers, time and dates" },
+    { "id": "unit-05", "label": "5", "part": 1, "published": false, "title_ja": "買い物", "title_ceb": "Pagpamalit", "title_en": "Shopping" },
+    { "id": "unit-06", "label": "6", "part": 1, "published": false, "title_ja": "食べ物・外食", "title_ceb": "Pagkaon ug pagkaon sa gawas", "title_en": "Food and eating out" },
+    { "id": "unit-07", "label": "7", "part": 1, "published": false, "title_ja": "場所を聞く・交通", "title_ceb": "Pagpangutana og dapit ug sakyanan", "title_en": "Asking the way and transport" },
+    { "id": "unit-08", "label": "8", "part": 1, "published": false, "title_ja": "住まい・ごみ・寮のルール", "title_ceb": "Puy-anan, basura, ug mga lagda sa dormitoryo", "title_en": "Housing, garbage and dormitory rules" },
+    { "id": "unit-09", "label": "9", "part": 1, "published": false, "title_ja": "体調を伝える", "title_ceb": "Pagsulti bahin sa imong panglawas", "title_en": "Saying how you feel (health)" },
+    { "id": "unit-10", "label": "10", "part": 1, "published": false, "title_ja": "職場の基本（あいさつ、ルール、聞き返す）", "title_ceb": "Sukaranan sa trabahoan", "title_en": "Workplace basics (greetings, rules, asking again)" },
+    { "id": "unit-11", "label": "11", "part": 1, "published": false, "title_ja": "休みの日・趣味・誘う", "title_ceb": "Adlaw nga pahulay, kalingawan, ug pagdapit", "title_en": "Days off, hobbies and inviting" },
+
+    { "id": "unit-12", "label": "12", "part": 2, "published": false, "title_ja": "採用面接・職場での自己紹介", "title_ceb": "Interbyu ug pagpaila sa kaugalingon sa trabahoan", "title_en": "Job interviews and introducing yourself at work" },
+    { "id": "unit-13", "label": "13", "part": 2, "published": false, "title_ja": "指示を受ける・質問する・確認する", "title_ceb": "Pagdawat og mando, pagpangutana, ug pagsiguro", "title_en": "Taking instructions, asking and checking" },
+    { "id": "unit-14", "label": "14", "part": 2, "published": false, "title_ja": "報告する", "title_ceb": "Pag-report sa imong trabaho", "title_en": "Reporting" },
+    { "id": "unit-15", "label": "15", "part": 2, "published": false, "title_ja": "連絡する（遅刻・欠勤、電話、メッセージ）", "title_ceb": "Pagpahibalo: ma-late, dili makaadto, tawag, ug mensahe", "title_en": "Contacting work (late, absent, calls, messages)" },
+    { "id": "unit-16", "label": "16", "part": 2, "published": false, "title_ja": "安全・表示・防災訓練・緊急時", "title_ceb": "Kaluwasan, mga karatula, ug emerhensya", "title_en": "Safety, signs, drills and emergencies" },
+    { "id": "unit-17", "label": "17", "part": 2, "published": false, "title_ja": "病院・薬局（症状、薬の説明書）", "title_ceb": "Ospital ug botika", "title_en": "Hospital and pharmacy (symptoms, medicine leaflets)" },
+    { "id": "unit-18", "label": "18", "part": 2, "published": false, "title_ja": "店や窓口でのやりとり（銀行、郵便局、役所）", "title_ceb": "Sa bangko, post office, ug munisipyo", "title_en": "At counters (bank, post office, city office)" },
+    { "id": "unit-19", "label": "19", "part": 2, "published": false, "title_ja": "お知らせ・掲示・シフト表を読む", "title_ceb": "Pagbasa og pahibalo ug iskedyul", "title_en": "Reading notices, signs and shift schedules" },
+    { "id": "unit-20", "label": "20", "part": 2, "published": false, "title_ja": "予定と約束（誘いを受ける・断る）", "title_ceb": "Plano ug saad", "title_en": "Plans and appointments (accepting and declining)" },
+    { "id": "unit-21", "label": "21", "part": 2, "published": false, "title_ja": "経験を話す・雑談", "title_ceb": "Pag-istorya bahin sa imong kasinatian", "title_en": "Talking about experiences, small talk" },
+
+    { "id": "unit-22", "label": "22", "part": 3, "published": false, "title_ja": "頼む・許可をもらう・手伝いを申し出る", "title_ceb": "Paghangyo, pagpangayo og permiso, ug pagtanyag og tabang", "title_en": "Asking, getting permission and offering help" },
+    { "id": "unit-23", "label": "23", "part": 3, "published": false, "title_ja": "注意されたとき（謝って説明する）", "title_ceb": "Kung ikaw gibadlong", "title_en": "When you are told off (apologizing and explaining)" },
+    { "id": "unit-24", "label": "24", "part": 3, "published": false, "title_ja": "朝礼・ミーティング・アナウンスを聞く", "title_ceb": "Pagpaminaw sa miting ug pahibalo", "title_en": "Listening to morning meetings and announcements" },
+    { "id": "unit-25", "label": "25", "part": 3, "published": false, "title_ja": "比べる・理由を言う・意見を言う", "title_ceb": "Pagtandi, paghatag og rason, ug opinyon", "title_en": "Comparing, giving reasons and opinions" },
+    { "id": "unit-26", "label": "26", "part": 3, "published": false, "title_ja": "行事・お祝い・近所づきあい", "title_ceb": "Mga okasyon, selebrasyon, ug silingan", "title_en": "Events, celebrations and neighbors" },
+    { "id": "unit-27", "label": "27", "part": 3, "published": false, "title_ja": "外出・旅行の計画", "title_ceb": "Plano sa paggawas ug pagbiyahe", "title_en": "Planning outings and trips" },
+    { "id": "unit-28", "label": "28", "part": 3, "published": false, "title_ja": "メッセージや手紙を読む・書く", "title_ceb": "Pagbasa ug pagsulat og mensahe ug sulat", "title_en": "Reading and writing messages and letters" },
+    { "id": "unit-29", "label": "29", "part": 3, "published": false, "title_ja": "手続き・お金と契約（住所変更、携帯、送金）", "title_ceb": "Mga proseso, kwarta, ug kontrata", "title_en": "Procedures, money and contracts" },
+
+    { "id": "unit-t1", "label": "T1", "part": 4, "published": false, "title_ja": "文字と語彙（漢字の読みと意味を含む）", "title_ceb": "Titik ug bokabularyo", "title_en": "Script and vocabulary" },
+    { "id": "unit-t2", "label": "T2", "part": 4, "published": false, "title_ja": "会話と表現", "title_ceb": "Panag-istorya ug pagpahayag", "title_en": "Conversation and expression" },
+    { "id": "unit-t3", "label": "T3", "part": 4, "published": false, "title_ja": "聴解", "title_ceb": "Pagpaminaw", "title_en": "Listening" },
+    { "id": "unit-t4", "label": "T4", "part": 4, "published": false, "title_ja": "読解", "title_ceb": "Pagbasa", "title_en": "Reading" },
+    { "id": "unit-t5", "label": "T5", "part": 4, "published": false, "title_ja": "模擬テスト（約48問、60分）", "title_ceb": "Sulay nga eksam", "title_en": "Practice test (about 48 questions, 60 minutes)" },
+
+    { "id": "unit-a1", "label": "A1", "part": 5, "published": false, "title_ja": "仕事を断る（残業、休日出勤）", "title_ceb": "Pagdumili sa dugang nga trabaho", "title_en": "Saying no to extra work (overtime, working on days off)" },
+    { "id": "unit-a2", "label": "A2", "part": 5, "published": false, "title_ja": "あいまいな言い方を読み取る", "title_ceb": "Pagsabot sa dili klaro nga pagsulti", "title_en": "Understanding indirect ways of speaking" },
+    { "id": "unit-a3", "label": "A3", "part": 5, "published": false, "title_ja": "相談・面談・契約更新", "title_ceb": "Konsulta, interbyu, ug pag-renew sa kontrata", "title_en": "Consultations, meetings and contract renewal" },
+    { "id": "unit-a4", "label": "A4", "part": 5, "published": false, "title_ja": "給料明細・有給・年金・健康保険", "title_ceb": "Sweldo, bayad nga bakasyon, pensyon, ug insurance", "title_en": "Payslips, paid leave, pension and health insurance" },
+    { "id": "unit-a5", "label": "A5", "part": 5, "published": false, "title_ja": "トラブルと相談先（労災を含む）", "title_ceb": "Problema ug kinsa ang duolan", "title_en": "Trouble and where to get help (including work accidents)" },
+    { "id": "unit-a6", "label": "A6", "part": 5, "published": false, "title_ja": "後輩に教える・橋渡しをする", "title_ceb": "Pagtudlo sa bag-ong kauban", "title_en": "Teaching newer coworkers, being a go-between" },
+    { "id": "unit-a7", "label": "A7", "part": 5, "published": false, "title_ja": "退職・転職", "title_ceb": "Pag-resign ug pagbalhin og trabaho", "title_en": "Quitting and changing jobs" },
+    { "id": "unit-a8", "label": "A8", "part": 5, "published": false, "title_ja": "子どもの学校・保育園", "title_ceb": "Eskwelahan ug daycare sa mga bata", "title_en": "Children's school and daycare" }
+  ]
+}

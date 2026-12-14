@@ -1,0 +1,662 @@
+// セブアノ語話者向け日本語アプリの本体。
+// 画面: 単元の一覧 → 単元（場面の一覧と小問）→ 場面の学習（6つの部品）→ 小問 → 結果
+// 単元の中身は units/*.json、画面の文言は ui/strings.json にあり、ここはそれを読んで表示するだけ。
+//
+// 画面の切り替えはハッシュで行う:
+//   #/                  単元の一覧
+//   #/u/unit-01         単元（場面の一覧）
+//   #/u/unit-01/s/s1    場面の学習
+//   #/u/unit-01/quiz    小問
+//   #/u/unit-01/result  結果
+
+import { Player } from './player.js';
+import { load, save, isAvailable } from './storage.js';
+import { segment } from './ruby.js';
+
+const RATES = [0.75, 1];
+const SECTIONS = ['vocab', 'expression', 'listening', 'reading'];
+const TO_KEYS = { boss: 'to_boss', coworker: 'to_coworker', close: 'to_close', customer: 'to_customer' };
+
+const state = {
+  strings: null,
+  index: null,
+  units: new Map(),     // id -> 単元データ（読み込み済みのもの）
+  player: null,
+  playerViews: [],      // 再生の状態が変わったら呼ぶ表示の更新
+  quiz: null,           // 解いている途中の小問 { unitId, i, answers }
+};
+
+// ---------- 文言 ----------
+
+function t(key, params = {}) {
+  const e = state.strings && state.strings[key];
+  const s = e ? (e.ceb ?? e.en ?? key) : key;
+  return s.replace(/\{(\w+)\}/g, (_, k) => (k in params ? String(params[k]) : `{${k}}`));
+}
+
+// ---------- DOM ヘルパー（Real Life Bisaya の listening/js/app.js から） ----------
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'class') node.className = v;
+    else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2), v);
+    else if (k === 'html') node.innerHTML = v;
+    else node.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of children.flat()) {
+    if (c === null || c === undefined || c === false) continue;
+    node.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c);
+  }
+  return node;
+}
+
+// replaceChildren は null を "null" という文字にしてしまうので取り除いてから入れる
+function put(node, ...kids) {
+  node.replaceChildren(...kids.flat().filter((k) => k !== null && k !== undefined && k !== false));
+}
+
+let toastTimer = null;
+function toast(msg) {
+  let node = document.getElementById('toast');
+  if (!node) {
+    node = el('div', { id: 'toast', class: 'toast', role: 'status', 'aria-live': 'polite' });
+    document.body.appendChild(node);
+  }
+  node.textContent = msg;
+  node.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => node.classList.remove('show'), 2200);
+}
+
+// ---------- データの読み込み ----------
+
+async function getJSON(url) {
+  const res = await fetch(url, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`${url}: ${res.status}`);
+  return res.json();
+}
+
+function unitEntry(id) {
+  return state.index.units.find((u) => u.id === id) || null;
+}
+
+async function getUnit(id) {
+  if (state.units.has(id)) return state.units.get(id);
+  const entry = unitEntry(id);
+  if (!entry || !entry.published) return null;
+  const data = await getJSON(`units/${id}.json`);
+  state.units.set(id, data);
+  return data;
+}
+
+// ---------- 日本語の表示（ふりがなとローマ字） ----------
+
+const JA_CHARS = /[぀-ヿ㐀-鿿]/;
+
+function appendText(node, text) {
+  text.split('\n').forEach((part, i) => {
+    if (i) node.append(el('br'));
+    if (part) node.append(part);
+  });
+}
+
+// 漢字にふりがなを付けた日本語。突き合わせられないときは、読みを下に小さく出す。
+function jpText(ja, kana, cls = 'ja') {
+  const node = el('span', { class: cls, lang: 'ja' });
+  const segs = segment(ja, kana);
+  if (!segs) {
+    appendText(node, ja);
+    if (kana && kana !== ja) node.append(el('span', { class: 'kana-fallback' }, kana));
+    return node;
+  }
+  for (const s of segs) {
+    if (s.rt) node.append(el('ruby', {}, s.base, el('rp', {}, '('), el('rt', {}, s.rt), el('rp', {}, ')')));
+    else appendText(node, s.base);
+  }
+  return node;
+}
+
+// 日本語の文、ローマ字、セブアノ語の訳をまとめた表示
+function jpBlock({ ja, kana, romaji, ceb }, { big = false } = {}) {
+  return el('div', { class: `jp${big ? ' big' : ''}` },
+    el('p', { class: 'ja-line' }, jpText(ja, kana)),
+    romaji ? el('p', { class: 'romaji', lang: 'ja-Latn' }, romaji) : null,
+    ceb ? el('p', { class: 'tr' }, ceb) : null,
+  );
+}
+
+// 選択肢など。日本語でなければそのまま出す（語彙の問題の選択肢はセブアノ語のことがある）
+function choiceContent(c) {
+  if (c && typeof c === 'object') return jpText(c.ja, c.kana);
+  if (JA_CHARS.test(c)) return jpText(c, c);
+  return el('span', {}, c);
+}
+
+function setRomaji(on) {
+  document.documentElement.dataset.romaji = on ? 'on' : 'off';
+}
+
+// ---------- 音声 ----------
+
+function stopPlayer() {
+  if (state.player) state.player.stop();
+  state.player = null;
+  state.playerViews = [];
+}
+
+function newPlayer(lines, unit) {
+  stopPlayer();
+  const s = load();
+  state.player = new Player(lines, {
+    rate: s.settings.rate,
+    tts: !!unit.draft,
+    onChange: () => state.playerViews.forEach((f) => f()),
+  });
+  return state.player;
+}
+
+function playLine(i) {
+  const p = state.player;
+  if (!p) return;
+  if (p.playing === i && p.mode === 'line') { p.stop(); return; }
+  if (p.isSilent(i)) { toast(t('audio_pending')); return; }
+  p.playLine(i);
+}
+
+function playLines(indices) {
+  const p = state.player;
+  if (!p) return;
+  if (p.mode === 'all') { p.stop(); return; }
+  if (indices.every((i) => p.isSilent(i))) { toast(t('audio_pending')); return; }
+  p.playLines(indices);
+}
+
+// 1文の再生ボタン
+function playButton(i, { label = '', big = false } = {}) {
+  const p = state.player;
+  const b = el('button', {
+    class: `play${big ? ' big' : ''}`, type: 'button', 'aria-label': label || t('listen'),
+    onclick: () => playLine(i),
+  });
+  const update = () => {
+    const playing = p.playing === i && p.mode === 'line';
+    b.classList.toggle('playing', p.playing === i);
+    b.classList.toggle('missing', p.isSilent(i));
+    b.textContent = '';
+    b.append(el('span', { class: 'icon', 'aria-hidden': 'true' }, playing ? '■' : '▶'));
+    if (label) b.append(el('span', {}, label));
+    b.title = p.isSilent(i) ? t('audio_pending') : '';
+  };
+  state.playerViews.push(update);
+  update();
+  return b;
+}
+
+// 全部聞くボタンと速さ。indices はこのボタンで続けて鳴らす行。
+function playerControls(indices) {
+  const p = state.player;
+  const allBtn = el('button', { class: 'btn primary', type: 'button', onclick: () => playLines(indices) });
+  const rateBtns = RATES.map((r) => el('button', {
+    class: 'seg', type: 'button',
+    onclick: () => {
+      p.setRate(r);
+      const s = load(); s.settings.rate = r; save();
+    },
+  }, `${r}×`));
+  const notice = el('p', { class: 'notice', hidden: true }, t('audio_tts_note'));
+  const update = () => {
+    const all = p.mode === 'all';
+    allBtn.textContent = all ? `■ ${t('stop')}` : `▶ ${t('play_all')}`;
+    rateBtns.forEach((b, k) => b.classList.toggle('on', RATES[k] === p.rate));
+    notice.hidden = !indices.some((i) => p.usesTTS(i));
+  };
+  state.playerViews.push(update);
+  update();
+  return el('div', { class: 'controls' },
+    el('div', { class: 'row' }, allBtn,
+      el('div', { class: 'speed' }, el('span', { class: 'muted' }, t('speed')), el('div', { class: 'segs' }, rateBtns))),
+    notice,
+  );
+}
+
+// ---------- 上部のバー ----------
+
+function renderBar(back) {
+  const s = load();
+  const input = el('input', {
+    type: 'checkbox', role: 'switch', 'aria-label': t('romaji_toggle_label'),
+    onchange: (e) => {
+      const st = load();
+      st.settings.romaji = e.target.checked;
+      save();
+      setRomaji(e.target.checked);
+    },
+  });
+  input.checked = !!s.settings.romaji;
+  put(document.getElementById('bar'),
+    el('div', { class: 'bar-in' },
+      back
+        ? el('a', { class: 'back', href: back.href }, el('span', { 'aria-hidden': 'true' }, '‹ '), back.label)
+        : el('span', { class: 'brand' }, t('app_name')),
+      el('label', { class: 'switch' }, input, el('span', { class: 'track', 'aria-hidden': 'true' }), el('span', {}, t('romaji'))),
+    ),
+  );
+}
+
+// ---------- 進み具合 ----------
+
+function sceneKey(unitId, sceneId) { return `${unitId}/${sceneId}`; }
+
+function doneScenes(unit) {
+  const s = load();
+  return unit.scenes.filter((sc) => s.scenes[sceneKey(unit.id, sc.id)]).length;
+}
+
+function quizRecord(unitId) {
+  return load().quiz[unitId] || null;
+}
+
+// ---------- 画面: 単元の一覧 ----------
+
+function progressLine(unit) {
+  const q = quizRecord(unit.id);
+  return [
+    t('scenes_done', { done: doneScenes(unit), total: unit.scenes.length }),
+    q ? t('best_score', { score: q.best, total: q.total }) : null,
+  ].filter(Boolean).join(' · ');
+}
+
+function renderHome() {
+  renderBar(null);
+  document.title = t('app_name');
+  const app = document.getElementById('app');
+  const parts = state.index.parts.map((part) => {
+    const units = state.index.units.filter((u) => u.part === part.id);
+    return el('section', { class: 'part' },
+      el('h2', {}, `${t('part_label', { n: part.id })} · ${part.title_ceb}`),
+      el('ul', { class: 'units' }, units.map((u) => {
+        const label = el('span', { class: 'label' }, u.label);
+        const prog = u.published ? el('span', { class: 'prog' }) : null;
+        const titles = el('span', { class: 'titles' },
+          el('span', { class: 'title' }, u.title_ceb),
+          el('span', { class: 'sub', lang: 'ja' }, u.title_ja),
+          prog);
+        if (!u.published) {
+          return el('li', {}, el('div', { class: 'unit disabled', 'aria-disabled': 'true' },
+            label, titles, el('span', { class: 'soon' }, t('coming_soon'))));
+        }
+        getUnit(u.id).then((unit) => { if (unit) prog.textContent = progressLine(unit); }).catch(() => {});
+        return el('li', {}, el('a', { class: 'unit', href: `#/u/${u.id}` }, label, titles));
+      })),
+    );
+  });
+  put(app,
+    el('div', { class: 'hero' },
+      el('h1', {}, t('app_name')),
+      el('p', { class: 'muted' }, t('app_tagline'))),
+    isAvailable() ? null : el('p', { class: 'notice' }, t('storage_off')),
+    el('p', { class: 'lead' }, t('home_lead')),
+    parts,
+  );
+}
+
+// ---------- 画面: 単元 ----------
+
+async function renderUnit(id) {
+  const unit = await loadUnitOrFail(id);
+  if (!unit) return;
+  renderBar({ href: '#/', label: t('back_to_list') });
+  document.title = `${unit.title_ceb} · ${t('app_name')}`;
+  const s = load();
+  const entry = unitEntry(id);
+  const firstOpen = unit.scenes.find((sc) => !s.scenes[sceneKey(id, sc.id)]);
+  const q = quizRecord(id);
+  const startHref = firstOpen ? `#/u/${id}/s/${firstOpen.id}` : `#/u/${id}/quiz`;
+  const anyDone = doneScenes(unit) > 0;
+
+  put(document.getElementById('app'),
+    el('div', { class: 'hero' },
+      el('p', { class: 'kicker' }, `${t('part_label', { n: unit.part })} · ${t('unit_label', { label: entry ? entry.label : '' })}`),
+      el('h1', {}, unit.title_ceb),
+      el('p', { class: 'sub', lang: 'ja' }, unit.title_ja),
+      unit.draft ? el('p', { class: 'pill draft' }, t('draft_note')) : null),
+    el('a', { class: 'btn primary block', href: startHref }, anyDone ? t('continue') : t('start')),
+    el('ol', { class: 'scenes' },
+      unit.scenes.map((sc, i) => {
+        const done = !!s.scenes[sceneKey(id, sc.id)];
+        return el('li', {}, el('a', { class: `scene-link${done ? ' done' : ''}`, href: `#/u/${id}/s/${sc.id}` },
+          el('span', { class: 'num' }, done ? '✓' : String(i + 1)),
+          el('span', { class: 'titles' },
+            el('span', { class: 'kicker' }, t('scene_n', { n: i + 1 })),
+            el('span', { class: 'title' }, sc.title_ceb),
+            el('span', { class: 'sub', lang: 'ja' }, sc.title_ja)),
+          done ? el('span', { class: 'pill ok' }, t('done_badge')) : null));
+      }),
+      el('li', {}, el('a', { class: 'scene-link quiz-link', href: `#/u/${id}/quiz` },
+        el('span', { class: 'num' }, '?'),
+        el('span', { class: 'titles' },
+          el('span', { class: 'title' }, t('quiz')),
+          el('span', { class: 'sub' }, [
+            t('quiz_count', { n: unit.quiz.length }),
+            q ? t('best_score', { score: q.best, total: q.total }) : null,
+          ].filter(Boolean).join(' · '))))),
+    ),
+    q ? el('a', { class: 'btn block', href: `#/u/${id}/result` }, t('result_title')) : null,
+  );
+}
+
+// ---------- 画面: 場面の学習（6つの部品） ----------
+
+function section(n, title, ...body) {
+  return el('section', { class: 'part-block' },
+    el('h2', {}, el('span', { class: 'step' }, String(n)), title),
+    ...body);
+}
+
+function toChips(to) {
+  if (!to || !to.length) return null;
+  return el('p', { class: 'to' },
+    el('span', { class: 'muted' }, `${t('to_prefix')}: `),
+    to.map((k) => el('span', { class: 'chip' }, TO_KEYS[k] ? t(TO_KEYS[k]) : k)));
+}
+
+async function renderScene(unitId, sceneId) {
+  const unit = await loadUnitOrFail(unitId);
+  if (!unit) return;
+  const idx = unit.scenes.findIndex((sc) => sc.id === sceneId);
+  if (idx < 0) { renderMessage(t('not_found'), `#/u/${unitId}`); return; }
+  const scene = unit.scenes[idx];
+  renderBar({ href: `#/u/${unitId}`, label: t('back_to_unit') });
+  document.title = `${scene.title_ceb} · ${t('app_name')}`;
+
+  // 再生する行を1つのプレーヤーにまとめる（同時に1つだけ鳴る）
+  const lines = [];
+  const add = (audio, text) => { lines.push({ audio: audio || null, text }); return lines.length - 1; };
+  const dlg = scene.dialogue.map((d) => add(d.audio, d.ja));
+  const exp = (scene.expressions || []).map((e) => add(e.audio, e.ja));
+  const spk = (scene.speaking || []).map((sp) => add(sp.audio, sp.answer_ja));
+  newPlayer(lines, unit);
+
+  const speakers = scene.speakers || {};
+  const s = load();
+  const done = !!s.scenes[sceneKey(unitId, scene.id)];
+  const next = unit.scenes[idx + 1];
+
+  // 6. 声に出す練習
+  const mimic = (scene.expressions || []).map((e, k) => {
+    const reps = [0, 1, 2].map(() => el('button', {
+      type: 'button', class: 'rep', 'aria-label': '✓',
+      onclick: (ev) => ev.currentTarget.classList.toggle('on'),
+    }));
+    return el('li', { class: 'card' },
+      el('div', { class: 'row top' }, playButton(exp[k]), jpBlock({ ja: e.ja, kana: e.kana, romaji: e.romaji })),
+      el('div', { class: 'reps' }, reps));
+  });
+  const yourTurn = (scene.speaking || []).map((sp, k) => {
+    const answer = el('div', { class: 'answer', hidden: true },
+      el('div', { class: 'row top' }, playButton(spk[k]),
+        jpBlock({ ja: sp.answer_ja, kana: sp.answer_kana, romaji: sp.answer_romaji })));
+    const btn = el('button', {
+      class: 'btn', type: 'button',
+      onclick: () => {
+        answer.hidden = false;
+        btn.hidden = true;
+        const p = state.player;
+        if (p && !p.isSilent(spk[k])) p.playLine(spk[k]);
+      },
+    }, t('show_answer'));
+    return el('li', { class: 'card' }, el('p', { class: 'prompt' }, sp.prompt_ceb), btn, answer);
+  });
+
+  const finish = el('button', {
+    class: 'btn primary block', type: 'button',
+    onclick: () => {
+      const st = load();
+      st.scenes[sceneKey(unitId, scene.id)] = Date.now();
+      save();
+      location.hash = next ? `#/u/${unitId}/s/${next.id}` : `#/u/${unitId}/quiz`;
+    },
+  }, done ? (next ? t('next_scene') : t('to_quiz')) : t('mark_done'));
+
+  put(document.getElementById('app'),
+    el('div', { class: 'hero' },
+      el('p', { class: 'kicker' }, `${t('scene_n', { n: idx + 1 })} / ${unit.scenes.length}`),
+      el('h1', {}, scene.title_ceb),
+      el('p', { class: 'sub', lang: 'ja' }, scene.title_ja),
+      unit.draft ? el('p', { class: 'pill draft' }, t('draft_badge')) : null,
+      done ? el('p', { class: 'pill ok' }, t('done_badge')) : null),
+
+    section(1, t('sec_situation'), el('p', { class: 'situation' }, scene.situation_ceb)),
+
+    section(2, t('sec_dialogue'),
+      playerControls(dlg),
+      el('ol', { class: 'dialogue' }, scene.dialogue.map((d, k) => el('li', { class: `line sp-${d.speaker}` },
+        el('p', { class: 'speaker' }, speakers[d.speaker] || d.speaker),
+        el('div', { class: 'row top' }, playButton(dlg[k]), jpBlock(d)))))),
+
+    section(3, t('sec_expressions'),
+      el('ul', { class: 'cards' }, (scene.expressions || []).map((e, k) => el('li', { class: 'card' },
+        el('div', { class: 'row top' }, playButton(exp[k]), jpBlock(e, { big: true })),
+        toChips(e.to))))),
+
+    section(4, t('sec_notes'),
+      el('ul', { class: 'notes' }, (scene.notes_ceb || []).map((n) => el('li', {}, n)))),
+
+    section(5, t('sec_vocab'),
+      el('ul', { class: 'vocab' }, (scene.vocab || []).map((v) => el('li', {},
+        // 読みは横に出すので、大きな漢字にはふりがなを付けない
+        el('span', { class: 'v-ja', lang: 'ja' }, v.ja),
+        el('span', { class: 'v-meta' },
+          el('span', { class: 'v-kana', lang: 'ja' }, v.kana !== v.ja ? v.kana : ''),
+          v.romaji ? el('span', { class: 'romaji', lang: 'ja-Latn' }, v.romaji) : null),
+        el('span', { class: 'v-ceb' }, v.ceb))))),
+
+    section(6, t('sec_speaking'),
+      mimic.length ? el('h3', {}, t('mimic_title')) : null,
+      mimic.length ? el('p', { class: 'muted small' }, t('mimic_hint')) : null,
+      mimic.length ? el('ul', { class: 'cards' }, mimic) : null,
+      yourTurn.length ? el('h3', {}, t('yourturn_title')) : null,
+      yourTurn.length ? el('p', { class: 'muted small' }, t('yourturn_hint')) : null,
+      yourTurn.length ? el('ul', { class: 'cards' }, yourTurn) : null),
+
+    finish,
+  );
+}
+
+// ---------- 画面: 小問 ----------
+
+function questionBody(q, audioIndex, { withScript = false } = {}) {
+  return [
+    q.question_ceb ? el('p', { class: 'q-ceb' }, q.question_ceb) : null,
+    q.passage_ja ? el('div', { class: 'passage' }, jpText(q.passage_ja, q.passage_kana)) : null,
+    audioIndex !== null ? el('div', { class: 'row' }, playButton(audioIndex, { label: t('listen'), big: true })) : null,
+    withScript && q.script ? el('div', { class: 'script' },
+      el('p', { class: 'muted small' }, t('script_label')),
+      q.script.map((line) => el('p', {}, jpText(line.ja, line.kana)))) : null,
+    q.question_ja ? el('p', { class: 'q-ja' }, jpText(q.question_ja, q.question_kana)) : null,
+  ];
+}
+
+function quizPlayer(unit) {
+  const map = [];
+  const lines = [];
+  unit.quiz.forEach((q, i) => {
+    if (q.audio || q.script) {
+      map[i] = lines.length;
+      lines.push({ audio: q.audio || null, text: (q.script || []).map((l) => ({ text: l.ja, voice: l.voice })) });
+    } else {
+      map[i] = null;
+    }
+  });
+  newPlayer(lines, unit);
+  return map;
+}
+
+async function renderQuiz(unitId) {
+  const unit = await loadUnitOrFail(unitId);
+  if (!unit) return;
+  renderBar({ href: `#/u/${unitId}`, label: t('back_to_unit') });
+  document.title = `${t('quiz')} · ${unit.title_ceb}`;
+  if (!state.quiz || state.quiz.unitId !== unitId) {
+    state.quiz = { unitId, i: 0, answers: unit.quiz.map(() => null) };
+  }
+  const audioMap = quizPlayer(unit);
+  drawQuestion(unit, audioMap);
+}
+
+function drawQuestion(unit, audioMap) {
+  const qs = state.quiz;
+  const q = unit.quiz[qs.i];
+  const total = unit.quiz.length;
+  state.player.stop();
+  state.playerViews = [];
+
+  const choiceBtns = q.choices.map((c, k) => el('button', {
+    type: 'button', class: `choice${qs.answers[qs.i] === k ? ' on' : ''}`, role: 'radio',
+    'aria-checked': qs.answers[qs.i] === k ? 'true' : 'false',
+    onclick: () => {
+      qs.answers[qs.i] = k;
+      choiceBtns.forEach((b, j) => {
+        b.classList.toggle('on', j === k);
+        b.setAttribute('aria-checked', j === k ? 'true' : 'false');
+      });
+      nextBtn.disabled = false;
+    },
+  }, el('span', { class: 'mark' }, String(k + 1)), choiceContent(c)));
+
+  const last = qs.i === total - 1;
+  const nextBtn = el('button', {
+    class: 'btn primary', type: 'button', disabled: qs.answers[qs.i] === null,
+    onclick: () => {
+      if (last) { finishQuiz(unit); return; }
+      qs.i += 1;
+      drawQuestion(unit, audioMap);
+      window.scrollTo(0, 0);
+    },
+  }, last ? t('finish') : t('next'));
+  const backBtn = qs.i > 0 ? el('button', {
+    class: 'btn', type: 'button',
+    onclick: () => { qs.i -= 1; drawQuestion(unit, audioMap); window.scrollTo(0, 0); },
+  }, t('back')) : null;
+
+  put(document.getElementById('app'),
+    el('div', { class: 'hero' },
+      el('p', { class: 'kicker' }, t('quiz_progress', { n: qs.i + 1, total })),
+      el('div', { class: 'meter', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(qs.i + 1) },
+        el('span', { style: `width:${((qs.i + 1) / total) * 100}%` })),
+      el('p', { class: 'pill' }, t(`qsec_${q.section}`))),
+    el('div', { class: 'card question' }, questionBody(q, audioMap[qs.i])),
+    el('p', { class: 'muted small' }, t('quiz_choose')),
+    el('div', { class: 'choices', role: 'radiogroup' }, choiceBtns),
+    el('div', { class: 'row nav' }, backBtn, nextBtn),
+  );
+}
+
+function finishQuiz(unit) {
+  const qs = state.quiz;
+  const score = unit.quiz.reduce((n, q, i) => n + (qs.answers[i] === q.answer ? 1 : 0), 0);
+  const total = unit.quiz.length;
+  const s = load();
+  const prev = s.quiz[unit.id] || {};
+  s.quiz[unit.id] = {
+    best: Math.max(prev.best || 0, score),
+    total,
+    last: { score, total, answers: qs.answers.slice(), at: Date.now() },
+  };
+  save();
+  state.quiz = null;
+  location.hash = `#/u/${unit.id}/result`;
+}
+
+// ---------- 画面: 結果 ----------
+
+async function renderResult(unitId) {
+  const unit = await loadUnitOrFail(unitId);
+  if (!unit) return;
+  renderBar({ href: `#/u/${unitId}`, label: t('back_to_unit') });
+  document.title = `${t('result_title')} · ${unit.title_ceb}`;
+  const rec = quizRecord(unitId);
+  const app = document.getElementById('app');
+  if (!rec || !rec.last) {
+    put(app, el('p', {}, t('result_none')), el('a', { class: 'btn primary block', href: `#/u/${unitId}/quiz` }, t('start')));
+    return;
+  }
+  const { score, total, answers } = rec.last;
+  const audioMap = quizPlayer(unit);
+  const wrong = unit.quiz.map((q, i) => ({ q, i })).filter(({ q, i }) => answers[i] !== q.answer);
+
+  put(app,
+    el('div', { class: 'hero center' },
+      el('p', { class: 'kicker' }, t('result_title')),
+      el('p', { class: 'score' }, `${score}/${total}`),
+      el('p', {}, t('result_score', { score, total })),
+      score === total ? el('p', { class: 'pill ok' }, t('result_all')) : null),
+    wrong.length ? el('h2', {}, t('result_wrong')) : null,
+    wrong.map(({ q, i }) => el('div', { class: 'card review' },
+      el('p', { class: 'kicker' }, `${t('quiz_progress', { n: i + 1, total })} · ${t(`qsec_${q.section}`)}`),
+      questionBody(q, audioMap[i], { withScript: true }),
+      el('div', { class: 'ans ng' }, el('span', { class: 'muted small' }, t('your_answer')),
+        answers[i] === null || answers[i] === undefined ? el('span', {}, '—') : choiceContent(q.choices[answers[i]])),
+      el('div', { class: 'ans ok' }, el('span', { class: 'muted small' }, t('correct_answer')), choiceContent(q.choices[q.answer])),
+      q.explanation_ceb ? el('p', { class: 'explain' }, q.explanation_ceb) : null)),
+    el('div', { class: 'row nav' },
+      el('a', { class: 'btn', href: `#/u/${unitId}` }, t('back_to_unit')),
+      el('button', {
+        class: 'btn primary', type: 'button',
+        onclick: () => { state.quiz = null; location.hash = `#/u/${unitId}/quiz`; },
+      }, t('retry'))),
+  );
+}
+
+// ---------- 共通 ----------
+
+function renderMessage(msg, backHref = '#/') {
+  renderBar({ href: backHref, label: t('back') });
+  put(document.getElementById('app'), el('p', { class: 'notice' }, msg));
+}
+
+async function loadUnitOrFail(id) {
+  try {
+    const unit = await getUnit(id);
+    if (!unit) { renderMessage(t('not_found')); return null; }
+    return unit;
+  } catch (e) {
+    console.error(e);
+    renderMessage(t('load_error'));
+    return null;
+  }
+}
+
+async function route() {
+  const h = location.hash.replace(/^#\/?/, '');
+  const parts = h.split('/').filter(Boolean);
+  stopPlayer();
+  // 小問の途中で別の画面へ移ったら、次に開いたときは1問目から
+  if (!(parts[0] === 'u' && parts[2] === 'quiz')) state.quiz = null;
+  window.scrollTo(0, 0);
+  if (parts[0] === 'u' && parts[1]) {
+    const id = parts[1];
+    if (!parts[2]) return renderUnit(id);
+    if (parts[2] === 's' && parts[3]) return renderScene(id, parts[3]);
+    if (parts[2] === 'quiz') return renderQuiz(id);
+    if (parts[2] === 'result') return renderResult(id);
+  }
+  return renderHome();
+}
+
+async function start() {
+  try {
+    [state.strings, state.index] = await Promise.all([getJSON('ui/strings.json'), getJSON('units/index.json')]);
+  } catch (e) {
+    console.error(e);
+    put(document.getElementById('app'), el('p', { class: 'notice' }, 'Dili ma-abli karon. / Could not load.'));
+    return;
+  }
+  setRomaji(load().settings.romaji);
+  window.addEventListener('hashchange', route);
+  route();
+}
+
+start();
