@@ -11,6 +11,7 @@
       "title_ceb": "Pag-abot sa trabahoan sa buntag",
       "title_ja": "朝、職場に着いたとき",
       "speakers": { "A": "Ikaw", "B": "Tanaka-san (amo)" },
+      "voices": { "A": "f", "B": "m" },
       "situation_ceb": "Buntag. Niabot ka sa trabahoan ug nakita nimo ang imong amo nga si Tanaka-san. Timbaya siya.",
       "dialogue": [
         { "speaker": "A", "ja": "おはようございます。", "kana": "おはようございます。", "romaji": "Ohayou gozaimasu.", "ceb": "Maayong buntag.", "audio": "audio/unit-01/s1-l1.mp3" },
@@ -44,6 +45,7 @@
       "title_ceb": "Mouna ka og uli",
       "title_ja": "仕事を終えて先に帰るとき",
       "speakers": { "A": "Ikaw", "B": "Sato-san (kauban)" },
+      "voices": { "A": "m", "B": "f" },
       "situation_ceb": "Nahuman na ang imong trabaho. Ang imong kauban nga si Sato-san nagtrabaho pa. Mouli na ka.",
       "dialogue": [
         { "speaker": "A", "ja": "お先に失礼します。", "kana": "おさきにしつれいします。", "romaji": "Osaki ni shitsurei shimasu.", "ceb": "Mouna na ko ha.", "audio": "audio/unit-01/s2-l1.mp3" },
@@ -77,6 +79,7 @@
       "title_ceb": "Gitabangan ka sa imong kauban",
       "title_ja": "同僚に手伝ってもらったとき",
       "speakers": { "A": "Ikaw", "B": "Sato-san (kauban)" },
+      "voices": { "A": "m", "B": "f" },
       "situation_ceb": "Nagdala ka og bug-at nga kahon. Ang imong kauban nga si Sato-san nitabang nimo. Pasalamati siya.",
       "dialogue": [
         { "speaker": "B", "ja": "それ、重いですね。手伝いますよ。", "kana": "それ、おもいですね。てつだいますよ。", "romaji": "Sore, omoi desu ne. Tetsudaimasu yo.", "ceb": "Bug-at kaayo na, no? Tabangan tika.", "audio": "audio/unit-01/s3-l1.mp3" },
@@ -101,7 +104,7 @@
         { "ja": "助かる", "kana": "たすかる", "romaji": "tasukaru", "ceb": "matabangan" }
       ],
       "speaking": [
-        { "prompt_ceb": "Gitabangan ka sa imong kauban sa pagdala og bug-at nga kahon. Nahuman na. Pasalamati siya.", "answer_ja": "本当に助かりました。ありがとうございます。", "answer_kana": "ほんとうにたすかりました。ありがとうございます。", "answer_romaji": "Hontou ni tasukarimashita. Arigatou gozaimasu.", "audio": "audio/unit-01/s3-l3.mp3" },
+        { "prompt_ceb": "Gitabangan ka sa imong kauban sa pagdala og bug-at nga kahon. Nahuman na. Pasalamati siya.", "answer_ja": "本当に助かりました。", "answer_kana": "ほんとうにたすかりました。", "answer_romaji": "Hontou ni tasukarimashita.", "audio": "audio/unit-01/s3-l3.mp3" },
         { "prompt_ceb": "Gipasalamatan ka sa imong kauban: 'Arigatou.' Unsa imong itubag?", "answer_ja": "いえいえ。", "answer_kana": "いえいえ。", "answer_romaji": "Ie ie.", "audio": "audio/unit-01/s3-l4.mp3" }
       ]
     },
@@ -110,6 +113,7 @@
       "title_ceb": "Nasayop ka og gamay",
       "title_ja": "小さな失敗をしたとき",
       "speakers": { "A": "Ikaw", "B": "Tanaka-san (amo)" },
+      "voices": { "A": "f", "B": "m" },
       "situation_ceb": "Gibutang nimo ang kahon sa sayop nga dapit. Nakita kini sa imong amo nga si Tanaka-san.",
       "dialogue": [
         { "speaker": "B", "ja": "この箱、場所がちがいますよ。", "kana": "このはこ、ばしょがちがいますよ。", "romaji": "Kono hako, basho ga chigaimasu yo.", "ceb": "Sayop ang dapit niini nga kahon.", "audio": "audio/unit-01/s4-l1.mp3" },

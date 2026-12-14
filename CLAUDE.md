@@ -22,5 +22,9 @@ Reference app (read only, never change it): GitHub `cdy10750/real-life-bisaya`.
 - Use Cebuano words, not English ones, where a Cebuano word exists (N096). Past tense with ni- (N262). No "po".
 
 ## Japanese audio
-- Spec: made with ElevenLabs, one male and one female voice, not chosen yet. Ask the owner before making audio (it costs credits).
+- Made with ElevenLabs `eleven_v4`, one male and one female voice (IDs in `units/index.json` → `audio`; the owner chose these on 2026-12-14).
+  Ask the owner before making audio (it costs credits).
+- Tool: `node tools/make-audio.mjs <unit-id>` lists what is missing; `--run` makes it (never remakes an existing file).
+  In this cloud container run it with `NODE_USE_ENV_PROXY=1` (the proxy supplies the key).
+- Who speaks: each scene's `voices` maps speakers to `m`/`f`. Unit 1: Tanaka = male, Sato = female, the learner uses the other voice.
 - Unit data with `"draft": true` falls back to the device's text-to-speech when a file is missing; real data does not (same policy as Real Life Bisaya).

@@ -1,4 +1,5 @@
 {
+  "audio": { "model": "eleven_v4", "voices": { "m": "3JDquces8E8bkmvbh6Bc", "f": "wcs09USXSN5Bl7FXohVZ" } },
   "_about": "単元の一覧。並びの順に表示する。published が true の単元だけ開ける。単元を足すときは units/<id>.json を置き、ここの published を true にする。title_ceb はすべてネイティブ未確認。",
   "parts": [
     { "id": 0, "title_ceb": "Sukaranan", "title_en": "Foundations", "title_ja": "土台" },
