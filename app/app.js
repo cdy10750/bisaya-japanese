@@ -362,6 +362,26 @@ function toChips(to) {
     to.map((k) => el('span', { class: 'chip' }, TO_KEYS[k] ? t(TO_KEYS[k]) : k)));
 }
 
+// 3. 言い方: 同じ "pair" の言い方を横に並べて、相手による違いを見せる。
+// pair のない言い方（会話に出たままの文）はここには出さない。pair が1つもない場面では全部を1つずつ出す。
+function expressionCards(list, exp) {
+  const groups = new Map();
+  list.forEach((e, k) => { if (e.pair) groups.set(e.pair, [...(groups.get(e.pair) || []), k]); });
+  if (!groups.size) {
+    return list.map((e, k) => el('li', { class: 'card' },
+      el('div', { class: 'row top' }, playButton(exp[k]), jpBlock(e, { big: true })), toChips(e.to)));
+  }
+  return [...groups.values()].map((ks) => el('li', { class: 'card' },
+    el('p', { class: 'tr pair-meaning' }, list[ks[0]].ceb),
+    el('div', { class: 'pair' }, ks.map((k) => {
+      const e = list[k];
+      return el('div', { class: 'pair-col' },
+        toChips(e.to),
+        jpBlock({ ja: e.ja, kana: e.kana, romaji: e.romaji }, { big: true }),
+        playButton(exp[k]));
+    }))));
+}
+
 async function renderScene(unitId, sceneId) {
   const unit = await loadUnitOrFail(unitId);
   if (!unit) return;
@@ -437,9 +457,7 @@ async function renderScene(unitId, sceneId) {
         el('div', { class: 'row top' }, playButton(dlg[k]), jpBlock(d)))))),
 
     section(3, t('sec_expressions'),
-      el('ul', { class: 'cards' }, (scene.expressions || []).map((e, k) => el('li', { class: 'card' },
-        el('div', { class: 'row top' }, playButton(exp[k]), jpBlock(e, { big: true })),
-        toChips(e.to))))),
+      el('ul', { class: 'cards' }, expressionCards(scene.expressions || [], exp))),
 
     section(4, t('sec_notes'),
       el('ul', { class: 'notes' }, (scene.notes_ceb || []).map((n) => el('li', {}, n)))),

@@ -96,6 +96,9 @@ if (index) {
         checkJa(d.ja, d.kana, wl);
         checkAudio(d.audio, wl, draft);
       });
+      const pairs = {};
+      for (const e of sc.expressions || []) if (e.pair) pairs[e.pair] = (pairs[e.pair] || 0) + 1;
+      for (const [k, n] of Object.entries(pairs)) if (n < 2) err(w, `言い方の pair「${k}」が1つしかない（並べて比べるので2つ以上いる）`);
       (sc.expressions || []).forEach((e, i) => {
         const wl = `${w} 言い方${i + 1}`;
         need(e, ['ja', 'kana', 'romaji', 'ceb'], wl);

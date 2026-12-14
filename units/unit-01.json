@@ -19,8 +19,8 @@
         { "speaker": "A", "ja": "はい、よろしくお願いします。", "kana": "はい、よろしくおねがいします。", "romaji": "Hai, yoroshiku onegai shimasu.", "ceb": "Oo, magtinabangay ta.", "audio": "audio/unit-01/s1-l3.mp3" }
       ],
       "expressions": [
-        { "ja": "おはようございます。", "kana": "おはようございます。", "romaji": "Ohayou gozaimasu.", "ceb": "Maayong buntag.", "to": ["boss", "coworker"], "audio": "audio/unit-01/s1-e1.mp3" },
-        { "ja": "おはよう。", "kana": "おはよう。", "romaji": "Ohayou.", "ceb": "Maayong buntag.", "to": ["close"], "audio": "audio/unit-01/s1-e2.mp3" },
+        { "ja": "おはようございます。", "kana": "おはようございます。", "romaji": "Ohayou gozaimasu.", "ceb": "Maayong buntag.", "pair": "p1", "to": ["boss", "coworker"], "audio": "audio/unit-01/s1-e1.mp3" },
+        { "ja": "おはよう。", "kana": "おはよう。", "romaji": "Ohayou.", "ceb": "Maayong buntag.", "pair": "p1", "to": ["close"], "audio": "audio/unit-01/s1-e2.mp3" },
         { "ja": "よろしくお願いします。", "kana": "よろしくおねがいします。", "romaji": "Yoroshiku onegai shimasu.", "ceb": "Magtinabangay ta.", "to": ["boss", "coworker"], "audio": "audio/unit-01/s1-e3.mp3" }
       ],
       "notes_ceb": [
@@ -54,8 +54,8 @@
       ],
       "expressions": [
         { "ja": "お先に失礼します。", "kana": "おさきにしつれいします。", "romaji": "Osaki ni shitsurei shimasu.", "ceb": "Mouna na ko ha.", "to": ["boss", "coworker"], "audio": "audio/unit-01/s2-e1.mp3" },
-        { "ja": "お疲れさまでした。", "kana": "おつかれさまでした。", "romaji": "Otsukaresama deshita.", "ceb": "Salamat sa imong paningkamot.", "to": ["boss", "coworker"], "audio": "audio/unit-01/s2-e2.mp3" },
-        { "ja": "お疲れさま。", "kana": "おつかれさま。", "romaji": "Otsukaresama.", "ceb": "Salamat sa imong paningkamot.", "to": ["close"], "audio": "audio/unit-01/s2-e3.mp3" }
+        { "ja": "お疲れさまでした。", "kana": "おつかれさまでした。", "romaji": "Otsukaresama deshita.", "ceb": "Salamat sa imong paningkamot.", "pair": "p1", "to": ["boss", "coworker"], "audio": "audio/unit-01/s2-e2.mp3" },
+        { "ja": "お疲れさま。", "kana": "おつかれさま。", "romaji": "Otsukaresama.", "ceb": "Salamat sa imong paningkamot.", "pair": "p1", "to": ["close"], "audio": "audio/unit-01/s2-e3.mp3" }
       ],
       "notes_ceb": [
         "Ang 'Osaki ni shitsurei shimasu' sama sa 'Mouna na ko ha.' Apan sa Nihongo, naa kini gamay nga pagpangayo og pasaylo: 'Pasayloa ko nga mouna ko og uli.'",
@@ -88,8 +88,8 @@
         { "speaker": "B", "ja": "いえいえ。", "kana": "いえいえ。", "romaji": "Ie ie.", "ceb": "Okay ra.", "audio": "audio/unit-01/s3-l4.mp3" }
       ],
       "expressions": [
-        { "ja": "ありがとうございます。", "kana": "ありがとうございます。", "romaji": "Arigatou gozaimasu.", "ceb": "Salamat kaayo.", "to": ["boss", "coworker"], "audio": "audio/unit-01/s3-e1.mp3" },
-        { "ja": "ありがとう。", "kana": "ありがとう。", "romaji": "Arigatou.", "ceb": "Salamat.", "to": ["close"], "audio": "audio/unit-01/s3-e2.mp3" },
+        { "ja": "ありがとうございます。", "kana": "ありがとうございます。", "romaji": "Arigatou gozaimasu.", "ceb": "Salamat kaayo.", "pair": "p1", "to": ["boss", "coworker"], "audio": "audio/unit-01/s3-e1.mp3" },
+        { "ja": "ありがとう。", "kana": "ありがとう。", "romaji": "Arigatou.", "ceb": "Salamat.", "pair": "p1", "to": ["close"], "audio": "audio/unit-01/s3-e2.mp3" },
         { "ja": "助かりました。", "kana": "たすかりました。", "romaji": "Tasukarimashita.", "ceb": "Nakatabang gyud ka nako.", "to": ["boss", "coworker"], "audio": "audio/unit-01/s3-e3.mp3" }
       ],
       "notes_ceb": [
@@ -122,8 +122,8 @@
         { "speaker": "A", "ja": "はい、気をつけます。", "kana": "はい、きをつけます。", "romaji": "Hai, ki o tsukemasu.", "ceb": "Oo, mag-amping ko.", "audio": "audio/unit-01/s4-l4.mp3" }
       ],
       "expressions": [
-        { "ja": "すみません。", "kana": "すみません。", "romaji": "Sumimasen.", "ceb": "Pasayloa ko.", "to": ["coworker"], "audio": "audio/unit-01/s4-e1.mp3" },
-        { "ja": "申し訳ありません。", "kana": "もうしわけありません。", "romaji": "Moushiwake arimasen.", "ceb": "Pasayloa ko.", "to": ["boss", "customer"], "audio": "audio/unit-01/s4-e2.mp3" },
+        { "ja": "すみません。", "kana": "すみません。", "romaji": "Sumimasen.", "ceb": "Pasayloa ko.", "pair": "p1", "to": ["coworker"], "audio": "audio/unit-01/s4-e1.mp3" },
+        { "ja": "申し訳ありません。", "kana": "もうしわけありません。", "romaji": "Moushiwake arimasen.", "ceb": "Pasayloa ko.", "pair": "p1", "to": ["boss", "customer"], "audio": "audio/unit-01/s4-e2.mp3" },
         { "ja": "すぐ直します。", "kana": "すぐなおします。", "romaji": "Sugu naoshimasu.", "ceb": "Ayohon nako dayon.", "to": ["boss", "coworker"], "audio": "audio/unit-01/s4-e3.mp3" }
       ],
       "notes_ceb": [

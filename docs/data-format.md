@@ -61,7 +61,7 @@
 | `speakers` |  | 話し手の名前 `{ "A": "Ikaw", "B": "Tanaka-san (amo)" }` |
 | `situation_ceb` | ○ | 1. 場面の説明 |
 | `dialogue` | ○ | 2. 会話。1文ずつ `{ speaker, ja, kana, romaji, ceb, audio }` |
-| `expressions` |  | 3. 言い方。`{ ja, kana, romaji, ceb, to, audio }` |
+| `expressions` |  | 3. 言い方。`{ ja, kana, romaji, ceb, to, audio, pair }`。同じ `pair` の言い方は横に並べて見せる（相手による違い）。`pair` のないものは3には出さず、6のまねる練習にだけ出す |
 | `notes_ceb` |  | 4. 解説（文の配列） |
 | `vocab` |  | 5. 単語と漢字。`{ ja, kana, romaji, ceb }` |
 | `speaking` |  | 6. 声に出す練習。`{ prompt_ceb, answer_ja, answer_kana, answer_romaji, audio }` |
