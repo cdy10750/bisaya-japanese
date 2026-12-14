@@ -49,13 +49,13 @@
       {
         "head_ceb": "Kung masayop ka sa porma",
         "text_ceb": [
-          "Kung gamiton nimo ang mubo nga porma sa imong amo, murag wala kay respeto. Sagad dili nila kini isulti nimo, ug dili pud nimo makita sa ilang nawong. Basin dili na sila ganahan nimo, unya wala ka kahibalo.",
+          "Kung gamiton nimo ang mubo nga porma sa imong amo, murag wala kay respeto. Naay mga tawo nga moingon nimo nga sayop ang imong gisulti ug motudlo nimo sa husto. Pero naa puy dili ganahan sa imong gisulti, unya dili lang nila isulti, ug dili pud nimo makita sa ilang nawong. Dili maayo ang ilang gibati, pero ila lang kining tagoan. Basin dili na sila ganahan nimo, unya wala ka kahibalo.",
           "Ang imong amo pwede mogamit sa mubo nga porma kung makig-istorya siya nimo. Pero ikaw, tubaga siya sa matinahuron nga porma.",
           "Kung dili ka sigurado, gamita ang matinahuron nga porma. Walay problema kung matinahuron ka kaayo."
         ],
         "head_trja": "形(かたち)をまちがえると",
         "text_trja": [
-          "上司(じょうし)に短(みじか)い形(かたち)を使(つか)うと、礼(れい)ぎを知(し)らないように聞(き)こえます。たいてい、相手(あいて)はそれをあなたに言(い)いません。顔(かお)にも出(だ)しません。あなたが知(し)らないうちに、きらわれているかもしれません。",
+          "上司(じょうし)に短(みじか)い形(かたち)を使(つか)うと、礼(れい)ぎを知(し)らないように聞(き)こえます。まちがいを直(なお)してくれる人(ひと)もいます。でも、いやだと思(おも)っても、何(なに)も言(い)わない人(ひと)もいます。顔(かお)にも出(だ)しません。その人(ひと)は、いやな気(き)もちを心(こころ)の中(なか)にもったままです。あなたが知(し)らないうちに、きらわれているかもしれません。",
           "上司(じょうし)は、あなたに短(みじか)い形(かたち)で話(はな)すことがあります。でも、あなたはていねいな形(かたち)で答(こた)えてください。",
           "まよったら、ていねいな形(かたち)を使(つか)ってください。ていねいすぎても、こまることはありません。"
         ]
@@ -71,13 +71,13 @@
           "Dili. Basin wala siya ganahan, pero wala lang niya isulti."
         ],
         "answer": 1,
-        "explanation_ceb": "Sagad dili nila kini isulti. Mao nga gamita ang matinahuron nga porma gikan sa sinugdanan.",
+        "explanation_ceb": "Naay moingon nimo nga sayop ka. Pero naa puy dili ganahan, unya dili lang nila isulti. Dili ka kahibalo kung kinsa sila. Mao nga gamita ang matinahuron nga porma gikan sa sinugdanan.",
         "question_trja": "上司(じょうし)に短(みじか)い形(かたち)を使(つか)いました。上司(じょうし)は何(なに)も言(い)いませんでした。これでいいですか。",
         "choices_trja": [
           "はい、いいです。上司(じょうし)はおこらなかったからです。",
           "いいえ。いやだと思(おも)っても、言(い)わないだけかもしれません。"
         ],
-        "explanation_trja": "たいてい、相手(あいて)は言(い)いません。だから、はじめからていねいな形(かたち)を使(つか)います。"
+        "explanation_trja": "まちがいを教(おし)えてくれる人(ひと)もいます。でも、いやだと思(おも)っても、言(い)わない人(ひと)もいます。どちらの人(ひと)かは、あなたにはわかりません。だから、はじめからていねいな形(かたち)を使(つか)います。"
       }
     ]
   },
