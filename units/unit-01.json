@@ -26,6 +26,14 @@
         ]
       },
       {
+        "head_ceb": "Ngano man?",
+        "text_ceb": [
+          "Sa Binisaya, 'Manong' o 'Manang' ang imong itawag sa tawo nga mas magulang nimo. Kung 'Bay' ang imong itawag sa mas magulang nga lalaki, murag wala kay respeto. Mao nga kabalo na ka: lahi ang imong isulti sumala sa imong kaistorya.",
+          "Sa Nihongo, dili lang ang tawag ang mausab. Ang pulong mismo ang mausab. Ang 'Ohayou gozaimasu' ug ang 'Ohayou' parehas og kahulogan, pero lahi ang ilang gipakita. Ang una nagpakita og respeto. Ang ikaduha nagpakita nga suod mo.",
+          "Sa trabahoan, ang imong amo, ang kustomer, ug ang mga nauna nimo sa trabaho ang angay nimong hatagan og respeto. Dili ang edad ang tan-awon. Ang posisyon ang tan-awon. Bisan mas bata nimo ang imong amo, gamita ang matinahuron nga porma."
+        ]
+      },
+      {
         "head_ceb": "Kung masayop ka sa porma",
         "text_ceb": [
           "Kung gamiton nimo ang mubo nga porma sa imong amo, murag wala kay respeto. Bisan maayo ang imong tuyo, dili siya ganahan niini.",
@@ -196,18 +204,18 @@
     { "section": "vocab", "question_ceb": "Unsa ang kahulogan sa 'tetsudau'?", "question_ja": "「てつだう」は どういう 意味ですか。", "question_kana": "「てつだう」は どういう いみですか。", "audio": null, "choices": ["mokaon", "motabang", "molakaw", "matulog"], "answer": 1, "explanation_ceb": "Ang 'tetsudau' (手伝う) kay 'motabang'. Ang 'Tetsudaimasu yo' buot ipasabot 'Tabangan tika.'" },
     {
       "section": "expression",
-      "question_ceb": "Nahuman na ang imong trabaho ug mouna ka og uli. Unsa ang angay isulti ni A?",
+      "question_ceb": "Ang B kay imong amo. Nahuman na ang imong trabaho ug mouna ka og uli. Unsa ang angay isulti ni A?",
       "question_ja": "A「（　　）」\nB「お疲れさまでした。」",
       "question_kana": "A「（　　）」\nB「おつかれさまでした。」",
       "audio": null,
       "choices": [
-        "いただきます",
+        { "ja": "お先に", "kana": "おさきに" },
         { "ja": "お先に失礼します", "kana": "おさきにしつれいします" },
         "さようなら",
-        "おやすみなさい"
+        { "ja": "お疲れさま", "kana": "おつかれさま" }
       ],
       "answer": 1,
-      "explanation_ceb": "Kung mouna ka og uli sa trabahoan, isulti ang 'Osaki ni shitsurei shimasu'. Ang 'Sayounara' dili sagad sa trabahoan."
+      "explanation_ceb": "Sa amo, isulti ang tibuok nga 'Osaki ni shitsurei shimasu'. Ang 'Osaki ni' ug ang 'Otsukaresama' para sa suod nga kauban ra. Ang 'Sayounara' dili sagad sa trabahoan."
     },
     {
       "section": "expression",

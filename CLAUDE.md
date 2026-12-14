@@ -13,6 +13,13 @@ Reference app (read only, never change it): GitHub `cdy10750/real-life-bisaya`.
   After changing `ui/strings.json` or unit titles, run `node tools/build-native-check.mjs`.
 - Plain HTML/CSS/JS, no build step, no framework. Phone portrait first (check at iPhone size, no horizontal scroll).
 
+## Polite and short forms (owner's instruction, 2026-12-14)
+The learners pay to learn Japanese for work, so the difference between polite and short forms is taught from the start, with the reason
+(the form shows the relationship; people do not say or show that a wrong form bothered them, so the learner cannot notice).
+- Every unit: an intro that explains the culture behind its expressions; every scene: `caution_ceb` (what people think if you get it wrong);
+  every expression: `to` (who it is for); at least one quiz question that makes the learner choose the form by who they talk to.
+- The learner practises saying polite forms only. Short forms (`"warn": "casual"`) are for listening and recognising.
+
 ## Cebuano
 - Before writing or checking any Cebuano, read the owner's reference notes on Google Drive (folder `1-H9JMYUR_uqaoBjkWG5x0tRAz668uth9`):
   first `00_native_corrections.md` (the wife's corrections win over the books), then `00_web_usage_evidence.md`, then the indexes and the dictionary

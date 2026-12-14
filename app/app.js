@@ -444,7 +444,12 @@ async function renderScene(unitId, sceneId) {
   // 6. 声に出す練習。言えたかどうかはアプリが判定する（音声認識。使えないときは、かなの並べ替え）。
   const sKey = sceneKey(unitId, scene.id);
   const passed = (s.speak && s.speak[sKey]) || {};
-  const total = (scene.expressions || []).length + (scene.speaking || []).length;
+  // 学習者が自分で言うのは丁寧な形だけ。短い形（warn: "casual"）は、聞いてわかる練習にする。
+  const sayIdx = (scene.expressions || []).map((e, k) => k).filter((k) => scene.expressions[k].warn !== 'casual');
+  const pairGroups = new Map();
+  (scene.expressions || []).forEach((e, k) => { if (e.pair) pairGroups.set(e.pair, [...(pairGroups.get(e.pair) || []), k]); });
+  const recogPairs = [...pairGroups].filter(([, ks]) => ks.length === 2);
+  const total = sayIdx.length + recogPairs.length + (scene.speaking || []).length;
   const score = el('p', { class: 'speak-score' });
   const drawScore = () => {
     score.textContent = t('result_score', { score: Object.keys((load().speak || {})[sKey] || {}).length, total });
@@ -461,7 +466,47 @@ async function renderScene(unitId, sceneId) {
   const stopAudio = () => { if (state.player) state.player.stop(); };
   drawScore();
 
-  const mimic = (scene.expressions || []).map((e, k) => {
+  // 聞き分ける練習: 組の2つの音声を順不同で聞き、だれに言う形かを選ぶ。2つとも合えば合格。
+  const toLabel = (e) => (e.to || []).map((x) => (TO_KEYS[x] ? t(TO_KEYS[x]) : x)).join(' · ');
+  const recog = recogPairs.map(([pid, ks]) => {
+    const id = `r${pid}`;
+    const body = el('div', { class: 'speak' });
+    const card = el('li', { class: 'card' }, body);
+    const showDone = () => {
+      body.replaceChildren(
+        ...ks.map((k) => el('div', { class: 'row top' }, playButton(exp[k]),
+          el('div', {}, jpBlock({ ja: scene.expressions[k].ja, kana: scene.expressions[k].kana, romaji: scene.expressions[k].romaji }),
+            el('p', { class: 'to' }, el('span', { class: 'chip' }, toLabel(scene.expressions[k])))))),
+        el('p', { class: 'speak-ok' }, `✓ ${t('speak_ok')}`));
+    };
+    const start = (msg) => {
+      const order = Math.random() < 0.5 ? ks.slice() : ks.slice().reverse();
+      let step = 0;
+      const status = el('p', { class: 'speak-status muted small', 'aria-live': 'polite' }, msg || '');
+      const count = el('span', { class: 'muted small' });
+      const play = el('button', { class: 'play', type: 'button', 'aria-label': t('listen') }, el('span', { class: 'icon', 'aria-hidden': 'true' }, '▶'));
+      play.onclick = () => { const pl = state.player; if (pl) { pl.stop(); pl.playLine(exp[order[step]]); } };
+      const paint = () => { count.textContent = `${step + 1} / ${order.length}`; };
+      const pick = (k) => {
+        if (state.player) state.player.stop();
+        if (k !== order[step]) { start(t('recog_wrong')); return; }
+        step += 1;
+        if (step >= order.length) { markPassed(id); showDone(); return; }
+        status.textContent = `✓ ${t('recog_next')}`;
+        paint();
+      };
+      paint();
+      body.replaceChildren(
+        el('div', { class: 'row' }, play, count),
+        el('div', { class: 'choices' }, ks.map((k) => el('button', { class: 'choice', type: 'button', onclick: () => pick(k) }, toLabel(scene.expressions[k])))),
+        status);
+    };
+    if (passed[id]) showDone(); else start();
+    return card;
+  });
+
+  const mimic = sayIdx.map((k) => {
+    const e = scene.expressions[k];
     const text = jpBlock({ ja: e.ja, kana: e.kana, romaji: e.romaji });
     // 並べ替えのときは、文を見せると写すだけになるので、できるまで隠して音声だけで答える
     const check = speakCheck(e, {
@@ -535,6 +580,9 @@ async function renderScene(unitId, sceneId) {
     section(6, t('sec_speaking'),
       score,
       notice,
+      recog.length ? el('h3', {}, t('recog_title')) : null,
+      recog.length ? el('p', { class: 'muted small' }, t('recog_hint')) : null,
+      recog.length ? el('ul', { class: 'cards' }, recog) : null,
       mimic.length ? el('h3', {}, t('mimic_title')) : null,
       mimic.length ? el('p', { class: 'muted small' }, t('mimic_hint')) : null,
       mimic.length ? el('ul', { class: 'cards' }, mimic) : null,
