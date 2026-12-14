@@ -49,6 +49,7 @@
   "check_title": { "ceb": "Susiha ang imong nasabtan", "en": "Check what you understood", "ja": "わかったかを確(たし)かめる" },
   "check_wrong": { "ceb": "Dili sakto. Basaha pag-usab sa taas, unya pilia pag-usab.", "en": "Not correct. Read above again, then choose again.", "ja": "ちがいます。上(うえ)をもう一度(いちど)読(よ)んで、えらび直(なお)してください。" },
   "line_casual": { "ceb": "Mubo nga porma. Paminawa lang. Ayaw kini isulti sa imong amo.", "en": "Short form. Just listen. Do not say this to your boss.", "ja": "短(みじか)い形(かたち)。聞(き)くだけ。上司(じょうし)には言(い)わない。" },
+  "safe_label": { "ceb": "Mao kini ang isulti", "en": "This is what to say", "ja": "こう言(い)えばだいじょうぶ" },
   "caution_label": { "ceb": "Pagbantay", "en": "Be careful", "ja": "注意(ちゅうい)" },
   "warn_casual": { "ceb": "Ayaw kini isulti sa imong amo o sa kustomer. Murag wala kay respeto.", "en": "Do not say this to your boss or to a customer. It sounds like you have no respect.", "ja": "上司(じょうし)やお客(きゃく)さんには言(い)わない。礼(れい)ぎを知(し)らない人(ひと)のように聞(き)こえる。" },
   "warn_light": { "ceb": "Sa dako nga sayop, o sa kustomer, dili kini igo.", "en": "For a big mistake, or with a customer, this is not enough.", "ja": "大(おお)きなまちがいのときや、お客(きゃく)さんには、これでは足(た)りない。" },

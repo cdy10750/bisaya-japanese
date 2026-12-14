@@ -58,6 +58,7 @@ None of the Cebuano below has been checked by a native speaker yet. Words in {br
 | check_title | Susiha ang imong nasabtan | Check what you understood | わかったかを確(たし)かめる |
 | check_wrong | Dili sakto. Basaha pag-usab sa taas, unya pilia pag-usab. | Not correct. Read above again, then choose again. | ちがいます。上(うえ)をもう一度(いちど)読(よ)んで、えらび直(なお)してください。 |
 | line_casual | Mubo nga porma. Paminawa lang. Ayaw kini isulti sa imong amo. | Short form. Just listen. Do not say this to your boss. | 短(みじか)い形(かたち)。聞(き)くだけ。上司(じょうし)には言(い)わない。 |
+| safe_label | Mao kini ang isulti | This is what to say | こう言(い)えばだいじょうぶ |
 | caution_label | Pagbantay | Be careful | 注意(ちゅうい) |
 | warn_casual | Ayaw kini isulti sa imong amo o sa kustomer. Murag wala kay respeto. | Do not say this to your boss or to a customer. It sounds like you have no respect. | 上司(じょうし)やお客(きゃく)さんには言(い)わない。礼(れい)ぎを知(し)らない人(ひと)のように聞(き)こえる。 |
 | warn_light | Sa dako nga sayop, o sa kustomer, dili kini igo. | For a big mistake, or with a customer, this is not enough. | 大(おお)きなまちがいのときや、お客(きゃく)さんには、これでは足(た)りない。 |

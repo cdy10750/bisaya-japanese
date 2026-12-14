@@ -57,7 +57,7 @@ function tj(markup) {
   return markup ? el('span', { class: 'tr-ja', lang: 'ja' }, rubyNodes(markup)) : null;
 }
 // セブアノ語の文と、その日本語訳を並べる（訳は切り替えが「入」のときだけ見える）
-function withJa(ceb, ja) { return [ceb, tj(ja)]; }
+function withJa(ceb, ja) { return [el('span', { class: 'no-gloss' }, ceb), tj(ja)]; }
 
 // 画面の文言の訳は、表示したあとで付ける。文言はあちこちで文字列として使うので、
 // 表示された文字を見て、出した文言と同じなら、そのうしろに訳を足す。
@@ -651,7 +651,7 @@ async function renderScene(unitId, sceneId) {
 
     section(1, t('sec_situation'), el('p', { class: 'situation' }, ...withJa(scene.situation_ceb, scene.situation_trja)),
       scene.caution_ceb ? el('p', { class: 'caution' }, el('strong', {}, `${t('caution_label')}: `), ...withJa(scene.caution_ceb, scene.caution_trja)) : null,
-      scene.safe_ceb ? el('p', { class: 'safe' }, '✓ ', ...withJa(scene.safe_ceb, scene.safe_trja)) : null),
+      scene.safe_ceb ? el('p', { class: 'safe' }, el('strong', {}, `${t('safe_label')}: `), ...withJa(scene.safe_ceb, scene.safe_trja)) : null),
 
     section(2, t('sec_dialogue'),
       playerControls(dlg),
