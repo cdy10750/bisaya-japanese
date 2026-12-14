@@ -3,6 +3,7 @@
 //
 // 保存する中身:
 //   settings.romaji  ローマ字を出すか（true / false）
+//   settings.ja      日本語訳を出すか（true / false）
 //   settings.rate    音声の速さ（1 または 0.75）
 //   scenes           終えた場面 { "unit-01/s1": 終えた時刻(ms) }
 //   speak            声に出す練習で合格したもの { "unit-01/s1": { e0: true, p1: true } }
@@ -13,7 +14,7 @@ let memory = null;
 let available = true;
 
 function defaults() {
-  return { settings: { romaji: true, rate: 1 }, scenes: {}, quiz: {}, speak: {}, intro: {} };
+  return { settings: { romaji: true, rate: 1, ja: false }, scenes: {}, quiz: {}, speak: {}, intro: {} };
 }
 
 export function load() {

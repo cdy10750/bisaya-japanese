@@ -32,7 +32,81 @@ const state = {
 function t(key, params = {}) {
   const e = state.strings && state.strings[key];
   const s = e ? (e.ceb ?? e.en ?? key) : key;
-  return s.replace(/\{(\w+)\}/g, (_, k) => (k in params ? String(params[k]) : `{${k}}`));
+  const fill = (x) => x.replace(/\{(\w+)\}/g, (_, k) => (k in params ? String(params[k]) : `{${k}}`));
+  const out = fill(s);
+  if (e && e.ja && out) uiJa.set(out, fill(e.ja));
+  return out;
+}
+
+// ---------- 日本語訳（切り替えで表示） ----------
+// 訳の文は「漢字(かな)」の形でふりがなを持つ。例: 上司(じょうし)には言(い)わない。
+const uiJa = new Map(); // 画面の文言: 出したセブアノ語 → 日本語訳
+function rubyNodes(markup) {
+  const out = [];
+  let last = 0;
+  const re = /([\u3400-\u9FFF々]+)\(([ぁ-ゖー]+)\)/g;
+  for (let m = re.exec(markup); m; m = re.exec(markup)) {
+    if (m.index > last) out.push(document.createTextNode(markup.slice(last, m.index)));
+    out.push(el('ruby', {}, m[1], el('rt', {}, m[2])));
+    last = re.lastIndex;
+  }
+  if (last < markup.length) out.push(document.createTextNode(markup.slice(last)));
+  return out;
+}
+function tj(markup) {
+  return markup ? el('span', { class: 'tr-ja', lang: 'ja' }, rubyNodes(markup)) : null;
+}
+// セブアノ語の文と、その日本語訳を並べる（訳は切り替えが「入」のときだけ見える）
+function withJa(ceb, ja) { return [ceb, tj(ja)]; }
+
+// 画面の文言の訳は、表示したあとで付ける。文言はあちこちで文字列として使うので、
+// 表示された文字を見て、出した文言と同じなら、そのうしろに訳を足す。
+function uiJaFor(text) {
+  const clean = text.replace(/^[\s✓🎤‹▶■]+|[\s:：]+$/g, '');
+  if (!clean) return null;
+  const parts = clean.split(/ · | — /).map((x) => {
+    const y = x.trim();
+    if (uiJa.has(y)) return uiJa.get(y);
+    const y2 = y.replace(/^[\s✓🎤]+|[\s:：]+$/g, '');
+    if (uiJa.has(y2)) return uiJa.get(y2);
+    let best = null;
+    for (const k of uiJa.keys()) if (k.length >= 5 && y.startsWith(k) && (!best || k.length > best.length)) best = k;
+    return best ? uiJa.get(best) + y.slice(best.length) : null;
+  });
+  return parts.every((x) => x) ? parts.join(' · ') : (parts.some((x) => x) ? parts.filter((x) => x).join(' · ') : null);
+}
+function glossUI() {
+  for (const root of [document.getElementById('bar'), document.getElementById('app')]) {
+    if (!root) continue;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) nodes.push(n);
+    for (const n of nodes) {
+      const parent = n.parentElement;
+      if (!parent || parent.closest('.tr-ja, ruby, .romaji, [lang="ja"], .no-gloss')) continue;
+      const next = n.nextSibling;
+      const has = next && next.nodeType === 1 && next.classList.contains('tr-ui');
+      const ja = uiJaFor(n.nodeValue);
+      if (!ja) { if (has) next.remove(); continue; }
+      if (has && next.dataset.src === n.nodeValue) continue;
+      if (has) next.remove();
+      const span = tj(ja);
+      span.classList.add('tr-ui');
+      span.dataset.src = n.nodeValue;
+      n.after(span);
+    }
+  }
+}
+let glossQueued = false;
+function watchGloss() {
+  const run = () => { glossQueued = false; obs.disconnect(); glossUI(); start(); };
+  const obs = new MutationObserver(() => { if (!glossQueued) { glossQueued = true; queueMicrotask(run); } });
+  const start = () => obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+  start();
+  glossUI();
+}
+function setJa(on) {
+  document.documentElement.dataset.ja = on ? 'on' : 'off';
 }
 
 // ---------- DOM ヘルパー（Real Life Bisaya の listening/js/app.js から） ----------
@@ -129,12 +203,17 @@ function jpBlock({ ja, kana, romaji, ceb }, { big = false } = {}) {
 }
 
 // 選択肢など。日本語でなければそのまま出す（語彙の問題の選択肢はセブアノ語のことがある）
-function choiceContent(c) {
+function choiceContent(c, ja) {
   if (c && typeof c === 'object') return jpText(c.ja, c.kana);
   if (JA_CHARS.test(c)) return jpText(c, c);
-  return el('span', {}, c);
+  return el('span', {}, ...withJa(c, ja));
 }
 
+function switchControl(label, aria, checked, onchange) {
+  const input = el('input', { type: 'checkbox', role: 'switch', 'aria-label': aria, onchange: (e) => onchange(e.target.checked) });
+  input.checked = !!checked;
+  return el('label', { class: 'switch no-gloss' }, input, el('span', { class: 'track', 'aria-hidden': 'true' }), el('span', {}, label));
+}
 function setRomaji(on) {
   document.documentElement.dataset.romaji = on ? 'on' : 'off';
 }
@@ -226,22 +305,15 @@ function playerControls(indices) {
 
 function renderBar(back) {
   const s = load();
-  const input = el('input', {
-    type: 'checkbox', role: 'switch', 'aria-label': t('romaji_toggle_label'),
-    onchange: (e) => {
-      const st = load();
-      st.settings.romaji = e.target.checked;
-      save();
-      setRomaji(e.target.checked);
-    },
-  });
-  input.checked = !!s.settings.romaji;
+  const set = (key, apply) => (on) => { load().settings[key] = on; save(); apply(on); };
   put(document.getElementById('bar'),
     el('div', { class: 'bar-in' },
       back
         ? el('a', { class: 'back', href: back.href }, el('span', { 'aria-hidden': 'true' }, '‹ '), back.label)
         : el('span', { class: 'brand' }, t('app_name')),
-      el('label', { class: 'switch' }, input, el('span', { class: 'track', 'aria-hidden': 'true' }), el('span', {}, t('romaji'))),
+      el('div', { class: 'switches' },
+        switchControl(t('romaji'), t('romaji_toggle_label'), s.settings.romaji, set('romaji', setRomaji)),
+        switchControl('日本語', t('ja_toggle_label'), s.settings.ja, set('ja', setJa))),
     ),
   );
 }
@@ -276,13 +348,14 @@ function renderHome() {
   const parts = state.index.parts.map((part) => {
     const units = state.index.units.filter((u) => u.part === part.id);
     return el('section', { class: 'part' },
-      el('h2', {}, `${t('part_label', { n: part.id })} · ${part.title_ceb}`),
+      el('h2', { class: 'no-gloss' }, `${t('part_label', { n: part.id })} · ${part.title_ceb}`,
+        tj(`${uiJa.get(t('part_label', { n: part.id })) || ''} · ${part.title_ja || ''}`)),
       el('ul', { class: 'units' }, units.map((u) => {
         const label = el('span', { class: 'label' }, u.label);
         const prog = u.published ? el('span', { class: 'prog' }) : null;
         const titles = el('span', { class: 'titles' },
           el('span', { class: 'title' }, u.title_ceb),
-          el('span', { class: 'sub', lang: 'ja' }, u.title_ja),
+          el('span', { class: 'sub', lang: 'ja' }, rubyNodes(u.title_ja || '')),
           prog);
         if (!u.published) {
           return el('li', {}, el('div', { class: 'unit disabled', 'aria-disabled': 'true' },
@@ -322,7 +395,7 @@ async function renderUnit(id) {
     el('div', { class: 'hero' },
       el('p', { class: 'kicker' }, `${t('part_label', { n: unit.part })} · ${t('unit_label', { label: entry ? entry.label : '' })}`),
       el('h1', {}, unit.title_ceb),
-      el('p', { class: 'sub', lang: 'ja' }, unit.title_ja),
+      el('p', { class: 'sub', lang: 'ja' }, rubyNodes(unit.title_ja || '')),
       unit.draft ? el('p', { class: 'pill draft' }, t('draft_note')) : null),
     el('a', { class: 'btn primary block', href: startHref }, anyDone ? t('continue') : t('start')),
     el('ol', { class: 'scenes' },
@@ -331,7 +404,7 @@ async function renderUnit(id) {
         el('span', { class: 'titles' },
           el('span', { class: 'kicker' }, t('intro_label')),
           el('span', { class: 'title' }, unit.intro.title_ceb),
-          unit.intro.title_ja ? el('span', { class: 'sub', lang: 'ja' }, unit.intro.title_ja) : null))) : null,
+          unit.intro.title_ja ? el('span', { class: 'sub', lang: 'ja' }, rubyNodes(unit.intro.title_ja)) : null))) : null,
       unit.scenes.map((sc, i) => {
         const done = !!s.scenes[sceneKey(id, sc.id)];
         return el('li', {}, el('a', { class: `scene-link${done ? ' done' : ''}`, href: `#/u/${id}/s/${sc.id}` },
@@ -339,7 +412,7 @@ async function renderUnit(id) {
           el('span', { class: 'titles' },
             el('span', { class: 'kicker' }, t('scene_n', { n: i + 1 })),
             el('span', { class: 'title' }, sc.title_ceb),
-            el('span', { class: 'sub', lang: 'ja' }, sc.title_ja)),
+            el('span', { class: 'sub', lang: 'ja' }, rubyNodes(sc.title_ja || ''))),
           done ? el('span', { class: 'pill ok' }, t('done_badge')) : null));
       }),
       el('li', {}, el('a', { class: 'scene-link quiz-link', href: `#/u/${id}/quiz` },
@@ -386,21 +459,21 @@ async function renderIntro(id) {
         right[n] = k === q.answer;
         btns[k].classList.add(right[n] ? 'ok' : 'ng');
         note.className = `small ${right[n] ? 'speak-ok' : 'warn'}`;
-        note.textContent = right[n] ? `✓ ${t('speak_ok')} ${q.explanation_ceb || ''}` : t('check_wrong');
+        put(note, ...(right[n] ? [`✓ ${t('speak_ok')}`, ' ', ...withJa(q.explanation_ceb || '', q.explanation_trja)] : [t('check_wrong')]));
         sync();
       },
-    }, c));
-    return el('li', { class: 'card' }, el('p', { class: 'prompt' }, q.question_ceb), el('div', { class: 'choices' }, btns), note);
+    }, el('span', {}, ...withJa(c, (q.choices_trja || [])[k]))));
+    return el('li', { class: 'card' }, el('p', { class: 'prompt' }, ...withJa(q.question_ceb, q.question_trja)), el('div', { class: 'choices' }, btns), note);
   });
   sync();
   put(document.getElementById('app'),
     el('div', { class: 'hero' },
       el('p', { class: 'kicker' }, t('intro_label')),
       el('h1', {}, unit.intro.title_ceb),
-      unit.intro.title_ja ? el('p', { class: 'sub', lang: 'ja' }, unit.intro.title_ja) : null),
+      unit.intro.title_ja ? el('p', { class: 'sub', lang: 'ja' }, rubyNodes(unit.intro.title_ja)) : null),
     el('div', { class: 'intro' }, (unit.intro.blocks || []).map((b) => el('section', { class: 'card intro-block' },
-      b.head_ceb ? el('h2', {}, b.head_ceb) : null,
-      (b.text_ceb || []).map((x) => el('p', {}, x))))),
+      b.head_ceb ? el('h2', {}, ...withJa(b.head_ceb, b.head_trja)) : null,
+      (b.text_ceb || []).map((x, k) => el('p', {}, ...withJa(x, (b.text_trja || [])[k])))))),
     checkCards.length ? el('h2', { class: 'check-title' }, t('check_title')) : null,
     checkCards.length ? el('ul', { class: 'cards' }, checkCards) : null,
     go);
@@ -555,7 +628,7 @@ async function renderScene(unitId, sceneId) {
       onPass: () => { markPassed(`p${k}`); reveal(false); },
     });
     if (passed[`p${k}`]) reveal(false);
-    return el('li', { class: 'card' }, el('p', { class: 'prompt' }, sp.prompt_ceb), check, btn, answer);
+    return el('li', { class: 'card' }, el('p', { class: 'prompt' }, ...withJa(sp.prompt_ceb, sp.prompt_trja)), check, btn, answer);
   });
 
   const finish = el('button', {
@@ -572,18 +645,18 @@ async function renderScene(unitId, sceneId) {
     el('div', { class: 'hero' },
       el('p', { class: 'kicker' }, `${t('scene_n', { n: idx + 1 })} / ${unit.scenes.length}`),
       el('h1', {}, scene.title_ceb),
-      el('p', { class: 'sub', lang: 'ja' }, scene.title_ja),
+      el('p', { class: 'sub', lang: 'ja' }, rubyNodes(scene.title_ja || '')),
       unit.draft ? el('p', { class: 'pill draft' }, t('draft_badge')) : null,
       done ? el('p', { class: 'pill ok' }, t('done_badge')) : null),
 
-    section(1, t('sec_situation'), el('p', { class: 'situation' }, scene.situation_ceb),
-      scene.caution_ceb ? el('p', { class: 'caution' }, el('strong', {}, `${t('caution_label')}: `), scene.caution_ceb) : null,
-      scene.safe_ceb ? el('p', { class: 'safe' }, '✓ ', scene.safe_ceb) : null),
+    section(1, t('sec_situation'), el('p', { class: 'situation' }, ...withJa(scene.situation_ceb, scene.situation_trja)),
+      scene.caution_ceb ? el('p', { class: 'caution' }, el('strong', {}, `${t('caution_label')}: `), ...withJa(scene.caution_ceb, scene.caution_trja)) : null,
+      scene.safe_ceb ? el('p', { class: 'safe' }, '✓ ', ...withJa(scene.safe_ceb, scene.safe_trja)) : null),
 
     section(2, t('sec_dialogue'),
       playerControls(dlg),
       el('ol', { class: 'dialogue' }, scene.dialogue.map((d, k) => el('li', { class: `line sp-${d.speaker}` },
-        el('p', { class: 'speaker' }, speakers[d.speaker] || d.speaker),
+        el('p', { class: 'speaker' }, ...withJa(speakers[d.speaker] || d.speaker, (scene.speakers_trja || {})[d.speaker])),
         el('div', { class: 'row top' }, playButton(dlg[k]), jpBlock(d)),
         d.form === 'casual' ? el('p', { class: 'form-note small' }, t('line_casual')) : null)))),
 
@@ -591,7 +664,7 @@ async function renderScene(unitId, sceneId) {
       el('ul', { class: 'cards' }, expressionCards(scene.expressions || [], exp))),
 
     section(4, t('sec_notes'),
-      el('ul', { class: 'notes' }, (scene.notes_ceb || []).map((n) => el('li', {}, n)))),
+      el('ul', { class: 'notes' }, (scene.notes_ceb || []).map((n, k) => el('li', {}, ...withJa(n, (scene.notes_trja || [])[k]))))),
 
     section(5, t('sec_vocab'),
       el('ul', { class: 'vocab' }, (scene.vocab || []).map((v) => el('li', {},
@@ -623,7 +696,7 @@ async function renderScene(unitId, sceneId) {
 
 function questionBody(q, audioIndex, { withScript = false } = {}) {
   return [
-    q.question_ceb ? el('p', { class: 'q-ceb' }, q.question_ceb) : null,
+    q.question_ceb ? el('p', { class: 'q-ceb' }, ...withJa(q.question_ceb, q.question_trja)) : null,
     q.passage_ja ? el('div', { class: 'passage' }, jpText(q.passage_ja, q.passage_kana)) : null,
     audioIndex !== null ? el('div', { class: 'row' }, playButton(audioIndex, { label: t('listen'), big: true })) : null,
     withScript && q.script ? el('div', { class: 'script' },
@@ -678,7 +751,7 @@ function drawQuestion(unit, audioMap) {
       });
       nextBtn.disabled = false;
     },
-  }, el('span', { class: 'mark' }, String(k + 1)), choiceContent(c)));
+  }, el('span', { class: 'mark' }, String(k + 1)), choiceContent(c, (q.choices_trja || [])[k])));
 
   const last = qs.i === total - 1;
   const nextBtn = el('button', {
@@ -752,9 +825,9 @@ async function renderResult(unitId) {
       el('p', { class: 'kicker' }, `${t('quiz_progress', { n: i + 1, total })} · ${t(`qsec_${q.section}`)}`),
       questionBody(q, audioMap[i], { withScript: true }),
       el('div', { class: 'ans ng' }, el('span', { class: 'muted small' }, t('your_answer')),
-        answers[i] === null || answers[i] === undefined ? el('span', {}, '—') : choiceContent(q.choices[answers[i]])),
-      el('div', { class: 'ans ok' }, el('span', { class: 'muted small' }, t('correct_answer')), choiceContent(q.choices[q.answer])),
-      q.explanation_ceb ? el('p', { class: 'explain' }, q.explanation_ceb) : null)),
+        answers[i] === null || answers[i] === undefined ? el('span', {}, '—') : choiceContent(q.choices[answers[i]], (q.choices_trja || [])[answers[i]])),
+      el('div', { class: 'ans ok' }, el('span', { class: 'muted small' }, t('correct_answer')), choiceContent(q.choices[q.answer], (q.choices_trja || [])[q.answer])),
+      q.explanation_ceb ? el('p', { class: 'explain' }, ...withJa(q.explanation_ceb, q.explanation_trja)) : null)),
     el('div', { class: 'row nav' },
       el('a', { class: 'btn', href: `#/u/${unitId}` }, t('back_to_unit')),
       el('button', {
@@ -811,6 +884,8 @@ async function start() {
     return;
   }
   setRomaji(load().settings.romaji);
+  setJa(load().settings.ja);
+  watchGloss();
   window.addEventListener('hashchange', route);
   route();
 }

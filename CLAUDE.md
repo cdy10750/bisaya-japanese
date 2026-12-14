@@ -20,6 +20,12 @@ The learners pay to learn Japanese for work, so the difference between polite an
   every expression: `to` (who it is for); at least one quiz question that makes the learner choose the form by who they talk to.
 - The learner practises saying polite forms only. Short forms (`"warn": "casual"`) are for listening and recognising.
 
+## Japanese translation of the Cebuano (owner's instruction, 2026-12-14)
+The owner cannot read Cebuano, and some learners will want Japanese later. The 日本語 switch shows a Japanese translation under every Cebuano text.
+- Every `X_ceb` field needs `X_trja` (same shape); every `ui/strings.json` key needs `ja`. Titles use `title_ja`.
+- Kanji only from the elementary-school list (`tools/kyoiku-kanji.txt`, up to grade 6); every kanji gets furigana, written `漢字(かな)`.
+  Anything else in hiragana. Short, easy sentences. `tools/check-units.mjs` enforces this (format: `docs/data-format.md`).
+
 ## Cebuano
 - Before writing or checking any Cebuano, read the owner's reference notes on Google Drive (folder `1-H9JMYUR_uqaoBjkWG5x0tRAz668uth9`):
   first `00_native_corrections.md` (the wife's corrections win over the books), then `00_web_usage_evidence.md`, then the indexes and the dictionary

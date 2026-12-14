@@ -9,103 +9,105 @@ None of the Cebuano below has been checked by a native speaker yet. Words in {br
 
 | key | Cebuano | English | 日本語 |
 | --- | --- | --- | --- |
-| app_name | Nihongo para sa Bisaya | Japanese for Bisaya speakers | セブアノ語話者向け日本語（仮の名前） |
-| app_tagline | Nihongo nga gitudlo sa Binisaya | Japanese taught in Bisaya | セブアノ語で学ぶ日本語 |
-| home_lead | Pilia ang leksyon. | Choose a lesson. | 単元を選んでください。 |
-| unit_label | Leksyon {label} | Lesson {label} | 単元{label} |
+| app_name | Nihongo para sa Bisaya | Japanese for Bisaya speakers | セブアノ語(ご)を話(はな)す人(ひと)のための日本語(にほんご) |
+| app_tagline | Nihongo nga gitudlo sa Binisaya | Japanese taught in Bisaya | セブアノ語(ご)で学(まな)ぶ日本語(にほんご) |
+| home_lead | Pilia ang leksyon. | Choose a lesson. | 課(か)をえらんでください。 |
+| unit_label | Leksyon {label} | Lesson {label} | 第(だい){label}課(か) |
 | part_label | Bahin {n} | Part {n} | パート{n} |
-| coming_soon | Sa dili madugay | Coming soon | 準備中 |
-| draft_badge | Sulay pa | Draft (trial data) | 仮のデータ |
-| draft_note | Sulay pa ni nga leksyon. Wala pa kini masusi. | This lesson is still a draft. It has not been checked yet. | この単元は仮のデータです。まだ確認していません。 |
-| scenes_done | {done}/{total} ka eksena | {done}/{total} scenes | 場面 {done}/{total} |
-| scene_n | Eksena {n} | Scene {n} | 場面{n} |
-| done_badge | Nahuman | Done | 済み |
-| quiz | Mga pangutana | Questions (quiz) | 小問 |
-| quiz_count | {n} ka pangutana | {n} questions | {n}問 |
-| best_score | Pinakataas: {score}/{total} | Best: {score}/{total} | 最高 {score}/{total} |
-| start | Sugdi | Start | 始める |
-| continue | Padayon | Continue | 続ける |
-| back | Balik | Back | 戻る |
-| back_to_list | Mga leksyon | Lessons | 単元の一覧 |
-| back_to_unit | Balik sa leksyon | Back to the lesson | 単元に戻る |
-| romaji | Romaji | Romaji (Japanese in Latin letters) | ローマ字 |
-| romaji_toggle_label | Ipakita ang romaji | Show romaji | ローマ字を表示 |
-| sec_situation | Ang sitwasyon | The situation | 場面の説明 |
-| sec_dialogue | Panag-istorya | Conversation | 会話 |
-| sec_expressions | Unsaon pag-ingon | How to say it | 言い方 |
-| sec_notes | Pagpasabot | Explanation | 解説 |
-| sec_vocab | Bokabularyo ug kanji | Vocabulary and kanji | 単語と漢字 |
-| sec_speaking | Sulayi pagsulti | Try saying it | 声に出す練習 |
-| play_all | Paminawa tanan | Play all | 全部聞く |
-| stop | Hunonga | Stop | 止める |
-| listen | Paminawa | Listen | 聞く |
-| speed | Kapaspas | Speed | 速さ |
-| audio_pending | Wala pa ang tingog | Audio not ready yet | 音声準備中 |
-| audio_tts_note | Wala pa ang tinuod nga tingog. Ang madungog nimo karon gikan sa imong telepono. | The real recordings are not ready yet. What you hear now is your phone's built-in voice. | 本番の音声はまだありません。いま聞こえるのは端末の読み上げです。 |
-| to_prefix | Isulti sa | Say it to | 相手 |
-| to_boss | amo | your boss | 上司 |
-| to_coworker | kauban sa trabaho | a coworker | 同僚 |
-| to_close | suod nga kauban | a close coworker or friend | 親しい同僚・友だち |
-| to_customer | kustomer | a customer | お客さん |
-| mimic_title | Paminaw ug sundoga | Listen and repeat | 音声をまねる |
-| mimic_hint | Paminawa, unya pislita ang 'Isulti' ug isulti og kusog. Susihon sa app kung sakto ba. | Listen, then press 'Say it' and say it out loud. The app checks whether it is correct. | 聞いてから「言う」を押して声に出す。合っているかはアプリが調べる。 |
-| yourturn_title | Ikaw na ang mosulti | Your turn to say it | 自分で言う |
-| yourturn_hint | Basaha ang sitwasyon. Pislita ang 'Isulti' ug isulti og kusog sa Nihongo. | Read the situation. Press 'Say it' and say it out loud in Japanese. | 場面を読み、「言う」を押して日本語で声に出す。 |
-| intro_label | Sa dili pa magsugod | Before you start | 始める前に |
-| intro_done | Sugdan na | Let's start | 始める |
-| check_title | Susiha ang imong nasabtan | Check what you understood | わかったかを確かめる |
-| check_wrong | Dili sakto. Basaha pag-usab sa taas, unya pilia pag-usab. | Not correct. Read above again, then choose again. | ちがいます。上をもう一度読んで、選び直す。 |
-| line_casual | Mubo nga porma. Paminawa lang. Ayaw kini isulti sa imong amo. | Short form. Just listen. Do not say this to your boss. | 短い形。聞くだけ。上司には言わない。 |
-| caution_label | Pagbantay | Be careful | 注意 |
-| warn_casual | Ayaw kini isulti sa imong amo o sa kustomer. Murag wala kay respeto. | Do not say this to your boss or to a customer. It sounds like you have no respect. | 上司や客には言わない。礼儀を知らないように聞こえる。 |
-| warn_light | Sa dako nga sayop, o sa kustomer, dili kini igo. | For a big mistake, or with a customer, this is not enough. | 大きな間違いや客に対しては、これでは足りない。 |
-| recog_title | Paminaw ug pilia | Listen and choose | 聞いて選ぶ |
-| recog_hint | Paminawa. Kinsa ang pwede nimong ingnan niini? Duha ka beses kada kard. | Listen. Who can you say this to? Two times per card. | 聞いて、だれに言える形かを選ぶ。1枚につき2回。 |
-| recog_next | Sakto! Paminawa ang sunod. | Correct! Listen to the next one. | 正解。次を聞く。 |
-| recog_wrong | Dili sakto. Paminawa pag-usab gikan sa sinugdanan. | Not correct. Listen again from the start. | ちがいます。最初からもう一度聞く。 |
-| speak_btn | Isulti | Say it | 言う |
-| speak_listening | Naminaw… | Listening… | 聞いています… |
-| speak_heard | Imong gisulti: {text} | You said: {text} | 聞き取った文：{text} |
-| speak_nothing | Walay nadungog. Sulayi pag-usab. | Nothing was heard. Try again. | 聞き取れませんでした。もう一度。 |
-| speak_ok | Sakto! | Correct! | 正解 |
-| tiles_notice | Dili magamit ang mikropono dinhi. Han-aya na lang ang mga letra. | The microphone cannot be used here. Put the letters in order instead. | ここではマイクが使えません。代わりに文字を並べてください。 |
-| tiles_hint | Han-aya ang mga letra. | Put the letters in order. | 文字を正しい順に並べる。 |
-| tiles_wrong | Dili pa sakto. Pislita ang letra aron ibalik, unya sulayi pag-usab. | Not correct yet. Press a letter to put it back, then try again. | まだ合っていません。文字を押して戻し、もう一度。 |
-| show_answer | Ipakita ang tubag | Show the answer | 答えを見る |
-| mark_done | Nahuman na ko | I'm done with this scene | この場面を終える |
-| next_scene | Sunod nga eksena | Next scene | 次の場面 |
-| to_quiz | Adto sa mga pangutana | Go to the questions | 小問へ |
-| quiz_progress | Pangutana {n} sa {total} | Question {n} of {total} | {total}問中{n}問目 |
-| quiz_choose | Pilia ang sakto nga tubag. | Choose the right answer. | 正しい答えを選んでください。 |
-| next | Sunod | Next | 次へ |
-| finish | Tan-awa ang resulta | See the results | 結果を見る |
-| qsec_vocab | Titik ug bokabularyo | Script and vocabulary | 文字と語彙 |
-| qsec_expression | Panag-istorya ug pagpahayag | Conversation and expression | 会話と表現 |
-| qsec_listening | Pagpaminaw | Listening | 聴解 |
-| qsec_reading | Pagbasa | Reading | 読解 |
-| result_title | Resulta | Results | 結果 |
-| result_score | {score} sa {total} ang sakto | {score} of {total} correct | {total}問中{score}問正解 |
-| result_all | Sakto tanan! Maayo kaayo. | All correct! Very good. | 全問正解。よくできました。 |
-| result_wrong | Ang imong mga sayop | The ones you missed | 間違えた問題 |
-| result_none | Wala pa kay tubag niini nga mga pangutana. | You have not answered these questions yet. | まだ小問に答えていません。 |
-| your_answer | Imong tubag | Your answer | あなたの答え |
-| correct_answer | Sakto nga tubag | Correct answer | 正しい答え |
-| script_label | Ang gisulti | What was said | 音声の文 |
-| retry | Sulayi pag-usab | Try again | もう一度 |
-| not_found | Wala makit-i ang leksyon. | The lesson was not found. | 単元が見つかりません。 |
-| load_error | Dili ma-abli karon. Sulayi pag-usab. | It could not be opened. Please try again. | 読み込めませんでした。もう一度試してください。 |
-| storage_off | Dili ma-save ang imong progreso niini nga browser. | Your progress cannot be saved in this browser. | このブラウザでは進み具合を保存できません。 |
+| coming_soon | Sa dili madugay | Coming soon | じゅんび中(ちゅう) |
+| draft_badge | Sulay pa | Draft (trial data) | ためし中(ちゅう) |
+| draft_note | Sulay pa ni nga leksyon. Wala pa kini masusi. | This lesson is still a draft. It has not been checked yet. | この課(か)はまだためしです。内容(ないよう)の確(たし)かめが終(お)わっていません。 |
+| scenes_done | {done}/{total} ka eksena | {done}/{total} scenes | 場面(ばめん) {done}/{total} |
+| scene_n | Eksena {n} | Scene {n} | 場面(ばめん){n} |
+| done_badge | Nahuman | Done | 終(お)わり |
+| quiz | Mga pangutana | Questions (quiz) | 問題(もんだい) |
+| quiz_count | {n} ka pangutana | {n} questions | {n}問(もん) |
+| best_score | Pinakataas: {score}/{total} | Best: {score}/{total} | いちばんよい点(てん)：{score}/{total} |
+| start | Sugdi | Start | 始(はじ)める |
+| continue | Padayon | Continue | 続(つづ)ける |
+| back | Balik | Back | もどる |
+| back_to_list | Mga leksyon | Lessons | 課(か)の一覧(いちらん) |
+| back_to_unit | Balik sa leksyon | Back to the lesson | 課(か)にもどる |
+| romaji | Romaji | Romaji (Japanese in Latin letters) | ローマ字(じ) |
+| romaji_toggle_label | Ipakita ang romaji | Show romaji | ローマ字(じ)を見(み)せる |
+| ja_toggle | 日本語 | Japanese | 日本語(にほんご) |
+| ja_toggle_label | Ipakita ang hubad sa Nihongo | Show the Japanese translation | 日本語(にほんご)の訳(やく)を見(み)せる |
+| sec_situation | Ang sitwasyon | The situation | 場面(ばめん)の説明(せつめい) |
+| sec_dialogue | Panag-istorya | Conversation | 会話(かいわ) |
+| sec_expressions | Unsaon pag-ingon | How to say it | 言(い)い方(かた) |
+| sec_notes | Pagpasabot | Explanation | 解説(かいせつ) |
+| sec_vocab | Bokabularyo ug kanji | Vocabulary and kanji | 単語(たんご)と漢字(かんじ) |
+| sec_speaking | Sulayi pagsulti | Try saying it | 声(こえ)に出(だ)す練習(れんしゅう) |
+| play_all | Paminawa tanan | Play all | 全部(ぜんぶ)聞(き)く |
+| stop | Hunonga | Stop | 止(と)める |
+| listen | Paminawa | Listen | 聞(き)く |
+| speed | Kapaspas | Speed | 速(はや)さ |
+| audio_pending | Wala pa ang tingog | Audio not ready yet | 音声(おんせい)はまだありません |
+| audio_tts_note | Wala pa ang tinuod nga tingog. Ang madungog nimo karon gikan sa imong telepono. | The real recordings are not ready yet. What you hear now is your phone's built-in voice. | 本当(ほんとう)の音声(おんせい)はまだありません。今(いま)聞(き)こえるのは、スマホの読(よ)み上(あ)げです。 |
+| to_prefix | Isulti sa | Say it to | 言(い)う相手(あいて) |
+| to_boss | amo | your boss | 上司(じょうし) |
+| to_coworker | kauban sa trabaho | a coworker | いっしょに働(はたら)く人(ひと) |
+| to_close | suod nga kauban | a close coworker or friend | 親(した)しい仲間(なかま) |
+| to_customer | kustomer | a customer | お客(きゃく)さん |
+| mimic_title | Paminaw ug sundoga | Listen and repeat | 聞(き)いてまねる |
+| mimic_hint | Paminawa, unya pislita ang 'Isulti' ug isulti og kusog. Susihon sa app kung sakto ba. | Listen, then press 'Say it' and say it out loud. The app checks whether it is correct. | 聞(き)いてから「言(い)う」をおして、声(こえ)に出(だ)して言(い)う。合(あ)っているかは、アプリが調(しら)べる。 |
+| yourturn_title | Ikaw na ang mosulti | Your turn to say it | 自分(じぶん)で言(い)う |
+| yourturn_hint | Basaha ang sitwasyon. Pislita ang 'Isulti' ug isulti og kusog sa Nihongo. | Read the situation. Press 'Say it' and say it out loud in Japanese. | 場面(ばめん)を読(よ)む。「言(い)う」をおして、日本語(にほんご)で声(こえ)に出(だ)して言(い)う。 |
+| intro_label | Sa dili pa magsugod | Before you start | 始(はじ)める前(まえ)に |
+| intro_done | Sugdan na | Let's start | 始(はじ)める |
+| check_title | Susiha ang imong nasabtan | Check what you understood | わかったかを確(たし)かめる |
+| check_wrong | Dili sakto. Basaha pag-usab sa taas, unya pilia pag-usab. | Not correct. Read above again, then choose again. | ちがいます。上(うえ)をもう一度(いちど)読(よ)んで、えらび直(なお)してください。 |
+| line_casual | Mubo nga porma. Paminawa lang. Ayaw kini isulti sa imong amo. | Short form. Just listen. Do not say this to your boss. | 短(みじか)い形(かたち)。聞(き)くだけ。上司(じょうし)には言(い)わない。 |
+| caution_label | Pagbantay | Be careful | 注意(ちゅうい) |
+| warn_casual | Ayaw kini isulti sa imong amo o sa kustomer. Murag wala kay respeto. | Do not say this to your boss or to a customer. It sounds like you have no respect. | 上司(じょうし)やお客(きゃく)さんには言(い)わない。礼(れい)ぎを知(し)らない人(ひと)のように聞(き)こえる。 |
+| warn_light | Sa dako nga sayop, o sa kustomer, dili kini igo. | For a big mistake, or with a customer, this is not enough. | 大(おお)きなまちがいのときや、お客(きゃく)さんには、これでは足(た)りない。 |
+| recog_title | Paminaw ug pilia | Listen and choose | 聞(き)いてえらぶ |
+| recog_hint | Paminawa. Kinsa ang pwede nimong ingnan niini? Duha ka beses kada kard. | Listen. Who can you say this to? Two times per card. | 聞(き)く。これはだれに言(い)える形(かたち)か、えらぶ。カード1まいで2回(かい)。 |
+| recog_next | Sakto! Paminawa ang sunod. | Correct! Listen to the next one. | 正解(せいかい)。次(つぎ)を聞(き)く。 |
+| recog_wrong | Dili sakto. Paminawa pag-usab gikan sa sinugdanan. | Not correct. Listen again from the start. | ちがいます。はじめから、もう一度(いちど)聞(き)く。 |
+| speak_btn | Isulti | Say it | 言(い)う |
+| speak_listening | Naminaw… | Listening… | 聞(き)いています… |
+| speak_heard | Imong gisulti: {text} | You said: {text} | あなたが言(い)った文(ぶん)：{text} |
+| speak_nothing | Walay nadungog. Sulayi pag-usab. | Nothing was heard. Try again. | 何(なに)も聞(き)こえませんでした。もう一度(いちど)。 |
+| speak_ok | Sakto! | Correct! | 正解(せいかい) |
+| tiles_notice | Dili magamit ang mikropono dinhi. Han-aya na lang ang mga letra. | The microphone cannot be used here. Put the letters in order instead. | ここではマイクが使(つか)えません。かわりに文字(もじ)をならべてください。 |
+| tiles_hint | Han-aya ang mga letra. | Put the letters in order. | 文字(もじ)を正(ただ)しい順(じゅん)にならべる。 |
+| tiles_wrong | Dili pa sakto. Pislita ang letra aron ibalik, unya sulayi pag-usab. | Not correct yet. Press a letter to put it back, then try again. | まだ合(あ)っていません。文字(もじ)をおしてもどし、もう一度(いちど)。 |
+| show_answer | Ipakita ang tubag | Show the answer | 答(こた)えを見(み)る |
+| mark_done | Nahuman na ko | I'm done with this scene | この場面(ばめん)を終(お)える |
+| next_scene | Sunod nga eksena | Next scene | 次(つぎ)の場面(ばめん) |
+| to_quiz | Adto sa mga pangutana | Go to the questions | 問題(もんだい)へ |
+| quiz_progress | Pangutana {n} sa {total} | Question {n} of {total} | {total}問(もん)の{n}問目(もんめ) |
+| quiz_choose | Pilia ang sakto nga tubag. | Choose the right answer. | 正(ただ)しい答(こた)えをえらんでください。 |
+| next | Sunod | Next | 次(つぎ)へ |
+| finish | Tan-awa ang resulta | See the results | 結果(けっか)を見(み)る |
+| qsec_vocab | Titik ug bokabularyo | Script and vocabulary | 文字(もじ)とことば |
+| qsec_expression | Panag-istorya ug pagpahayag | Conversation and expression | 会話(かいわ)と表現(ひょうげん) |
+| qsec_listening | Pagpaminaw | Listening | 聞(き)く問題(もんだい) |
+| qsec_reading | Pagbasa | Reading | 読(よ)む問題(もんだい) |
+| result_title | Resulta | Results | 結果(けっか) |
+| result_score | {score} sa {total} ang sakto | {score} of {total} correct | {total}問(もん)のうち{score}問(もん)正解(せいかい) |
+| result_all | Sakto tanan! Maayo kaayo. | All correct! Very good. | 全部(ぜんぶ)正解(せいかい)。よくできました。 |
+| result_wrong | Ang imong mga sayop | The ones you missed | まちがえた問題(もんだい) |
+| result_none | Wala pa kay tubag niini nga mga pangutana. | You have not answered these questions yet. | まだ問題(もんだい)に答(こた)えていません。 |
+| your_answer | Imong tubag | Your answer | あなたの答(こた)え |
+| correct_answer | Sakto nga tubag | Correct answer | 正(ただ)しい答(こた)え |
+| script_label | Ang gisulti | What was said | 音声(おんせい)の文(ぶん) |
+| retry | Sulayi pag-usab | Try again | もう一度(いちど) |
+| not_found | Wala makit-i ang leksyon. | The lesson was not found. | この課(か)は見(み)つかりません。 |
+| load_error | Dili ma-abli karon. Sulayi pag-usab. | It could not be opened. Please try again. | 今(いま)は開(ひら)けません。もう一度(いちど)ためしてください。 |
+| storage_off | Dili ma-save ang imong progreso niini nga browser. | Your progress cannot be saved in this browser. | このブラウザでは、進(すす)みぐあいをのこせません。 |
 
 ## 2. Names of the parts (パートの名前)
 
 | part | Cebuano | English | 日本語 |
 | --- | --- | --- | --- |
-| 0 | Sukaranan | Foundations | 土台 |
+| 0 | Sukaranan | Foundations | 土台(どだい) |
 | 1 | A1 | A1 | A1 |
-| 2 | A2 (una nga bahin) | A2 (first half) | A2前半 |
-| 3 | A2 (ikaduha nga bahin) | A2 (second half) | A2後半 |
-| 4 | Pangandam sa eksam | Exam preparation | 試験対策 |
-| 5 | Para sa trabaho | For working life | 応用 |
+| 2 | A2 (una nga bahin) | A2 (first half) | A2 前半(ぜんはん) |
+| 3 | A2 (ikaduha nga bahin) | A2 (second half) | A2 後半(こうはん) |
+| 4 | Pangandam sa eksam | Exam preparation | 試験(しけん)のじゅんび |
+| 5 | Para sa trabaho | For working life | 仕事(しごと)で使(つか)う日本語(にほんご) |
 
 ## 3. Names of the lessons (単元の名前)
 
@@ -114,7 +116,7 @@ None of the Cebuano below has been checked by a native speaker yet. Words in {br
 | 0-1 | Ang sukaranan sa Nihongo | How Japanese works | 日本語のしくみ |
 | 0-2 | Hiragana ug paglitok | Hiragana and pronunciation | ひらがなと発音 |
 | 0-3 | Katakana | Katakana | カタカナ |
-| 1 | Pagtimbaya, pagpasalamat, ug pagpangayo og pasaylo | Greeting, thanking and apologizing | あいさつ・お礼・謝る |
+| 1 | Pagtimbaya, pagpasalamat, ug pagpangayo og pasaylo | Greeting, thanking and apologizing | あいさつ・お礼(れい)・あやまる |
 | 2 | Pagpaila sa kaugalingon | Introducing yourself (name, hometown, job) | 自己紹介（名前、出身、仕事） |
 | 3 | Pamilya ug mga tawo sa imong palibot | Family and people around you | 家族・身の回りの人 |
 | 4 | Numero, oras, ug petsa | Numbers, time and dates | 数字・時間・日付 |

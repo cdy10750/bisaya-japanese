@@ -15,6 +15,32 @@ import { fileURLToPath } from 'node:url';
 import { segment } from '../app/ruby.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+// 日本語訳（切り替えで出す訳）の確認。
+// 訳は「漢字(かな)」の形でふりがなを付ける。漢字は小学校で習う字（tools/kyoiku-kanji.txt）だけ。
+const KYOIKU = new Set([...readFileSync(new URL('./kyoiku-kanji.txt', import.meta.url), 'utf8').split('\n').filter((l) => !l.startsWith('#')).join('')]);
+function checkMarkup(text, where) {
+  if (typeof text !== 'string') return;
+  const kanjiRe = /[\u3400-\u9FFF々]/u;
+  const bare = text.replace(/([\u3400-\u9FFF々]+)\(([ぁ-ゖー]+)\)/gu, (m, k) => { for (const c of k) if (c !== '々' && !KYOIKU.has(c)) err(where, `日本語訳に小学校で習わない漢字「${c}」がある: ${text.slice(0, 30)}…`); return ''; });
+  const m = bare.match(kanjiRe);
+  if (m) err(where, `日本語訳の漢字「${m[0]}」にふりがながない: ${text.slice(0, 30)}…`);
+}
+// X_ceb には X_trja（同じ形）が要る。title_ceb の訳は title_ja。
+function checkTr(obj, where) {
+  for (const [k, v] of Object.entries(obj || {})) {
+    if (!k.endsWith('_ceb')) continue;
+    const tk = k === 'title_ceb' ? 'title_ja' : k.replace(/_ceb$/, '_trja');
+    const tv = obj[tk];
+    if (tv === undefined) { err(where, `${k} の日本語訳（${tk}）がない`); continue; }
+    if (Array.isArray(v)) {
+      if (!Array.isArray(tv) || tv.length !== v.length) err(where, `${tk} の数が ${k} と合わない`);
+      else tv.forEach((x) => checkMarkup(x, `${where} ${tk}`));
+    } else checkMarkup(tv, `${where} ${tk}`);
+  }
+  if (obj && obj.speakers && !obj.speakers_trja) err(where, 'speakers の日本語訳（speakers_trja）がない');
+  for (const x of Object.values((obj && obj.speakers_trja) || {})) checkMarkup(x, `${where} speakers_trja`);
+  for (const x of (obj && obj.choices_trja) || []) checkMarkup(x, `${where} choices_trja`);
+}
 const errors = [];
 const warnings = [];
 const missingAudio = [];
@@ -63,6 +89,7 @@ if (index) {
   for (const u of index.units || []) {
     const where = `units/index.json ${u.id}`;
     need(u, ['id', 'label', 'title_ja', 'title_ceb'], where);
+    if (u.published) checkMarkup(u.title_ja, `${where} title_ja`);
     if (seen.has(u.id)) err(where, 'id が重なっている');
     seen.add(u.id);
     if (!partIds.has(u.part)) err(where, `part ${u.part} が parts にない`);
@@ -77,6 +104,12 @@ if (index) {
     if (!unit) continue;
     const draft = !!unit.draft;
     need(unit, ['id', 'part', 'title_ceb', 'title_ja', 'scenes', 'quiz'], rel);
+    checkTr(unit, rel);
+    if (unit.intro) {
+      checkTr(unit.intro, `${rel} 導入`);
+      (unit.intro.blocks || []).forEach((b, i) => checkTr(b, `${rel} 導入${i + 1}`));
+      (unit.intro.check || []).forEach((q, i) => checkTr(q, `${rel} 導入の問題${i + 1}`));
+    }
     if (unit.id !== u.id) err(rel, `id「${unit.id}」が一覧の「${u.id}」と違う`);
     if (unit.part !== u.part) err(rel, `part ${unit.part} が一覧の ${u.part} と違う`);
 
@@ -107,6 +140,8 @@ if (index) {
         checkAudio(e.audio, wl, draft);
       });
       if (!(sc.notes_ceb || []).length) warn(w, '解説（notes_ceb）がない');
+      checkTr(sc, w);
+      (sc.speaking || []).forEach((sp, i) => checkTr(sp, `${w} 話す練習${i + 1}`));
       if (sc.caution_ceb && !sc.safe_ceb) err(w, '注意（caution_ceb）があるのに、安全な言い方（safe_ceb）がない');
       (sc.vocab || []).forEach((v, i) => {
         const wl = `${w} 単語${i + 1}`;
@@ -123,6 +158,7 @@ if (index) {
     });
 
     const quiz = unit.quiz || [];
+    quiz.forEach((q, i) => checkTr(q, `${rel} 小問${i + 1}`));
     if (quiz.length !== 8) warn(rel, `小問が ${quiz.length} 問（目安は8）`);
     const perSection = Object.fromEntries(SECTIONS.map((s) => [s, 0]));
     quiz.forEach((q, i) => {
@@ -159,6 +195,8 @@ if (strings) {
   for (const key of used) {
     if (!strings[key]) err('ui/strings.json', `「${key}」がない（app/app.js で使っている）`);
     else if (!strings[key].ceb) err('ui/strings.json', `「${key}」の ceb がない`);
+    else if (!strings[key].ja) err('ui/strings.json', `「${key}」の ja（日本語訳）がない`);
+    else checkMarkup(strings[key].ja, `ui/strings.json ${key}`);
   }
   for (const [key, v] of Object.entries(strings)) {
     if (key.startsWith('_')) continue;

@@ -196,3 +196,7 @@ ul.vocab li{display:grid;grid-template-columns:minmax(84px,auto) 1fr;grid-templa
 .choice.ok{border-color:var(--ok);background:var(--ok-soft)}
 .choice.ng{border-color:var(--ng);background:var(--ng-soft)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
+.switches{display:flex;gap:12px;align-items:center;flex:none}
+.tr-ja{display:block;font-family:var(--font-ja);font-size:.86em;font-weight:400;color:var(--muted);line-height:2;margin-top:2px;text-transform:none;letter-spacing:0;font-style:normal}
+.tr-ja rt{font-size:.6em}
+:root[data-ja="off"] .tr-ja{display:none}

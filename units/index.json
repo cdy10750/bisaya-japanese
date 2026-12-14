@@ -2,19 +2,19 @@
   "audio": { "model": "eleven_v4", "voices": { "m": "3JDquces8E8bkmvbh6Bc", "f": "wcs09USXSN5Bl7FXohVZ" } },
   "_about": "単元の一覧。並びの順に表示する。published が true の単元だけ開ける。単元を足すときは units/<id>.json を置き、ここの published を true にする。title_ceb はすべてネイティブ未確認。",
   "parts": [
-    { "id": 0, "title_ceb": "Sukaranan", "title_en": "Foundations", "title_ja": "土台" },
+    { "id": 0, "title_ceb": "Sukaranan", "title_en": "Foundations", "title_ja": "土台(どだい)" },
     { "id": 1, "title_ceb": "A1", "title_en": "A1", "title_ja": "A1" },
-    { "id": 2, "title_ceb": "A2 (una nga bahin)", "title_en": "A2 (first half)", "title_ja": "A2前半" },
-    { "id": 3, "title_ceb": "A2 (ikaduha nga bahin)", "title_en": "A2 (second half)", "title_ja": "A2後半" },
-    { "id": 4, "title_ceb": "Pangandam sa eksam", "title_en": "Exam preparation", "title_ja": "試験対策" },
-    { "id": 5, "title_ceb": "Para sa trabaho", "title_en": "For working life", "title_ja": "応用" }
+    { "id": 2, "title_ceb": "A2 (una nga bahin)", "title_en": "A2 (first half)", "title_ja": "A2 前半(ぜんはん)" },
+    { "id": 3, "title_ceb": "A2 (ikaduha nga bahin)", "title_en": "A2 (second half)", "title_ja": "A2 後半(こうはん)" },
+    { "id": 4, "title_ceb": "Pangandam sa eksam", "title_en": "Exam preparation", "title_ja": "試験(しけん)のじゅんび" },
+    { "id": 5, "title_ceb": "Para sa trabaho", "title_en": "For working life", "title_ja": "仕事(しごと)で使(つか)う日本語(にほんご)" }
   ],
   "units": [
     { "id": "unit-0-1", "label": "0-1", "part": 0, "published": false, "title_ja": "日本語のしくみ", "title_ceb": "Ang sukaranan sa Nihongo", "title_en": "How Japanese works" },
     { "id": "unit-0-2", "label": "0-2", "part": 0, "published": false, "title_ja": "ひらがなと発音", "title_ceb": "Hiragana ug paglitok", "title_en": "Hiragana and pronunciation" },
     { "id": "unit-0-3", "label": "0-3", "part": 0, "published": false, "title_ja": "カタカナ", "title_ceb": "Katakana", "title_en": "Katakana" },
 
-    { "id": "unit-01", "label": "1", "part": 1, "published": true, "title_ja": "あいさつ・お礼・謝る", "title_ceb": "Pagtimbaya, pagpasalamat, ug pagpangayo og pasaylo", "title_en": "Greeting, thanking and apologizing" },
+    { "id": "unit-01", "label": "1", "part": 1, "published": true, "title_ja": "あいさつ・お礼(れい)・あやまる", "title_ceb": "Pagtimbaya, pagpasalamat, ug pagpangayo og pasaylo", "title_en": "Greeting, thanking and apologizing" },
     { "id": "unit-02", "label": "2", "part": 1, "published": false, "title_ja": "自己紹介（名前、出身、仕事）", "title_ceb": "Pagpaila sa kaugalingon", "title_en": "Introducing yourself (name, hometown, job)" },
     { "id": "unit-03", "label": "3", "part": 1, "published": false, "title_ja": "家族・身の回りの人", "title_ceb": "Pamilya ug mga tawo sa imong palibot", "title_en": "Family and people around you" },
     { "id": "unit-04", "label": "4", "part": 1, "published": false, "title_ja": "数字・時間・日付", "title_ceb": "Numero, oras, ug petsa", "title_en": "Numbers, time and dates" },
