@@ -21,7 +21,7 @@
       "expressions": [
         { "ja": "おはようございます。", "kana": "おはようございます。", "romaji": "Ohayou gozaimasu.", "ceb": "Maayong buntag.", "pair": "p1", "to": ["boss", "coworker"], "audio": "audio/unit-01/s1-e1.mp3" },
         { "ja": "おはよう。", "kana": "おはよう。", "romaji": "Ohayou.", "ceb": "Maayong buntag.", "pair": "p1", "to": ["close"], "audio": "audio/unit-01/s1-e2.mp3" },
-        { "ja": "よろしくお願いします。", "kana": "よろしくおねがいします。", "romaji": "Yoroshiku onegai shimasu.", "ceb": "Magtinabangay ta.", "pair": "p2", "to": ["boss", "coworker"], "audio": "audio/unit-01/s1-e3.mp3" },
+        { "ja": "よろしくお願いします。", "kana": "よろしくおねがいします。", "romaji": "Yoroshiku onegai shimasu.", "ceb": "Magtinabangay ta.", "pair": "p2", "to": ["boss", "coworker"], "asr": ["宜しくお願いします", "よろしくお願い致します"], "audio": "audio/unit-01/s1-e3.mp3" },
         { "ja": "よろしく。", "kana": "よろしく。", "romaji": "Yoroshiku.", "ceb": "Magtinabangay ta.", "pair": "p2", "to": ["close"], "audio": "audio/unit-01/s1-e4.mp3" }
       ],
       "notes_ceb": [
@@ -39,7 +39,7 @@
       ],
       "speaking": [
         { "prompt_ceb": "Niabot ka sa trabahoan sa buntag. Nakita nimo ang imong amo. Unsa imong isulti?", "answer_ja": "おはようございます。", "answer_kana": "おはようございます。", "answer_romaji": "Ohayou gozaimasu.", "audio": "audio/unit-01/s1-e1.mp3" },
-        { "prompt_ceb": "Giingnan ka sa imong amo: 'Kyou mo yoroshiku ne.' Tubaga siya.", "answer_ja": "はい、よろしくお願いします。", "answer_kana": "はい、よろしくおねがいします。", "answer_romaji": "Hai, yoroshiku onegai shimasu.", "audio": "audio/unit-01/s1-l3.mp3" }
+        { "prompt_ceb": "Giingnan ka sa imong amo: 'Kyou mo yoroshiku ne.' Tubaga siya.", "answer_ja": "はい、よろしくお願いします。", "answer_kana": "はい、よろしくおねがいします。", "answer_romaji": "Hai, yoroshiku onegai shimasu.", "asr": ["はい宜しくお願いします", "はいよろしくお願い致します"], "audio": "audio/unit-01/s1-l3.mp3" }
       ]
     },
     {
@@ -57,8 +57,8 @@
       "expressions": [
         { "ja": "お先に失礼します。", "kana": "おさきにしつれいします。", "romaji": "Osaki ni shitsurei shimasu.", "ceb": "Mouna na ko ha.", "pair": "p2", "to": ["boss", "coworker"], "audio": "audio/unit-01/s2-e1.mp3" },
         { "ja": "お先に。", "kana": "おさきに。", "romaji": "Osaki ni.", "ceb": "Mouna na ko ha.", "pair": "p2", "to": ["close"], "audio": "audio/unit-01/s2-e4.mp3" },
-        { "ja": "お疲れさまでした。", "kana": "おつかれさまでした。", "romaji": "Otsukaresama deshita.", "ceb": "Salamat sa imong paningkamot.", "pair": "p1", "to": ["boss", "coworker"], "audio": "audio/unit-01/s2-e2.mp3" },
-        { "ja": "お疲れさま。", "kana": "おつかれさま。", "romaji": "Otsukaresama.", "ceb": "Salamat sa imong paningkamot.", "pair": "p1", "to": ["close"], "audio": "audio/unit-01/s2-e3.mp3" }
+        { "ja": "お疲れさまでした。", "kana": "おつかれさまでした。", "romaji": "Otsukaresama deshita.", "ceb": "Salamat sa imong paningkamot.", "pair": "p1", "to": ["boss", "coworker"], "asr": ["お疲れ様でした"], "audio": "audio/unit-01/s2-e2.mp3" },
+        { "ja": "お疲れさま。", "kana": "おつかれさま。", "romaji": "Otsukaresama.", "ceb": "Salamat sa imong paningkamot.", "pair": "p1", "to": ["close"], "asr": ["お疲れ様"], "audio": "audio/unit-01/s2-e3.mp3" }
       ],
       "notes_ceb": [
         "Ang 'Osaki ni shitsurei shimasu' sama sa 'Mouna na ko ha.' Apan sa Nihongo, naa kini gamay nga pagpangayo og pasaylo: 'Pasayloa ko nga mouna ko og uli.'",
@@ -75,7 +75,7 @@
       ],
       "speaking": [
         { "prompt_ceb": "Nahuman na ang imong trabaho, pero nagtrabaho pa ang imong mga kauban. Mouli na ka. Unsa imong isulti?", "answer_ja": "お先に失礼します。", "answer_kana": "おさきにしつれいします。", "answer_romaji": "Osaki ni shitsurei shimasu.", "audio": "audio/unit-01/s2-e1.mp3" },
-        { "prompt_ceb": "Mouli na ang imong amo. Siya niingon: 'Osaki ni shitsurei shimasu.' Unsa imong itubag?", "answer_ja": "お疲れさまでした。", "answer_kana": "おつかれさまでした。", "answer_romaji": "Otsukaresama deshita.", "audio": "audio/unit-01/s2-e2.mp3" }
+        { "prompt_ceb": "Mouli na ang imong amo. Siya niingon: 'Osaki ni shitsurei shimasu.' Unsa imong itubag?", "answer_ja": "お疲れさまでした。", "answer_kana": "おつかれさまでした。", "answer_romaji": "Otsukaresama deshita.", "asr": ["お疲れ様でした"], "audio": "audio/unit-01/s2-e2.mp3" }
       ]
     },
     {
@@ -92,8 +92,8 @@
         { "speaker": "B", "ja": "いえいえ。", "kana": "いえいえ。", "romaji": "Ie ie.", "ceb": "Okay ra.", "audio": "audio/unit-01/s3-l4.mp3" }
       ],
       "expressions": [
-        { "ja": "ありがとうございます。", "kana": "ありがとうございます。", "romaji": "Arigatou gozaimasu.", "ceb": "Salamat kaayo.", "pair": "p1", "to": ["boss", "coworker"], "audio": "audio/unit-01/s3-e1.mp3" },
-        { "ja": "ありがとう。", "kana": "ありがとう。", "romaji": "Arigatou.", "ceb": "Salamat.", "pair": "p1", "to": ["close"], "audio": "audio/unit-01/s3-e2.mp3" },
+        { "ja": "ありがとうございます。", "kana": "ありがとうございます。", "romaji": "Arigatou gozaimasu.", "ceb": "Salamat kaayo.", "pair": "p1", "to": ["boss", "coworker"], "asr": ["有難うございます"], "audio": "audio/unit-01/s3-e1.mp3" },
+        { "ja": "ありがとう。", "kana": "ありがとう。", "romaji": "Arigatou.", "ceb": "Salamat.", "pair": "p1", "to": ["close"], "asr": ["有難う"], "audio": "audio/unit-01/s3-e2.mp3" },
         { "ja": "助かりました。", "kana": "たすかりました。", "romaji": "Tasukarimashita.", "ceb": "Nakatabang gyud ka nako.", "pair": "p2", "to": ["boss", "coworker"], "audio": "audio/unit-01/s3-e3.mp3" },
         { "ja": "助かった。", "kana": "たすかった。", "romaji": "Tasukatta.", "ceb": "Nakatabang gyud ka nako.", "pair": "p2", "to": ["close"], "audio": "audio/unit-01/s3-e4.mp3" }
       ],
@@ -111,7 +111,7 @@
       ],
       "speaking": [
         { "prompt_ceb": "Gitabangan ka sa imong kauban sa pagdala og bug-at nga kahon. Nahuman na. Pasalamati siya.", "answer_ja": "本当に助かりました。", "answer_kana": "ほんとうにたすかりました。", "answer_romaji": "Hontou ni tasukarimashita.", "audio": "audio/unit-01/s3-l3.mp3" },
-        { "prompt_ceb": "Gipasalamatan ka sa imong kauban: 'Arigatou.' Unsa imong itubag?", "answer_ja": "いえいえ。", "answer_kana": "いえいえ。", "answer_romaji": "Ie ie.", "audio": "audio/unit-01/s3-l4.mp3" }
+        { "prompt_ceb": "Gipasalamatan ka sa imong kauban: 'Arigatou.' Unsa imong itubag?", "answer_ja": "いえいえ。", "answer_kana": "いえいえ。", "answer_romaji": "Ie ie.", "asr": ["いえいえ", "いいえいいえ"], "audio": "audio/unit-01/s3-l4.mp3" }
       ]
     },
     {
@@ -128,10 +128,10 @@
         { "speaker": "A", "ja": "はい、気をつけます。", "kana": "はい、きをつけます。", "romaji": "Hai, ki o tsukemasu.", "ceb": "Oo, mag-amping ko.", "audio": "audio/unit-01/s4-l4.mp3" }
       ],
       "expressions": [
-        { "ja": "すみません。", "kana": "すみません。", "romaji": "Sumimasen.", "ceb": "Pasayloa ko.", "pair": "p1", "to": ["coworker"], "audio": "audio/unit-01/s4-e1.mp3" },
-        { "ja": "申し訳ありません。", "kana": "もうしわけありません。", "romaji": "Moushiwake arimasen.", "ceb": "Pasayloa ko.", "pair": "p1", "to": ["boss", "customer"], "audio": "audio/unit-01/s4-e2.mp3" },
-        { "ja": "すぐ直します。", "kana": "すぐなおします。", "romaji": "Sugu naoshimasu.", "ceb": "Ayohon nako dayon.", "pair": "p2", "to": ["boss", "coworker"], "audio": "audio/unit-01/s4-e3.mp3" },
-        { "ja": "すぐ直すね。", "kana": "すぐなおすね。", "romaji": "Sugu naosu ne.", "ceb": "Ayohon nako dayon.", "pair": "p2", "to": ["close"], "audio": "audio/unit-01/s4-e4.mp3" }
+        { "ja": "すみません。", "kana": "すみません。", "romaji": "Sumimasen.", "ceb": "Pasayloa ko.", "pair": "p1", "to": ["coworker"], "asr": ["済みません", "すいません"], "audio": "audio/unit-01/s4-e1.mp3" },
+        { "ja": "申し訳ありません。", "kana": "もうしわけありません。", "romaji": "Moushiwake arimasen.", "ceb": "Pasayloa ko.", "pair": "p1", "to": ["boss", "customer"], "asr": ["申し訳有りません"], "audio": "audio/unit-01/s4-e2.mp3" },
+        { "ja": "すぐ直します。", "kana": "すぐなおします。", "romaji": "Sugu naoshimasu.", "ceb": "Ayohon nako dayon.", "pair": "p2", "to": ["boss", "coworker"], "asr": ["すぐなおします", "直ぐ直します"], "audio": "audio/unit-01/s4-e3.mp3" },
+        { "ja": "すぐ直すね。", "kana": "すぐなおすね。", "romaji": "Sugu naosu ne.", "ceb": "Ayohon nako dayon.", "pair": "p2", "to": ["close"], "asr": ["直ぐ直すね"], "audio": "audio/unit-01/s4-e4.mp3" }
       ],
       "notes_ceb": [
         "Sa amo o kustomer, isulti ang 'Moushiwake arimasen'. Sa kauban ug gagmay nga sayop, igo na ang 'Sumimasen'.",
@@ -148,8 +148,8 @@
         { "ja": "気をつける", "kana": "きをつける", "romaji": "ki o tsukeru", "ceb": "mag-amping" }
       ],
       "speaking": [
-        { "prompt_ceb": "Nasayop ka sa imong trabaho. Nakita kini sa imong amo. Pangayo og pasaylo.", "answer_ja": "申し訳ありません。", "answer_kana": "もうしわけありません。", "answer_romaji": "Moushiwake arimasen.", "audio": "audio/unit-01/s4-e2.mp3" },
-        { "prompt_ceb": "Giingnan ka sa imong amo nga sayop ang dapit sa kahon. Ingna siya nga ayohon nimo dayon.", "answer_ja": "すぐ直します。", "answer_kana": "すぐなおします。", "answer_romaji": "Sugu naoshimasu.", "audio": "audio/unit-01/s4-e3.mp3" }
+        { "prompt_ceb": "Nasayop ka sa imong trabaho. Nakita kini sa imong amo. Pangayo og pasaylo.", "answer_ja": "申し訳ありません。", "answer_kana": "もうしわけありません。", "answer_romaji": "Moushiwake arimasen.", "asr": ["申し訳有りません"], "audio": "audio/unit-01/s4-e2.mp3" },
+        { "prompt_ceb": "Giingnan ka sa imong amo nga sayop ang dapit sa kahon. Ingna siya nga ayohon nimo dayon.", "answer_ja": "すぐ直します。", "answer_kana": "すぐなおします。", "answer_romaji": "Sugu naoshimasu.", "asr": ["すぐなおします", "直ぐ直します"], "audio": "audio/unit-01/s4-e3.mp3" }
       ]
     }
   ],

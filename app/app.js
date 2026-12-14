@@ -12,6 +12,7 @@
 import { Player } from './player.js';
 import { load, save, isAvailable } from './storage.js';
 import { segment } from './ruby.js';
+import { speakCheck, resetSpeak, micMode } from './speak.js';
 
 const RATES = [0.75, 1];
 const SECTIONS = ['vocab', 'expression', 'listening', 'reading'];
@@ -404,30 +405,53 @@ async function renderScene(unitId, sceneId) {
   const done = !!s.scenes[sceneKey(unitId, scene.id)];
   const next = unit.scenes[idx + 1];
 
-  // 6. 声に出す練習
+  // 6. 声に出す練習。言えたかどうかはアプリが判定する（音声認識。使えないときは、かなの並べ替え）。
+  const sKey = sceneKey(unitId, scene.id);
+  const passed = (s.speak && s.speak[sKey]) || {};
+  const total = (scene.expressions || []).length + (scene.speaking || []).length;
+  const score = el('p', { class: 'speak-score' });
+  const drawScore = () => {
+    score.textContent = t('result_score', { score: Object.keys((load().speak || {})[sKey] || {}).length, total });
+  };
+  const markPassed = (id) => {
+    const st = load();
+    st.speak = st.speak || {};
+    st.speak[sKey] = Object.assign({}, st.speak[sKey], { [id]: true });
+    save();
+    drawScore();
+  };
+  const notice = el('p', { class: 'muted small' }, t('tiles_notice'));
+  const syncNotice = () => { notice.hidden = micMode(); };
+  const stopAudio = () => { if (state.player) state.player.stop(); };
+  drawScore();
+
   const mimic = (scene.expressions || []).map((e, k) => {
-    const reps = [0, 1, 2].map(() => el('button', {
-      type: 'button', class: 'rep', 'aria-label': '✓',
-      onclick: (ev) => ev.currentTarget.classList.toggle('on'),
-    }));
-    return el('li', { class: 'card' },
-      el('div', { class: 'row top' }, playButton(exp[k]), jpBlock({ ja: e.ja, kana: e.kana, romaji: e.romaji })),
-      el('div', { class: 'reps' }, reps));
+    const text = jpBlock({ ja: e.ja, kana: e.kana, romaji: e.romaji });
+    // 並べ替えのときは、文を見せると写すだけになるので、できるまで隠して音声だけで答える
+    const check = speakCheck(e, {
+      el, t, passed: passed[`e${k}`], beforeListen: stopAudio,
+      onMode: (mode) => { text.hidden = mode === 'tiles'; syncNotice(); },
+      onPass: () => markPassed(`e${k}`),
+    });
+    return el('li', { class: 'card' }, el('div', { class: 'row top' }, playButton(exp[k]), text), check);
   });
   const yourTurn = (scene.speaking || []).map((sp, k) => {
     const answer = el('div', { class: 'answer', hidden: true },
       el('div', { class: 'row top' }, playButton(spk[k]),
         jpBlock({ ja: sp.answer_ja, kana: sp.answer_kana, romaji: sp.answer_romaji })));
-    const btn = el('button', {
-      class: 'btn', type: 'button',
-      onclick: () => {
-        answer.hidden = false;
-        btn.hidden = true;
-        const p = state.player;
-        if (p && !p.isSilent(spk[k])) p.playLine(spk[k]);
-      },
-    }, t('show_answer'));
-    return el('li', { class: 'card' }, el('p', { class: 'prompt' }, sp.prompt_ceb), btn, answer);
+    const reveal = (play) => {
+      answer.hidden = false;
+      btn.hidden = true;
+      const p = state.player;
+      if (play && p && !p.isSilent(spk[k])) p.playLine(spk[k]);
+    };
+    const btn = el('button', { class: 'btn ghost', type: 'button', onclick: () => reveal(true) }, t('show_answer'));
+    const check = speakCheck({ ja: sp.answer_ja, kana: sp.answer_kana, asr: sp.asr }, {
+      el, t, passed: passed[`p${k}`], beforeListen: stopAudio, onMode: syncNotice,
+      onPass: () => { markPassed(`p${k}`); reveal(false); },
+    });
+    if (passed[`p${k}`]) reveal(false);
+    return el('li', { class: 'card' }, el('p', { class: 'prompt' }, sp.prompt_ceb), check, btn, answer);
   });
 
   const finish = el('button', {
@@ -472,6 +496,8 @@ async function renderScene(unitId, sceneId) {
         el('span', { class: 'v-ceb' }, v.ceb))))),
 
     section(6, t('sec_speaking'),
+      score,
+      notice,
       mimic.length ? el('h3', {}, t('mimic_title')) : null,
       mimic.length ? el('p', { class: 'muted small' }, t('mimic_hint')) : null,
       mimic.length ? el('ul', { class: 'cards' }, mimic) : null,
@@ -652,6 +678,7 @@ async function route() {
   const parts = h.split('/').filter(Boolean);
   stopPlayer();
   // 小問の途中で別の画面へ移ったら、次に開いたときは1問目から
+  resetSpeak();
   if (!(parts[0] === 'u' && parts[2] === 'quiz')) state.quiz = null;
   window.scrollTo(0, 0);
   if (parts[0] === 'u' && parts[1]) {

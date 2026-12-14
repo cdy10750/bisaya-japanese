@@ -48,9 +48,17 @@ None of the Cebuano below has been checked by a native speaker yet. Words in {br
 | to_close | suod nga kauban | a close coworker or friend | 親しい同僚・友だち |
 | to_customer | kustomer | a customer | お客さん |
 | mimic_title | Paminaw ug sundoga | Listen and repeat | 音声をまねる |
-| mimic_hint | Paminawa, unya isulti og kusog. Pislita ang lingin matag higayon nga imong isulti. | Listen, then say it out loud. Press a circle each time you say it. | 聞いてから声に出して言う。言うたびに丸を押す。 |
+| mimic_hint | Paminawa, unya pislita ang 'Isulti' ug isulti og kusog. Susihon sa app kung sakto ba. | Listen, then press 'Say it' and say it out loud. The app checks whether it is correct. | 聞いてから「言う」を押して声に出す。合っているかはアプリが調べる。 |
 | yourturn_title | Ikaw na ang mosulti | Your turn to say it | 自分で言う |
-| yourturn_hint | Basaha ang sitwasyon. Isulti og kusog sa Nihongo, unya tan-awa ang tubag. | Read the situation. Say it out loud in Japanese, then check the answer. | 場面を読み、日本語で声に出して言ってから、答えを見る。 |
+| yourturn_hint | Basaha ang sitwasyon. Pislita ang 'Isulti' ug isulti og kusog sa Nihongo. | Read the situation. Press 'Say it' and say it out loud in Japanese. | 場面を読み、「言う」を押して日本語で声に出す。 |
+| speak_btn | Isulti | Say it | 言う |
+| speak_listening | Naminaw… | Listening… | 聞いています… |
+| speak_heard | Imong gisulti: {text} | You said: {text} | 聞き取った文：{text} |
+| speak_nothing | Walay nadungog. Sulayi pag-usab. | Nothing was heard. Try again. | 聞き取れませんでした。もう一度。 |
+| speak_ok | Sakto! | Correct! | 正解 |
+| tiles_notice | Dili magamit ang mikropono dinhi. Han-aya na lang ang mga letra. | The microphone cannot be used here. Put the letters in order instead. | ここではマイクが使えません。代わりに文字を並べてください。 |
+| tiles_hint | Han-aya ang mga letra. | Put the letters in order. | 文字を正しい順に並べる。 |
+| tiles_wrong | Dili pa sakto. Pislita ang letra aron ibalik, unya sulayi pag-usab. | Not correct yet. Press a letter to put it back, then try again. | まだ合っていません。文字を押して戻し、もう一度。 |
 | show_answer | Ipakita ang tubag | Show the answer | 答えを見る |
 | mark_done | Nahuman na ko | I'm done with this scene | この場面を終える |
 | next_scene | Sunod nga eksena | Next scene | 次の場面 |
@@ -149,3 +157,5 @@ Points that the reference notes (Google Drive, `00_native_corrections.md` and `0
 6. **Correct / wrong in the quiz.** The app uses "sakto" (correct) and "sayop" (wrong), following W089 (sakto is more common in conversation than husto). Please confirm.
 7. **Short labels for the six parts of a scene**: Ang sitwasyon / Panag-istorya / Unsaon pag-ingon / Pagpasabot / Bokabularyo ug kanji / Sulayi pagsulti. Are these clear as headings?
 8. **Practice instructions**: "Paminaw ug sundoga" (Listen and repeat), "Pislita ang lingin matag higayon nga imong isulti" (Press a circle each time you say it), "Ikaw na ang mosulti" (Your turn to say it). Natural?
+9. Speaking practice (new): are these natural? "Isulti" (button: Say it), "Naminaw…" (Listening…), "Imong gisulti: …" (You said: …), "Walay nadungog. Sulayi pag-usab." (Nothing was heard. Try again.), "Sakto!" (Correct!).
+10. Letter-ordering practice (new): "Han-aya ang mga letra." (Put the letters in order.), "Dili magamit ang mikropono dinhi. Han-aya na lang ang mga letra." (The microphone cannot be used here. Put the letters in order instead.), "Dili pa sakto. Pislita ang letra aron ibalik, unya sulayi pag-usab." (Not correct yet. Press a letter to put it back, then try again.) Is "han-aya" the right word for "put in order", and "mikropono" for microphone?

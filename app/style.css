@@ -135,11 +135,6 @@ ul.vocab li{display:grid;grid-template-columns:minmax(84px,auto) 1fr;grid-templa
 .v-kana{font-family:var(--font-ja)}
 .v-ceb{font-weight:700}
 
-.reps{display:flex;gap:10px;padding-left:54px}
-.rep{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);cursor:pointer}
-.rep.on{background:var(--accent);border-color:var(--accent)}
-.rep.on::after{content:"✓";color:var(--surface);font-weight:700}
-.prompt{font-size:1rem}
 .answer{border-top:1px dashed var(--line);padding-top:10px}
 
 /* 小問 */
@@ -179,3 +174,13 @@ ul.vocab li{display:grid;grid-template-columns:minmax(84px,auto) 1fr;grid-templa
 .pair-col .to .muted{display:none}
 .pair-col .play{grid-row:2;grid-column:1}
 .pair-col .jp.big .ja{font-size:1.2rem}
+.speak{margin-top:10px;display:grid;gap:8px}
+.speak-status{margin:0;min-height:1.2em}
+.speak-ok{margin:0;color:var(--ok);font-weight:700}
+.speak-score{margin:0 0 4px;font-weight:600;color:var(--accent)}
+.btn.mic.on{background:var(--accent);color:var(--surface)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted);text-decoration:underline;justify-self:start}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:46px}
+.tiles.answer-line{border-bottom:2px dashed var(--line);padding-bottom:8px}
+.tile{font-family:var(--font-ja);font-size:1.15rem;min-width:44px;height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);cursor:pointer}
+.tiles.answer-line .tile{border-color:var(--accent);background:var(--accent-soft)}

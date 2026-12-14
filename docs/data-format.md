@@ -67,6 +67,8 @@
 | `speaking` |  | 6. 声に出す練習。`{ prompt_ceb, answer_ja, answer_kana, answer_romaji, audio }` |
 
 - `to`（相手）は次の記号の配列: `boss`（上司）、`coworker`（同僚）、`close`（親しい同僚・友だち）、`customer`（お客さん）。画面ではセブアノ語で出る（`ui/strings.json` の `to_…`）。新しい相手を足すときは、`ui/strings.json` と `app/app.js` の `TO_KEYS`、`tools/check-units.mjs` の `TO` に足す。
+- 6の練習は、言えたかどうかをアプリが判定する。マイクと音声認識が使える端末では、言った文を聞き取って比べる。使えない端末では、かなの並べ替えで答える。合格したものは端末に保存する。
+- `expressions` と `speaking` には `"asr": ["お疲れ様でした"]` のように、音声認識が出しそうな別の書き方（漢字とかなの違い）を足せる。なくてもよい。
 - 6の「音声をまねる練習」は `expressions` を使う。「場面だけを見て自分で言う練習」は `speaking` を使う。
 
 ### 小問（`quiz` の1問）
