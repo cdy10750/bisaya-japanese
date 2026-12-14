@@ -21,13 +21,15 @@
       "expressions": [
         { "ja": "おはようございます。", "kana": "おはようございます。", "romaji": "Ohayou gozaimasu.", "ceb": "Maayong buntag.", "pair": "p1", "to": ["boss", "coworker"], "audio": "audio/unit-01/s1-e1.mp3" },
         { "ja": "おはよう。", "kana": "おはよう。", "romaji": "Ohayou.", "ceb": "Maayong buntag.", "pair": "p1", "to": ["close"], "audio": "audio/unit-01/s1-e2.mp3" },
-        { "ja": "よろしくお願いします。", "kana": "よろしくおねがいします。", "romaji": "Yoroshiku onegai shimasu.", "ceb": "Magtinabangay ta.", "to": ["boss", "coworker"], "audio": "audio/unit-01/s1-e3.mp3" }
+        { "ja": "よろしくお願いします。", "kana": "よろしくおねがいします。", "romaji": "Yoroshiku onegai shimasu.", "ceb": "Magtinabangay ta.", "pair": "p2", "to": ["boss", "coworker"], "audio": "audio/unit-01/s1-e3.mp3" },
+        { "ja": "よろしく。", "kana": "よろしく。", "romaji": "Yoroshiku.", "ceb": "Magtinabangay ta.", "pair": "p2", "to": ["close"], "audio": "audio/unit-01/s1-e4.mp3" }
       ],
       "notes_ceb": [
         "Ang 'gozaimasu' maoy naghimo nga matinahuron ang 'ohayou'. Sa imong amo, isulti ang tibuok nga 'Ohayou gozaimasu'. Sa suod nga kauban, pwede ra ang 'Ohayou'.",
         "Sa English, 'Good morning, sir.' Sa Nihongo, dili kinahanglan ang 'sir'. Ang porma sa pulong mismo ang nagpakita og respeto.",
         "Sa daghang trabahoan sa Japan, 'Ohayou gozaimasu' ang isulti sa pag-abot, bisan hapon o gabii na ang sugod sa trabaho.",
-        "Ang 'Yoroshiku onegai shimasu' walay eksaktong hubad sa Binisaya o English. Ang buot ipasabot: 'Palihog, tabangi ko, ug magtinabangay ta.'"
+        "Ang 'Yoroshiku onegai shimasu' walay eksaktong hubad sa Binisaya o English. Ang buot ipasabot: 'Palihog, tabangi ko, ug magtinabangay ta.'",
+        "Ang 'onegai shimasu' maoy naghimo nga matinahuron ang 'yoroshiku'. Sa imong amo, isulti ang tibuok nga 'Yoroshiku onegai shimasu'. Sa suod nga kauban, pwede ra ang 'Yoroshiku'."
       ],
       "vocab": [
         { "ja": "朝", "kana": "あさ", "romaji": "asa", "ceb": "buntag" },
